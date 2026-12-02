@@ -150,8 +150,9 @@ tr.row:hover { background: var(--surface-2); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .tile {
   text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 14px; cursor: pointer; border-top: 4px solid var(--tile-color, var(--accent));
+  padding: 14px; cursor: pointer;
 }
+.tile::before { content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; margin-bottom: 10px; background: var(--tile-color, var(--accent)); }
 .tile:hover { border-color: var(--accent); }
 .tile .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .tile .value { font: 800 22px/1.2 var(--font-head); margin: 6px 0 2px; }
