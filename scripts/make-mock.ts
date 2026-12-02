@@ -5,8 +5,8 @@
 import { writeFileSync } from "node:fs";
 import type { FormPip, Standings, Watcher, WatcherHistoryDay } from "../src/types/standings.ts";
 import { freshnessGrade, rank, score } from "../src/build/scoring.ts";
-import { consensus } from "../src/build/standings.ts";
-import { PENALTY_COPY, SCORING } from "../config/scoring.ts";
+import { consensus, leaders, withBlurbs } from "../src/build/standings.ts";
+import { rulebook } from "../config/scoring.ts";
 
 const NOW = new Date("2026-12-02T22:37:00Z");
 const DAY = 86_400_000;
@@ -197,7 +197,7 @@ const drafts = specs.map((s) => {
   });
   const noStreak = s.w.day_counter ?? (s.w.port_status === "no" ? s.days : s.w.port_status ? 0 : null);
   const activity: Watcher["activity_label"] = st !== "up" ? st : days <= 30 ? "active" : "abandoned";
-  const w: Omit<Watcher, "rank" | "rank_change"> = {
+  const w: Omit<Watcher, "rank" | "rank_change" | "blurb"> = {
     status: st,
     activity_label: activity,
     points: sc.points,
@@ -254,7 +254,7 @@ for (const d of drafts) {
 }
 
 const ranked = rank(drafts).map((w, i) => ({ ...w, rank_change: [0, 1, -1, 2, 0, -2, 0, 1, -1, 0, 0, 3][i] ?? 0 }));
-const watchers: Watcher[] = ranked;
+const watchers: Watcher[] = withBlurbs(ranked, families, NOW);
 
 const ticker: Standings["ticker"] = [
   { at: "2026-12-02T22:30:00Z", watcher_id: "portwatchvi-blog", kind: "stale_claim", text: "portwatchvi.blog claims 'checked 7 min ago'. Page unchanged since November 23." },
@@ -281,7 +281,7 @@ const by = (id: string) => watchers.find((w) => w.id === id)!;
 const standings: Standings = {
   generated_at: NOW.toISOString(),
   last_check_at: "2026-12-02T22:31:00.000Z",
-  league: consensus(watchers as never),
+  league: consensus(watchers, NOW),
   census: {
     total: watchers.length,
     alive: watchers.filter((w) => w.activity_label === "active").length,
@@ -294,17 +294,9 @@ const standings: Standings = {
     by_framework: count((w) => (w.frameworks.length ? w.frameworks : ["Hand-rolled HTML"])),
     families,
   },
-  leaders: [
-    { key: "longest_no_streak", label: "Longest NO Streak", watcher_id: "isgta6onpcyet", value: 1093, display: "1,093 days of NO" },
-    { key: "heaviest_no", label: "Heaviest NO", watcher_id: "isgta6onpcyet", value: 4.7, display: "4.7 MB per NO" },
-    { key: "most_stale_claiming_fresh", label: "Most Stale While Claiming Fresh", watcher_id: "portwatchvi-blog", value: Math.round(by("portwatchvi-blog").days_since_real_change ?? 0), display: `Claims fresh, unchanged for ${Math.round(by("portwatchvi-blog").days_since_real_change ?? 0)} days` },
-    { key: "most_monetized", label: "Most Monetized", watcher_id: "gta6pc-countdown", value: 8, display: "2 ad networks, 4 affiliate links" },
-    { key: "most_copied_template", label: "Most Copied Template", watcher_id: "portwatch-vi-xyz", value: 3, display: "3 copies in the league" },
-    { key: "most_wrong", label: "Most Wrong Predictions", watcher_id: "gta6pc-countdown", value: 4, display: "0 for 4" },
-    { key: "highest_claimed_viewers", label: "Highest Claimed Viewers", watcher_id: "isgta6onpcyet", value: 48213, display: "48,213 (claimed)" },
-  ],
+  leaders: leaders(watchers, families, NOW),
   ticker,
-  scoring: { weights: { ...SCORING.weights }, penalties: { ...PENALTY_COPY } },
+  scoring: rulebook(),
   watchers,
 };
 

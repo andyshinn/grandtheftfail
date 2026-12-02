@@ -27,6 +27,8 @@ export interface Standings {
     top_leader: string | null;
     leader_agreement_count: number;
     reporting_count: number; // watchers with a non-null %
+    consensus_start_date: string | null; // median of the watchers' claimed "waiting began" dates
+    consensus_history: (number | null)[]; // 90 daily means of completion %, oldest first, ending today
   };
   census: {
     total: number;
@@ -45,10 +47,16 @@ export interface Standings {
     label: string;
     watcher_id: string;
     value: number;
-    display: string; // e.g. "4.7 MB per NO"
+    value_text: string; // the big figure, e.g. "4.7"
+    unit: string; // e.g. "MB per NO"
+    note: string; // one deadpan line
   }[];
   ticker: { at: string; watcher_id: string | null; kind: string; text: string }[]; // latest 50
-  scoring: { weights: Record<string, number>; penalties: Record<string, string> };
+  scoring: {
+    weights: Record<string, number>; // uptime, freshness, prediction_accuracy, originality, activity
+    freshness: { grade: string; max_days: number | null; points: number }[];
+    penalties: { key: string; label: string; amount: string }[];
+  };
   watchers: Watcher[]; // sorted by rank
 }
 
@@ -66,6 +74,7 @@ export interface Watcher {
   url: string;
   type: WatcherKind;
   team_color: string;
+  blurb: string; // one line of commentary, generated from the numbers
   status: WatcherStatus;
   activity_label: ActivityLabel;
   rank: number;

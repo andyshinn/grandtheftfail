@@ -165,7 +165,7 @@ describe("standings", () => {
     expect(s.census.total).toBe(5);
     expect(s.census.by_tld[".xyz"]).toBe(1);
     expect(s.census.by_host["GitHub Pages"]).toBe(1);
-    expect(s.leaders.find((l) => l.key === "heaviest_no")).toMatchObject({ watcher_id: "portwatch-vi-xyz", display: "2.6 MB per NO" });
+    expect(s.leaders.find((l) => l.key === "heaviest_no")).toMatchObject({ watcher_id: "portwatch-vi-xyz", value_text: "2.6", unit: "MB per NO" });
     expect(s.leaders.find((l) => l.key === "longest_no_streak")!.value).toBe(11);
     expect(s.leaders.find((l) => l.key === "most_stale_claiming_fresh")!.watcher_id).toBe("portwatchvi-blog");
 
@@ -174,6 +174,15 @@ describe("standings", () => {
     expect(kinds).toContain("pct_change");
     expect(kinds).toContain("real_change");
     expect(s.ticker.find((t) => t.kind === "pct_change")!.text).toBe("portwatch.online moves the PC port from 90% to 92%.");
+
+    // Fields added for the design: commentary, consensus history, leader units and notes, the rulebook.
+    expect(vuypW.blurb).toMatch(/^Currently reports YES/);
+    for (const w of s.watchers) expect(w.blurb.length).toBeGreaterThan(20);
+    expect(s.league.consensus_history).toHaveLength(90);
+    expect(s.league.consensus_history.at(-1)).toBe(s.league.consensus_pct);
+    for (const l of s.leaders) expect(l.note.length).toBeGreaterThan(0);
+    expect(s.scoring.freshness.map((g) => g.grade)).toEqual(["A", "B", "C", "D", "F"]);
+    expect(s.scoring.penalties.find((p) => p.key === "stale_claim")!.amount).toBe("−10");
 
     expect(JSON.stringify(s).length).toBeLessThan(500_000);
   });

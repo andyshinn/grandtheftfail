@@ -20,6 +20,7 @@ Browser Rendering, and Workers AI as an opt-in fallback extractor.
 - **Roster:** `config/watchers.ts` is the source of truth. Set `active: false` to remove a site; it drops out at the next build and is never fetched again.
 - **Scoring:** `config/scoring.ts`. **Leader aliases:** `config/leaders.ts`. **Parking/ad/affiliate lists:** `config/lists.ts`.
 - **Public contract:** `src/types/standings.ts`, shared with `web/`.
+- **Page:** `web/` is plain TypeScript + DOM built with Vite, from the Claude Design handoff. `web/src/view.ts` is markup, `web/src/copy.ts` every label and tooltip, `web/src/main.ts` loading, sorting, popovers (anchored on desktop, bottom sheets under 760px) and theme. Set `VITE_STANDINGS_URL` at build time to load the payload from elsewhere; `?mock` forces the placeholder file.
 - **Storage:** metrics and hashes only. No page HTML or screenshots are kept.
 - **Politeness:** one plain fetch per watcher per hour, identified as `PortWatchWatcher/0.1 (+https://grandtheft.fail/#about)`. A `Disallow` in robots.txt stops all fetches (the team shows as `opted_out`).
 

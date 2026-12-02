@@ -7,7 +7,100 @@
   "pct_max": 100,
   "top_leader": "VIctory-xmem",
   "leader_agreement_count": 2,
-  "reporting_count": 6
+  "reporting_count": 6,
+  "consensus_start_date": "2024-02-17",
+  "consensus_history": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   20.8,
+   34.7,
+   36.7,
+   35.2,
+   44.1,
+   46,
+   48.5,
+   53.6,
+   57,
+   58.9,
+   60.4,
+   67.8,
+   70.3
+  ]
  },
  "census": {
   "total": 12,
@@ -64,49 +157,63 @@
    "label": "Longest NO Streak",
    "watcher_id": "isgta6onpcyet",
    "value": 1093,
-   "display": "1,093 days of NO"
+   "value_text": "1,093",
+   "unit": "days",
+   "note": "Has not once reported YES. Perfect attendance."
   },
   {
    "key": "heaviest_no",
    "label": "Heaviest NO",
    "watcher_id": "isgta6onpcyet",
    "value": 4.7,
-   "display": "4.7 MB per NO"
+   "value_text": "4.7",
+   "unit": "MB per NO",
+   "note": "88 requests and 1,430 KB of JavaScript, all to say one word."
   },
   {
    "key": "most_stale_claiming_fresh",
    "label": "Most Stale While Claiming Fresh",
-   "watcher_id": "portwatchvi-blog",
-   "value": 9,
-   "display": "Claims fresh, unchanged for 9 days"
+   "watcher_id": "isgta6onpcyet",
+   "value": 90,
+   "value_text": "90",
+   "unit": "days unchanged",
+   "note": "Claims 'checked 2 min ago'. Content has never been seen to change."
   },
   {
    "key": "most_monetized",
    "label": "Most Monetized",
-   "watcher_id": "gta6pc-countdown",
-   "value": 8,
-   "display": "2 ad networks, 4 affiliate links"
+   "watcher_id": "isgta6onpcyet",
+   "value": 6,
+   "value_text": "6",
+   "unit": "revenue touchpoints",
+   "note": "3 ad networks, 1 donation link, 2 affiliate links. One NO."
   },
   {
    "key": "most_copied_template",
    "label": "Most Copied Template",
    "watcher_id": "portwatch-vi-xyz",
    "value": 3,
-   "display": "3 copies in the league"
+   "value_text": "3",
+   "unit": "descendants",
+   "note": "The PortWatch VI family. Imitated, never credited."
   },
   {
    "key": "most_wrong",
    "label": "Most Wrong Predictions",
    "watcher_id": "gta6pc-countdown",
    "value": 4,
-   "display": "0 for 4"
+   "value_text": "4",
+   "unit": "missed dates",
+   "note": "Another is pending. The league wishes it well."
   },
   {
    "key": "highest_claimed_viewers",
    "label": "Highest Claimed Viewers",
    "watcher_id": "isgta6onpcyet",
    "value": 48213,
-   "display": "48,213 (claimed)"
+   "value_text": "48,213",
+   "unit": "claimed visitors",
+   "note": "Self-reported. The league cannot check and has not tried."
   }
  ],
  "ticker": [
@@ -191,12 +298,65 @@
    "originality": 15,
    "activity": 15
   },
-  "penalties": {
-   "stale_claim": "−10 for claiming an update in the last 24 h while the page hasn't really changed in over 7 days.",
-   "page_weight": "−1 per MB over 2 MB per NO, capped at −10.",
-   "monetization": "−2 per ad network, −1 per affiliate link, capped at −10. Donation links are free.",
-   "missed_predictions": "−5 per missed predicted date, taken from the 15 prediction points. You can't be wrong if you never guess."
-  }
+  "freshness": [
+   {
+    "grade": "A",
+    "max_days": 1,
+    "points": 25
+   },
+   {
+    "grade": "B",
+    "max_days": 7,
+    "points": 20
+   },
+   {
+    "grade": "C",
+    "max_days": 30,
+    "points": 12
+   },
+   {
+    "grade": "D",
+    "max_days": 90,
+    "points": 5
+   },
+   {
+    "grade": "F",
+    "max_days": null,
+    "points": 0
+   }
+  ],
+  "penalties": [
+   {
+    "key": "stale_claim",
+    "label": "Claiming an update in the last 24 h while unchanged for over 7 days",
+    "amount": "−10"
+   },
+   {
+    "key": "page_weight",
+    "label": "Each MB over 2 MB per NO",
+    "amount": "−1 each, max −10"
+   },
+   {
+    "key": "ad_network",
+    "label": "Each ad network on the page",
+    "amount": "−2 each"
+   },
+   {
+    "key": "affiliate_link",
+    "label": "Each affiliate link (donation links are free)",
+    "amount": "−1 each"
+   },
+   {
+    "key": "monetization_cap",
+    "label": "Ads and affiliate links combined",
+    "amount": "max −10"
+   },
+   {
+    "key": "missed_prediction",
+    "label": "Missed prediction, taken from the accuracy points",
+    "amount": "−5 each"
+   }
+  ]
  },
  "watchers": [
   {
@@ -356,7 +516,8 @@
    "type": "dedicated",
    "team_color": "#2f80ed",
    "rank": 1,
-   "rank_change": 0
+   "rank_change": 0,
+   "blurb": "Top of the table. Has said NO for 13 days running and shows no sign of fatigue."
   },
   {
    "status": "up",
@@ -515,7 +676,8 @@
    "type": "dedicated",
    "team_color": "#f2994a",
    "rank": 2,
-   "rank_change": 1
+   "rank_change": 1,
+   "blurb": "Reports 2,072 visitors. Attendance figures are self-reported and the league has chosen to be happy for them."
   },
   {
    "status": "up",
@@ -672,7 +834,8 @@
    "type": "github",
    "team_color": "#ff4f9a",
    "rank": 3,
-   "rank_change": -1
+   "rank_change": -1,
+   "blurb": "Currently reports YES, on behalf of Vice-Tay. The rest of the league says NO, and the league has asked for the paperwork."
   },
   {
    "status": "down",
@@ -812,7 +975,8 @@
    "type": "dedicated",
    "team_color": "#6fcf97",
    "rank": 4,
-   "rank_change": 2
+   "rank_change": 2,
+   "blurb": "Down for 2 days and counting. The day counter is presumed to be still counting, somewhere."
   },
   {
    "status": "up",
@@ -978,7 +1142,8 @@
    "type": "github",
    "team_color": "#bdbdbd",
    "rank": 5,
-   "rank_change": 0
+   "rank_change": 0,
+   "blurb": "Lightest NO in the league at 0.04 MB. Says what it has to say and leaves."
   },
   {
    "status": "up",
@@ -1125,7 +1290,8 @@
    "type": "dedicated",
    "team_color": "#27ae60",
    "rank": 6,
-   "rank_change": -2
+   "rank_change": -2,
+   "blurb": "Wears the kit of the PortWatch VI family, stitch for stitch. Originality points were deducted at the door."
   },
   {
    "status": "up",
@@ -1235,7 +1401,8 @@
    "type": "dedicated",
    "team_color": "#56ccf2",
    "rank": 7,
-   "rank_change": 0
+   "rank_change": 0,
+   "blurb": "Wears the kit of the PortWatch VI family, stitch for stitch. Originality points were deducted at the door."
   },
   {
    "status": "opted_out",
@@ -1443,7 +1610,8 @@
    "type": "dedicated",
    "team_color": "#2d9cdb",
    "rank": 8,
-   "rank_change": 1
+   "rank_change": 1,
+   "blurb": "Asked not to be watched, via robots.txt, and is not. The league respects a closed door and keeps the seat warm."
   },
   {
    "status": "up",
@@ -2149,7 +2317,8 @@
    "type": "countdown",
    "team_color": "#f2c94c",
    "rank": 9,
-   "rank_change": -1
+   "rank_change": -1,
+   "blurb": "Four predictions, four misses, another pending. The league admires the stamina."
   },
   {
    "status": "parked",
@@ -2427,7 +2596,8 @@
    "type": "dedicated",
    "team_color": "#828282",
    "rank": 10,
-   "rank_change": 0
+   "rank_change": 0,
+   "blurb": "Parked. The domain now answers a different question, namely whether you would like to buy it. Uptime remains excellent."
   },
   {
    "status": "up",
@@ -2560,7 +2730,8 @@
    "type": "dedicated",
    "team_color": "#9b51e0",
    "rank": 11,
-   "rank_change": 0
+   "rank_change": 0,
+   "blurb": "Claims an update 6 min ago. The page has not really changed in 9 days. The clock on it is, to be fair, still running."
   },
   {
    "status": "up",
@@ -3261,7 +3432,8 @@
    "type": "countdown",
    "team_color": "#eb5757",
    "rank": 12,
-   "rank_change": 3
+   "rank_change": 3,
+   "blurb": "Claims an update 2 min ago. The page has not really changed in 90 days. The clock on it is, to be fair, still running."
   }
  ]
 }

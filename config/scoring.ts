@@ -35,10 +35,20 @@ export const SCORING = {
   abandoned_after_days: 30,
 };
 
-/** Rulebook copy for the Rules popover. */
-export const PENALTY_COPY: Record<string, string> = {
-  stale_claim: "−10 for claiming an update in the last 24 h while the page hasn't really changed in over 7 days.",
-  page_weight: "−1 per MB over 2 MB per NO, capped at −10.",
-  monetization: "−2 per ad network, −1 per affiliate link, capped at −10. Donation links are free.",
-  missed_predictions: "−5 per missed predicted date, taken from the 15 prediction points. You can't be wrong if you never guess.",
-};
+/** Rulebook for the Rules popover, published in the standings payload so the page never disagrees with the scorer. */
+export function rulebook() {
+  const P = SCORING.penalties;
+  const grades = [...SCORING.freshness_grades, ["F", null] as [string, number | null]];
+  return {
+    weights: { ...SCORING.weights },
+    freshness: grades.map(([grade, max]) => ({ grade, max_days: max, points: SCORING.freshness_points[grade] })),
+    penalties: [
+      { key: "stale_claim", label: `Claiming an update in the last ${SCORING.stale_claim_fresh_hours} h while unchanged for over ${SCORING.stale_claim_min_days} days`, amount: `${P.stale_claim}` },
+      { key: "page_weight", label: `Each MB over ${P.weight_free_mb} MB per NO`, amount: `${P.weight_per_mb} each, max ${P.weight_cap}` },
+      { key: "ad_network", label: "Each ad network on the page", amount: `${P.per_ad_network} each` },
+      { key: "affiliate_link", label: "Each affiliate link (donation links are free)", amount: `${P.per_affiliate_link} each` },
+      { key: "monetization_cap", label: "Ads and affiliate links combined", amount: `max ${P.monetization_cap}` },
+      { key: "missed_prediction", label: "Missed prediction, taken from the accuracy points", amount: `−${SCORING.prediction.per_miss} each` },
+    ].map((p) => ({ ...p, amount: p.amount.replace(/-/g, "−") })),
+  };
+}

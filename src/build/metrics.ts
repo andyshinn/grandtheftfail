@@ -104,7 +104,7 @@ export function nextNoStreak(prev: number | null, todayStatus: string | null): n
   return 0;
 }
 
-export interface WatcherMetrics extends Omit<Watcher, "rank" | "rank_change"> {
+export interface WatcherMetrics extends Omit<Watcher, "rank" | "rank_change" | "blurb"> {
   rank: number;
   rank_change: number;
   real_changes_30d: number;
