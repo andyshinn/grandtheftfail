@@ -1,0 +1,58 @@
+# Grand Theft Fail
+
+A satirical league table of the GTA 6 "PC port watch" sites, at [grandtheft.fail](https://grandtheft.fail).
+We don't watch the port. We watch the watchers: uptime, real freshness, NO streaks, MB per NO,
+missed predictions and copied templates, all scored like a deadpan sports league.
+
+Everything runs on Cloudflare: one Worker (`fetch`, `scheduled`, `queue`), D1, KV, Queues,
+Browser Rendering, and Workers AI as an opt-in fallback extractor.
+
+## How it works
+
+| Cron | What |
+| --- | --- |
+| `7 * * * *` | Enqueue one check per active watcher (staggered over ~25 min). The consumer fetches the page (and renders it if `needs_render`), hashes the normalized visible text, runs the extractor and writes `checks` + `extractions`. |
+| `37 * * * *` | Build `standings.json` from D1 into KV (`standings:v1`). |
+| `23 4 * * *` | Roll up yesterday (form, streaks, points, rank, daily events), apply 90-day retention, enqueue the daily profiles (page weight, frameworks, monetization, fingerprint, RDAP, crt.sh, GitHub, robots.txt). |
+
+`GET /api/standings.json` serves the KV payload (5 min cache). Everything else is the SPA from Workers Static Assets.
+
+- **Roster:** `config/watchers.ts` is the source of truth. Set `active: false` to remove a site; it drops out at the next build and is never fetched again.
+- **Scoring:** `config/scoring.ts`. **Leader aliases:** `config/leaders.ts`. **Parking/ad/affiliate lists:** `config/lists.ts`.
+- **Public contract:** `src/types/standings.ts`, shared with `web/`.
+- **Storage:** metrics and hashes only. No page HTML or screenshots are kept.
+- **Politeness:** one plain fetch per watcher per hour, identified as `PortWatchWatcher/0.1 (+https://grandtheft.fail/#about)`. A `Disallow` in robots.txt stops all fetches (the team shows as `opted_out`).
+
+## Develop
+
+```bash
+npm install
+npm test             # vitest in the Workers runtime, against trimmed fixtures of the real seed sites
+npm run typecheck
+npm run build        # builds the SPA into web/dist
+npm run dev:web      # SPA only, falls back to web/public/standings.mock.json
+npm run dev          # wrangler dev --local (AI binding disabled locally)
+npm run mock         # regenerate web/public/standings.mock.json
+```
+
+With `npm run dev` running, trigger the crons with
+`curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=7+*+*+*+*"` (then `37+*+*+*+*`).
+Append `?mock` to the page URL to force the mock payload.
+
+### Adding a watcher
+
+1. Save the page and trim it: `node scripts/trim-fixture.mjs page.html test/fixtures/<id>.html`.
+2. Add an entry to `config/watchers.ts` with an `extract` block (selectors, `attr`, `regex`, `map`, `parse`).
+3. Add assertions to `test/extract.test.ts`.
+
+## Deploy
+
+Requires Workers Paid (Browser Rendering, Queues) and a Cloudflare API token with Workers, D1, KV, Queues, Browser Rendering and Workers AI permissions.
+
+```bash
+npx wrangler deploy                 # provisions D1/KV on first deploy, creates the queue binding
+npx wrangler queues create grandtheftfail-checks   # if it doesn't exist yet
+npm run db:migrate:remote
+```
+
+`AI_FALLBACK` is `"off"` by default; set it to `"auto"` to let a site switch to Workers AI after its selectors return nothing three checks in a row.
