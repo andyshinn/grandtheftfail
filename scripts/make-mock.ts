@@ -3,6 +3,7 @@
 // Run with: npm run mock   (Node 22.18+ strips the types)
 
 import { writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import type { FormPip, Standings, Watcher, WatcherHistoryDay } from "../src/types/standings.ts";
 import { freshnessGrade, rank, score } from "../src/build/scoring.ts";
 import { consensus } from "../src/build/standings.ts";
@@ -308,6 +309,6 @@ const standings: Standings = {
   watchers,
 };
 
-const out = new URL("../web/public/standings.mock.json", import.meta.url);
+const out = fileURLToPath(new URL("../web/public/standings.mock.json", import.meta.url));
 writeFileSync(out, JSON.stringify(standings, null, 1) + "\n");
-console.log(`wrote ${out.pathname}: ${watchers.length} watchers, ${JSON.stringify(standings).length} bytes`);
+console.log(`wrote ${out}: ${watchers.length} watchers, ${JSON.stringify(standings).length} bytes`);
