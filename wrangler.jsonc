@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "grandtheftfail",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // SPA from Workers Static Assets; the Worker only answers /api/*.
+  "assets": {
+    "directory": "./web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Kept off :00 on purpose.
+  //   7 * * * *   hourly: enqueue one check per active watcher
+  //  37 * * * *   hourly: build standings.json into KV
+  //  23 4 * * *   daily: rollup, scoring, retention, enqueue profiles
+  "triggers": { "crons": ["7 * * * *", "37 * * * *", "23 4 * * *"] },
+
+  // IDs are filled in by `wrangler deploy` (automatic provisioning) or by hand after `wrangler d1 create`.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "grandtheftfail", "migrations_dir": "migrations" }
+  ],
+  "kv_namespaces": [{ "binding": "KV" }],
+  "queues": {
+    "producers": [{ "binding": "CHECKS", "queue": "grandtheftfail-checks" }],
+    "consumers": [
+      {
+        "queue": "grandtheftfail-checks",
+        "max_batch_size": 1,
+        "max_batch_timeout": 5,
+        "max_concurrency": 2,
+        "max_retries": 2
+      }
+    ]
+  },
+  "browser": { "binding": "BROWSER" },
+  "ai": { "binding": "AI", "remote": true },
+
+  "vars": {
+    "AI_FALLBACK": "off",
+    "USER_AGENT": "PortWatchWatcher/0.1 (+https://grandtheft.fail/#about)",
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+
+  "routes": [{ "pattern": "grandtheft.fail", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

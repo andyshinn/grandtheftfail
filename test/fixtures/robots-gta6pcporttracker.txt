@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /_preview
+Disallow: /_e
+Disallow: /_p/
+Disallow: /_d/
+Disallow: /_ai/
+Disallow: /_n/
+
+Sitemap: https://gta6pcporttracker.net/sitemap.xml

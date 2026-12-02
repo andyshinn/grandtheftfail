@@ -1,0 +1,114 @@
+// The public contract: GET /api/standings.json.
+// Built hourly (:37) into KV and shared with web/. This is the only payload the SPA loads.
+
+export type WatcherKind = "dedicated" | "github" | "countdown";
+export type WatcherStatus = "up" | "down" | "parked" | "opted_out";
+export type ActivityLabel = "active" | "abandoned" | "down" | "parked" | "opted_out";
+export type FormPip = "updated" | "stale" | "down";
+export type FreshnessGrade = "A" | "B" | "C" | "D" | "F";
+export type PortStatus = "no" | "yes" | "unknown";
+
+export type LeaderKey =
+  | "longest_no_streak"
+  | "heaviest_no"
+  | "most_stale_claiming_fresh"
+  | "most_monetized"
+  | "most_copied_template"
+  | "most_wrong"
+  | "highest_claimed_viewers";
+
+export interface Standings {
+  generated_at: string; // ISO
+  last_check_at: string; // most recent hourly check
+  league: {
+    consensus_pct: number | null;
+    pct_min: number | null;
+    pct_max: number | null;
+    top_leader: string | null;
+    leader_agreement_count: number;
+    reporting_count: number; // watchers with a non-null %
+  };
+  census: {
+    total: number;
+    alive: number;
+    stale: number;
+    down: number;
+    parked: number;
+    opted_out: number;
+    by_tld: Record<string, number>;
+    by_host: Record<string, number>;
+    by_framework: Record<string, number>;
+    families: { name: string; founder_id: string; member_ids: string[] }[];
+  };
+  leaders: {
+    key: LeaderKey;
+    label: string;
+    watcher_id: string;
+    value: number;
+    display: string; // e.g. "4.7 MB per NO"
+  }[];
+  ticker: { at: string; watcher_id: string | null; kind: string; text: string }[]; // latest 50
+  scoring: { weights: Record<string, number>; penalties: Record<string, string> };
+  watchers: Watcher[]; // sorted by rank
+}
+
+export interface WatcherHistoryDay {
+  date: string;
+  uptime_pct: number | null;
+  completion_pct: number | null;
+  median_response_ms: number | null;
+  form: FormPip;
+}
+
+export interface Watcher {
+  id: string;
+  name: string;
+  url: string;
+  type: WatcherKind;
+  team_color: string;
+  status: WatcherStatus;
+  activity_label: ActivityLabel;
+  rank: number;
+  rank_change: number;
+  points: number;
+  points_breakdown: Record<string, number>;
+  form: FormPip[]; // last 5 days, oldest first
+  uptime_pct: number | null;
+  median_response_ms: number | null;
+  tls_ok: boolean | null;
+  last_real_change_at: string | null;
+  claimed_last_updated_at: string | null;
+  days_since_real_change: number | null;
+  freshness_grade: FreshnessGrade | null;
+  stale_claim: boolean;
+  no_streak_days: number | null;
+  longest_no_streak: number | null;
+  day_counter: number | null;
+  claimed_start_date: string | null;
+  start_date_delta_days: number | null;
+  port_status: PortStatus | null;
+  port_leader: string | null;
+  port_leader_raw: string | null;
+  leader_completion_pct: number | null;
+  predicted_dates: string[];
+  missed_predictions: number;
+  citations_count: number | null;
+  top_source: string | null;
+  claimed_visitors: number | null;
+  page_weight_mb: number | null;
+  request_count: number | null;
+  js_kb: number | null;
+  frameworks: string[];
+  ads_count: number | null;
+  donation_links: number | null;
+  affiliate_links: number | null;
+  domain_age_days: number | null;
+  registrar: string | null;
+  tld: string | null;
+  host: string | null;
+  cert_issuer: string | null;
+  template_family: string | null; // "solo" or the family name
+  github: { stars: number; forks: number; pushed_at: string; commits_30d: number } | null;
+  extraction_method: "selector" | "ai" | "none";
+  history: WatcherHistoryDay[]; // 90 days, oldest first
+}
