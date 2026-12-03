@@ -19,10 +19,9 @@ const ICON = {
   close: `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
 };
 
-const CREST = `<svg width="38" height="44" viewBox="0 0 38 44" role="img" aria-label="Grand Theft Fail crest" class="crest">
-<path d="M2 2h34v23c0 9-7 14-17 17C9 39 2 34 2 25z" fill="var(--crest)"/>
-<rect x="9" y="10" width="20" height="4" rx="1" fill="#FF4FA3"/><rect x="9" y="17" width="20" height="4" rx="1" fill="#FF8A2B"/>
-<rect x="11" y="24" width="16" height="4" rx="1" fill="#F5B81C"/><rect x="15" y="31" width="8" height="3" rx="1" fill="#F5B81C"/></svg>`;
+// Disk stack logo. Two <img> variants, swapped in CSS on the active theme; decorative, so the link carries the name.
+const BRAND_ICON = `<img class="brand-icon brand-icon--light" src="/assets/logo/icon-simple.svg" width="46" height="46" alt="">\
+<img class="brand-icon brand-icon--dark" src="/assets/logo/icon-simple-dark.svg" width="46" height="46" alt="">`;
 
 /** 3 -> "3 min", 180 -> "3 h", 2880 -> "2 days". */
 function cadence(mins: number): string {
@@ -54,7 +53,7 @@ export function header(d: Standings, v: ViewState): string {
   const mins = (Date.now() - Date.parse(d.last_check_at)) / 60_000;
   const late = mins > 120;
   return `<header class="top">
-  <div class="brand">${CREST}<div class="brand-text"><span class="wordmark">Grand Theft Fail</span><span class="tagline">Tracking the trackers</span></div></div>
+  <a class="brand" href="/" aria-label="Grand Theft Fail, home">${BRAND_ICON}<span class="brand-text"><span class="wordmark">Grand Theft Fail</span><span class="tagline">Tracking the trackers</span></span></a>
   <div class="checked"><span class="cdot${late ? " late" : ""}" aria-hidden="true"></span><span>Last checked: <b data-checked>${esc(agoMins(mins))}</b> · checked hourly</span></div>
   <div class="actions">
     <button type="button" class="btn" data-open="rules">Rules</button>

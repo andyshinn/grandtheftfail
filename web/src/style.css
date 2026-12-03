@@ -4,7 +4,7 @@
 :root {
   --bg: #F4F2EE; --surface: #FFFFFF; --sunk: #EDE9E4; --ink: #16121F; --muted: #5C5670; --line: #DDD8E0;
   --accent: #C4166E; --up: #0A7D88; --onup: #FFFFFF; --stale: #F2B01E; --warn: #B85A00;
-  --down: #C4234A; --ondown: #FFFFFF; --tick: #16121F; --crest: #16121F;
+  --down: #C4234A; --ondown: #FFFFFF; --tick: #16121F;
   --shadow: 0 14px 44px rgba(22, 18, 31, .22);
   --head: "Barlow Condensed", "Arial Narrow", sans-serif;
   --body: Inter, "Helvetica Neue", Arial, sans-serif;
@@ -15,14 +15,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0F0B18; --surface: #191425; --sunk: #120E1D; --ink: #F3EFFA; --muted: #A9A1BE; --line: #342B4A;
     --accent: #FF6FB5; --up: #35C6D2; --onup: #0F0B18; --warn: #FFA24D; --down: #FF7A93; --ondown: #0F0B18;
-    --tick: #231C35; --crest: #2B2242; --shadow: 0 16px 52px rgba(0, 0, 0, .65);
+    --tick: #231C35; --shadow: 0 16px 52px rgba(0, 0, 0, .65);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0F0B18; --surface: #191425; --sunk: #120E1D; --ink: #F3EFFA; --muted: #A9A1BE; --line: #342B4A;
   --accent: #FF6FB5; --up: #35C6D2; --onup: #0F0B18; --warn: #FFA24D; --down: #FF7A93; --ondown: #0F0B18;
-  --tick: #231C35; --crest: #2B2242; --shadow: 0 16px 52px rgba(0, 0, 0, .65);
+  --tick: #231C35; --shadow: 0 16px 52px rgba(0, 0, 0, .65);
   color-scheme: dark;
 }
 
@@ -64,8 +64,16 @@ h3 { font-size: 18px; font-weight: 700; letter-spacing: .05em; padding-bottom: 6
 
 /* ---------- header ---------- */
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px var(--gutter); background: var(--surface); }
-.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
-.crest { flex: none; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; color: inherit; }
+.brand-icon { flex: none; display: block; width: 46px; height: 46px; }
+.brand-icon--dark { display: none; }
+/* Same theme logic as the tokens above: an explicit data-theme wins, otherwise follow the OS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-icon--light { display: none; }
+  :root:not([data-theme="light"]) .brand-icon--dark { display: block; }
+}
+:root[data-theme="dark"] .brand-icon--light { display: none; }
+:root[data-theme="dark"] .brand-icon--dark { display: block; }
 .brand-text { display: flex; flex-direction: column; gap: 3px; }
 .wordmark { font: 800 28px/1 var(--head); letter-spacing: .02em; text-transform: uppercase; }
 .tagline { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
