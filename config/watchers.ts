@@ -1,4 +1,10 @@
 import type { WatcherConfig } from "../src/types/config.ts";
+import { TIER_A1 } from "./roster/tier-a1.ts";
+import { TIER_A2 } from "./roster/tier-a2.ts";
+import { TIER_A3 } from "./roster/tier-a3.ts";
+import { TIER_B } from "./roster/tier-b.ts";
+import { TIER_C1 } from "./roster/tier-c1.ts";
+import { TIER_C2 } from "./roster/tier-c2.ts";
 
 /**
  * The roster. Hand-curated: no submissions, no auto-discovery.
@@ -8,7 +14,8 @@ import type { WatcherConfig } from "../src/types/config.ts";
  * Extractor configs were written from the live sites on 2026-12-02 (Milestone 2).
  * Trimmed copies of what each page looked like then live in test/fixtures/.
  */
-export const WATCHERS: WatcherConfig[] = [
+/** The five sites from the original spec, recon'd for Milestone 2. */
+export const SEED_WATCHERS: WatcherConfig[] = [
   {
     id: "gta6pcporttracker",
     name: "GTA 6 PC Port Tracker",
@@ -46,7 +53,8 @@ export const WATCHERS: WatcherConfig[] = [
       },
       contenders: {
         row: "ol.board > li.board__row",
-        name: { selector: "a.name" },
+        // h3, not a.name: private builds have no repo link, and a.name silently dropped those rows.
+        name: { selector: ".board__who > h3" },
         pct: { selector: ".meter[aria-label]", attr: "aria-label", regex: "Stage\\s*(\\d+)\\s*of\\s*(\\d+)", parse: "ratio" },
         limit: 60,
       },
@@ -127,6 +135,9 @@ export const WATCHERS: WatcherConfig[] = [
     notes: "Static HTML. Shows a 'Partial Nov 28 snapshot · sync unavailable' banner.",
   },
 ];
+
+/** Everyone. Later batches live in config/roster/, one file per recon batch. */
+export const WATCHERS: WatcherConfig[] = [...SEED_WATCHERS, ...TIER_A1, ...TIER_A2, ...TIER_A3, ...TIER_B, ...TIER_C1, ...TIER_C2];
 
 export function activeWatchers(): WatcherConfig[] {
   return WATCHERS.filter((w) => w.active);

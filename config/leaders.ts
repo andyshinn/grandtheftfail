@@ -21,6 +21,45 @@ export const LEADER_ALIASES: Record<string, string> = {
   hyphennn: "hyphennn",
   belobug: "Belobug",
   omonkey: "omonkey",
+
+  // Added with the December 2026 roster (spellings seen across the new watchers).
+  marvisakvictory: "VIctory",
+  projectvictory: "VIctory",
+  victoryfork: "hyphennn", // fxceless/victory-fork, Hyphen's fork
+  victoryforkhyphennn: "hyphennn",
+  hyphen: "hyphennn",
+  cgbjfork: "CGBJ",
+  cgbjcoolfox: "CGBJ",
+  cgbjprivate: "CGBJ",
+  coolfox: "CGBJ",
+  // not cgbjvictory: on gtapcport.org that is JordanFromIT's separate fork
+  xcltranslationlayer: "XCL",
+  xclivall: "XCL",
+  projectleonida: "Leonida",
+  leonidacontinued: "Leonida", // ubiquitarianism/leonida, the continuation after the takedown
+  leonidace: "Leonida CE", // IAmNotSiob/leonida-ce, a different author
+  belobugamd: "Belobug",
+  belobugbuild: "Belobug",
+  belobugamdbuild: "Belobug",
+  belobugvictoryamd: "Belobug",
+  victorybelobugamd: "Belobug",
+  omonkeybuild: "omonkey",
+  zettrox: "ZETTROX",
+  ztrx: "ZETTROX",
+  zettroxztrx: "ZETTROX",
+  dexnom: "DexNom",
+  dexnomraytime: "DexNom",
+  dexnomruntime: "DexNom",
+  whiplash: "DexNom",
+  whiplashdexnomraytime: "DexNom",
+  foxhound: "foxhound", // as the PortWatch VI board spells it
+  scarlettport: "ScarlettPort",
+  revictory: "ReVIctory",
+  fivestarrecomp: "Five Star Recomp",
+  openscarlettce: "OpenScarlett CE",
+  openscarlettcommunityedition: "OpenScarlett CE",
+  projectneptune: "Project Neptune VI",
+  projectneptunevi: "Project Neptune VI",
 };
 
 export function leaderKey(label: string): string {

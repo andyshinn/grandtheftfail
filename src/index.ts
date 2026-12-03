@@ -15,11 +15,17 @@ export const CRON = {
 /** Spread the hourly checks over ~25 minutes so we never hit everyone at once. */
 const STAGGER_WINDOW_S = 25 * 60;
 
+/** Queues accept at most 100 messages per sendBatch. */
+async function sendAll(env: Env, msgs: { body: QueueMessage; delaySeconds: number }[]): Promise<void> {
+  for (let i = 0; i < msgs.length; i += 100) await env.CHECKS.sendBatch(msgs.slice(i, i + 100));
+}
+
 export async function enqueueChecks(env: Env, now: Date): Promise<number> {
   const roster = activeWatchers();
   if (!roster.length) return 0;
   const step = Math.floor(STAGGER_WINDOW_S / roster.length);
-  await env.CHECKS.sendBatch(
+  await sendAll(
+    env,
     roster.map((w, i) => ({
       body: { kind: "check", watcher_id: w.id, scheduled_at: now.toISOString() } satisfies QueueMessage,
       delaySeconds: Math.min(i * step, 43_200),
@@ -32,7 +38,8 @@ export async function enqueueProfiles(env: Env, date: string): Promise<number> {
   const roster = activeWatchers();
   if (!roster.length) return 0;
   const step = Math.floor(STAGGER_WINDOW_S / roster.length);
-  await env.CHECKS.sendBatch(
+  await sendAll(
+    env,
     roster.map((w, i) => ({
       body: { kind: "profile", watcher_id: w.id, date } satisfies QueueMessage,
       delaySeconds: i * step,

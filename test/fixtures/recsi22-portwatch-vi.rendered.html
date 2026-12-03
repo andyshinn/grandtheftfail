@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">PortWatch VI: Does GTA VI run on PC yet?</title>
+  <meta name="description" content="Live tracker of every community effort to recompile, emulate or port the leaked Xbox Series build of GTA VI to PC, scored from groundwork to a game you can play to the end.">
+  <link rel="canonical" href="https://portwatch-vi.xyz/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:site_name" content="PortWatch VI">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portwatch-vi.xyz/">
+  <meta property="og:title" content="Does GTA VI run on PC yet?">
+  <meta property="og:description" content="Every serious recompilation and emulation effort, scored on one ladder. Updated every 3 hours.">
+  <meta property="og:image" content="https://portwatch-vi.xyz/assets/img/social-miami.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Does GTA VI run on PC yet? PortWatch VI, a live tracker of every PC port effort">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="PortWatch VI news" href="news/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=1fe6fd3f">
+</head>
+<body>
+  <a class="skip" href="#race" data-i18n="skip">Skip to the leaderboard</a>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="PortWatch VI home" data-i18n-attr="aria-label:nav.home">
+        <span>PortWatch<b>VI</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+        <a href="#race" data-i18n="nav.race">Race</a>
+        <a href="#news" data-i18n="nav.news">News</a>
+        <a href="#watchlist" data-i18n="nav.watchlist">Watchlist</a>
+        <a href="#toolkit" data-i18n="nav.toolkit">Toolkit</a>
+        <a href="#method" data-i18n="nav.scoring">Scoring</a>
+      </nav>
+      <span class="nav-updated" id="nav-updated" data-i18n="common.loading" title="12/2/2026, 11:00:13 PM">Updated 1h ago</span>
+    <div class="lang-pick"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language: English" title="Language: English"><span>EN</span></button><div class="theme-menu lang-menu" role="menu" hidden=""><button type="button" role="menuitemradio" lang="en" data-lang="en" aria-checked="true"><span>English</span></button><button type="button" role="menuitemradio" lang="pt-BR" data-lang="pt-BR" aria-checked="false"><span>Português (Brasil)</span></button><button type="button" role="menuitemradio" lang="es" data-lang="es" aria-checked="false"><span>Español</span></button><p class="lang-note">Project details and news articles are in English for now.</p></div></div><div class="theme-pick"><button type="button" class="theme-btn" aria-haspopup="true" aria-expanded="false" aria-label="Theme: System" title="Theme: System"></button><div class="theme-menu" role="menu" hidden=""><button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="true"><span>System</span></button><button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span>Light</span></button><button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span>Dark</span></button></div></div></div>
+  </header>
+  <main>
+    <section class="hero has-photo" id="top">
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-photo" id="hero-photo" style="background-image: url(&quot;assets/img/hero-miami.jpg&quot;);"></div>
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="hero-tags">
+            <div class="hero-ctas">
+              <a class="follow-x" href="https://x.com/intent/user?user_id=1132278337295069184" target="_blank" rel="noopener">
+                <span data-i18n="hero.followX">Follow on X</span>
+              </a>
+              <a class="star-gh" href="https://github.com/4lwayz/portwatch-vi" target="_blank" rel="noopener">
+                <span data-i18n="hero.starGh">Star on GitHub</span>
+              </a>
+            </div>
+          </div>
+          <h1 data-i18n="hero.title">Does GTA VI run on&nbsp;PC&nbsp;yet?</h1>
+          <p class="answer" id="answer" data-i18n="answer.notYet">Mostly.</p>
+          <p class="lede" data-i18n="hero.lede">Every serious attempt to recompile, emulate or port the leaked Xbox Series build to PC, scored on one scale from groundwork to a game you can play to the end.</p>
+        </div>
+        <div class="hero-side">
+          <aside class="countdown is-released" id="countdown" aria-live="polite">
+            <p class="cd-label"><span class="cd-pulse" aria-hidden="true"></span><span id="cd-title" data-i18n="cd.drop">Executable released</span></p>
+            <div class="cd-digits" id="cd-digits">
+              <div><span id="cd-d">09</span><small data-i18n="cd.days">days</small></div>
+              <i>:</i>
+              <div><span id="cd-h">09</span><small data-i18n="cd.hours">hours</small></div>
+              <i>:</i>
+              <div><span id="cd-m">32</span><small data-i18n="cd.min">min</small></div>
+              <i>:</i>
+              <div><span id="cd-s">17</span><small data-i18n="cd.sec">sec</small></div>
+            </div>
+            <p class="cd-status" id="cd-status">Time since release. Projects can now try to boot the real thing.</p>
+            <p class="cd-foot" id="cd-foot">Out since Mon, Nov 23, 02:36 PM UTC · <a href="https://www.xda-developers.com/gta-6-xbox-executable-leaked-opening-door-for-pc-recompilation-projects-begin-testing/" target="_blank" rel="noopener">source</a></p>
+          </aside>
+          <aside class="pinned" id="pinned" aria-labelledby="pin-label">
+            <p class="pin-label" id="pin-label">
+              <span data-i18n="pin.label">Pinned</span>
+            </p>
+            <div class="pin-msg">
+              <span class="pin-avatar"><img alt="" decoding="async" src="assets/img/4lwayz-2.jpg"><b aria-hidden="true">4</b></span>
+              <div class="pin-bubble">
+                <p class="pin-head"><b class="pin-name">4lwayz</b><span class="pin-badge" data-i18n="pin.badge">Creator</span><time class="pin-time" datetime="2026-11-28T18:41:58Z" title="11/28/2026, 6:41:58 PM">4d ago</time></p>
+                <p class="pin-text">JOIN THE WHIPLASH FLUXER NOW! EVERYBODY IN HERE!
+<a href="https://fluxer.gg/fIn2oZDW" target="_blank" rel="noopener nofollow">fluxer.gg/fIn2oZDW</a></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <p class="art-credit" id="art-credit"></p>
+    </section>
+    <section class="wrap overall-wrap" aria-labelledby="ov-title">
+      <div class="card overall" id="overall">
+        <div class="overall-head">
+          <div class="ov-main">
+            <p class="kicker" id="ov-title" data-i18n="ov.title">Overall progress · closest effort to playable</p>
+            <div class="big-score"><span id="ov-score">91.3</span><span class="pct">%</span></div>
+            <p class="ov-leader" id="ov-leader">Leader: <a href="#effort-belobug">Belobug</a> <span class="ov-private"><span class="pb-lock" aria-hidden="true"></span>private build on <a href="#effort-marvis">VIctory</a>.</span> Has reached “Playable”.</p>
+          </div>
+          <div class="ov-stats">
+            <div class="ov-stat"><b id="ov-stage">Playable</b><small data-i18n="ov.furthest">Furthest milestone</small></div>
+            <div class="ov-stat"><b id="ov-top3">90.3%</b><small data-i18n="ov.top3">Top-3 average</small></div>
+            <div class="ov-stat"><b id="ov-boot">19 / 41</b><small data-i18n="ov.boot">Boot GTA VI</small></div>
+            <div class="ov-stat"><b id="ov-count">41</b><small data-i18n="ov.count">Efforts tracked</small></div>
+          </div>
+        </div>
+        <div class="mega" id="mega">
+          <div class="mega-markers" id="mega-markers"><a class="marker  is-private" href="#effort-doomsday" style="left:866.0649999999999px;bottom:34px;--i:0" data-tip-title="Doomsday · 82.1%" data-tip="Playable · private build on -">
+                <span class="mk-name">Doomsday · 82.1%</span>
+                <span class="mk-face"><img src="assets/img/efforts/doomsday.jpg" alt="" loading="lazy" data-fallback="Do"><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a><a class="marker  is-private" href="#effort-darkworldhm" style="left:908.0649999999999px;bottom:34px;--i:1" data-tip-title="darkworldhm · 84.8%" data-tip="Playable · private build on VIctory">
+                <span class="mk-name">darkworldhm · 84.8%</span>
+                <span class="mk-face"><span class="mk-fallback">da</span><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a><a class="marker  is-private" href="#effort-notnozy" style="left:950.0649999999999px;bottom:34px;--i:2" data-tip-title="NotNozy · 87.1%" data-tip="Playable · private build on -">
+                <span class="mk-name">NotNozy · 87.1%</span>
+                <span class="mk-face"><span class="mk-fallback">No</span><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a><a class="marker  is-private" href="#effort-cgbj" style="left:992.0649999999999px;bottom:34px;--i:3" data-tip-title="CGBJ · 89.6%" data-tip="Playable · private build on VIctory, XCL">
+                <span class="mk-name">CGBJ · 89.6%</span>
+                <span class="mk-face"><img src="assets/img/efforts/cgbj.png" alt="" loading="lazy" data-fallback="CG"><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a><a class="marker " href="#effort-victory-nvidia" style="left:1034.065px;bottom:34px;--i:4" data-tip-title="VIctory-NVIDIA · 90%" data-tip="Playable · Compatibility layer">
+                <span class="mk-name">VIctory-NVIDIA · 90%</span>
+                <img src="https://github.com/trustno1-coder.png?size=88" alt="" loading="lazy" data-fallback="VI">
+              </a><a class="marker is-leader is-private" href="#effort-belobug" style="left:1076.065px;bottom:34px;--i:5" data-tip-title="Belobug · 91.3%" data-tip="Playable · private build on VIctory">
+                <span class="mk-name">Belobug · 91.3%</span>
+                <span class="mk-face"><span class="mk-fallback">Be</span><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a></div>
+          <div class="mega-track"><div class="mega-fill" id="mega-fill" data-width="91.3" data-seen="1"></div><div class="mega-ticks" id="mega-ticks"><i style="left:10%"></i><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i></div></div>
+          <div class="mega-labels" id="mega-labels" style="height: 50px;"><div class="mega-label is-reached" style="left: 0%; top: 0px;" data-tip="Loader, system libraries, shader translation and graphics layer, built before the executable exists." data-tip-title="Groundwork"><b>0%</b><span class="dot"></span>Groundwork</div><div class="mega-label is-reached" style="left: 10%; top: 0px;" data-tip="GTA VI's executable is mapped, its imports resolve and its own code starts running." data-tip-title="Exe runs"><b>10%</b><span class="dot"></span>Exe runs</div><div class="mega-label is-reached" style="left: 20%; top: 0px;" data-tip="The game draws its first real frames: logos, a loading screen or the intro." data-tip-title="First frame"><b>20%</b><span class="dot"></span>First frame</div><div class="mega-label is-reached" style="left: 30%; top: 0px;" data-tip="The title screen or first menus are reached and respond to input." data-tip-title="Main menu"><b>30%</b><span class="dot"></span>Main menu</div><div class="mega-label is-reached" style="left: 40%; top: 0px;" data-tip="Story mode loads into the game world and draws it, however broken." data-tip-title="In the world"><b>40%</b><span class="dot"></span>In the world</div><div class="mega-label is-reached" style="left: 50%; top: 0px;" data-tip="You control a character in the world: move around, with the HUD or pause menu working." data-tip-title="Playable"><b>50%</b><span class="dot"></span>Playable</div><div class="mega-label is-next" style="left: 100%; top: 0px;" data-tip="The whole game can be finished, looking like the console, at 30 FPS or better, without crashing." data-tip-title="Complete"><b>100%</b><span class="dot"></span>Complete</div><p class="mega-zone" data-tip="Past Playable, the last 50 points come from four tracks side by side. Story and rendering follow the written steps below." data-tip-title="Playing well: four tracks">Story progress · Rendering · Performance · Stability</p></div>
+        </div>
+        <div class="ov-history" id="ov-history"><p>Leader's score, day by day</p>
+    </div>
+      </div>
+      <div class="team-bars" id="team-bars">
+  <details class="team card" id="team-whiplash">
+    <summary class="team-head">
+      <img class="team-avatar" src="assets/img/efforts/whiplash.jpg" alt="" loading="lazy" data-hide-on-error="">
+      <span class="team-title">
+        <span class="kicker">Team progress</span>
+        <span class="team-name">Whiplash<span class="team-private"><span class="pb-lock" aria-hidden="true"></span>Private build</span></span>
+      </span>
+      <span class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="Whiplash's progress towards its goals"><span class="bar-fill" data-width="60" data-seen="1"></span></span>
+      <span class="team-score">60<small>%</small></span>
+      <span class="team-toggle"><span class="team-show">Details</span><span class="team-hide">Hide details</span></span>
+    </summary>
+    <div class="team-body">
+      <p class="team-summary">Whiplash is working towards a 1:1 match with the Xbox Series X version on medium-to-high-end PCs: rendered at 1440p native, like the Series X, then upscaled to 4K.</p>
+      <div class="team-parts"><div class="team-part">
+      <p class="tp-head"><b>Visual parity</b><span>counts for 47%</span><b class="tp-val">90%</b></p>
+      <div class="bar-track"><div class="bar-fill" data-width="90" data-seen="1"></div></div>
+      <p class="tp-note">How close the picture is to the Series X version, including ray tracing on NVIDIA and AMD.</p>
+    </div><div class="team-part">
+      <p class="tp-head"><b>Memory usage</b><span>counts for 33%</span><b class="tp-val">20%</b></p>
+      <div class="bar-track"><div class="bar-fill" data-width="20" data-seen="1"></div></div>
+      <p class="tp-note">Video memory use is still too high for most graphics cards, which keeps the build out of reach for most PCs.</p>
+    </div><div class="team-part">
+      <p class="tp-head"><b>Frame rate</b><span>counts for 20%</span><b class="tp-val">17 / 30 fps</b></p>
+      <div class="bar-track"><div class="bar-fill" data-width="56.666666666666664" data-seen="1"></div></div>
+      <p class="tp-note">Frames per second now, against the 30 fps goal.</p>
+    </div></div>
+      <h4 class="team-goals-title">Goals</h4><ul class="team-goals"><li>Windows, with possible Linux support (experimental)</li><li>1440p native, upscaled to 4K</li><li>1:1 visuals with the Series X</li><li>Ray tracing on NVIDIA and AMD</li><li>Video memory use most PCs can handle</li><li>30 fps on medium-to-high-end PCs</li></ul>
+      <p class="team-later"><b>After 100%:</b> The team might work on support for lower-end PCs.</p>
+      <p class="team-access"><span class="pb-lock" aria-hidden="true"></span>Private: builds are shared only inside the team's own server and aren't hosted or linked anywhere, so a download that claims to be Whiplash's is fake.</p>
+      <p class="team-foot">Updated Nov 28, 2026</p>
+    </div>
+  </details></div>
+    </section>
+    <section class="wrap section changes-section" id="changes" aria-labelledby="changes-title">
+      <div class="changes-card card">
+        <h2 class="mini-title" id="changes-title" data-i18n="changes.title">What changed</h2>
+        <ol class="changes" id="changes-list"><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted gitlab.com/Ahmet-Dedeler/Percy6Stars (substance 44).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted gitlab.com/Ahmet-Dedeler/SixNG (substance 52).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted gitlab.com/Ahmet-Dedeler/OpenScarlett (substance 39).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted gitlab.com/Xbygone/victory-bygone-deletion_scheduled-89606450 (substance 44).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted gitlab.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering (substance 52).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted gitlab.com/Ahmet-Dedeler/GTA6-Asset-Info (substance 44).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted b1tninja/gta6 (tool, substance 37).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted rpfexplorer/ViceViewerVI (possible effort, substance 43).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted SentinelInteractive/SentinelVI (tool, substance 37).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted cyberpulse2077/OpenSix (tool, substance 67).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted Wjesuah28/rpf9-forge (possible effort, substance 52).</span></li><li><span class="ck ck-new"></span><time>Dec 2</time><span>Scout spotted Mashrien/game-archive-stream (possible effort, substance 51).</span></li></ol>
+      </div>
+    </section>
+    <section class="wrap section" id="race" aria-labelledby="race-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="race.kicker">Leaderboard</p>
+          <h2 id="race-title" data-i18n="race.title">The race</h2>
+          <p class="sub" data-i18n="race.sub">The efforts with public code, ranked by how close each is to running the game. Scores come from each project's public README, commits and issues. Self-reported claims are labelled. Private builds are listed below the race, without a rank.</p>
+        </div>
+        <div class="controls">
+          <div class="chips" id="race-chips" role="group" aria-label="Filter efforts" data-i18n-attr="aria-label:race.filterLabel"><button class="chip is-on" data-filter="all">All</button><button class="chip" data-filter="AMD" title="Runs on AMD graphics cards">AMD</button><button class="chip" data-filter="NVIDIA" title="Runs on NVIDIA graphics cards">NVIDIA</button></div>
+          <label class="sort"><span data-i18n="race.sort">Sort</span>
+            <select id="sort">
+              <option value="score" data-i18n="race.sortScore">Progress</option>
+              <option value="stars" data-i18n="race.sortStars">Stars</option>
+              <option value="active" data-i18n="race.sortActive">Recently active</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ol class="race" id="race-list">
+  <li class="effort is-top" id="effort-victory-nvidia">
+    <div class="e-rank">1</div>
+    <div class="e-main">
+      <div class="e-top">
+        <img class="e-avatar" src="https://github.com/trustno1-coder.png?size=88" alt="" loading="lazy" data-hide-on-error="">
+        <div class="e-title">
+          <h3><a href="https://github.com/trustno1-coder/VIctory-NVIDIA" target="_blank" rel="noopener">VIctory-NVIDIA</a></h3>
+          <p class="e-by">trustno1-coder/VIctory-NVIDIA</p>
+        </div>
+        <div class="e-score"><b>90<span>%</span></b><small>Playable</small></div>
+      </div>
+      <div class="tags"><span class="tag">Compatibility layer</span><span class="tag tag-gta">GTA VI only</span><span class="tag tag-nvidia" title="Runs on NVIDIA graphics cards">NVIDIA</span><span class="tag tag-ok" title="PortWatch has seen this build running">Verified by PortWatch</span><span class="tag tag-stale">Repo gone (404)</span><a class="tag tag-stale" href="https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-2.md" target="_blank" rel="noopener" title="Named in a DMCA notice in GitHub's public log">DMCA notice 2026-12-01</a></div>
+      <p class="e-summary">An NVIDIA fork of VIctory on readmet3xt-lab's foxhound, with DLSS, frame generation and an in-game settings menu. PortWatch has verified it: about as playable as the leaders, at 20 fps without frame generation and without crashes.</p>
+      <div class="bar" aria-label="VIctory-NVIDIA progress 90 percent">
+        <div class="bar-track"><div class="bar-fill" data-width="90" data-seen="1"></div><div class="bar-ticks"><i style="left:10%"></i><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i></div></div>
+        <div class="ladder">
+      <span class="is-reached" title="Loader, system libraries, shader translation and graphics layer, built before the executable exists.">Groundwork</span>
+      <span class="is-reached" title="GTA VI's executable is mapped, its imports resolve and its own code starts running.">Exe runs</span><span class="is-reached" title="The game draws its first real frames: logos, a loading screen or the intro.">First frame</span><span class="is-reached" title="The title screen or first menus are reached and respond to input.">Main menu</span><span class="is-reached" title="Story mode loads into the game world and draws it, however broken.">In the world</span><span class="is-reached" title="You control a character in the world: move around, with the HUD or pause menu working.">Playable</span>
+    </div>
+    <div class="tracks">
+    <div class="trk" title="How far into the game you can play.">
+        <span class="trk-label">Story progress</span>
+        <span class="trk-bar"><i data-width="80" data-seen="1"></i></span>
+        <span class="trk-val">Half the story</span>
+      </div><div class="trk" title="How close the picture is to the console.">
+        <span class="trk-label">Rendering</span>
+        <span class="trk-bar"><i data-width="75" data-seen="1"></i></span>
+        <span class="trk-val">Close to the console, minor glitches</span>
+      </div><div class="trk" title="Average FPS ÷ 30, on a named PC.">
+        <span class="trk-label">Performance</span>
+        <span class="trk-bar"><i data-width="66.66666666666666" data-seen="1"></i></span>
+        <span class="trk-val">20 FPS</span>
+      </div><div class="trk" title="From crashing constantly to stable over long sessions.">
+        <span class="trk-label">Stability</span>
+        <span class="trk-bar"><i data-width="100" data-seen="1"></i></span>
+        <span class="trk-val">Stable</span>
+      </div>
+  </div>
+      </div>
+      <div class="e-details">
+        <div class="notes">
+          <div class="works"><h4>What works</h4><ul><li>Platform in its README: GeForce RTX 5070 12 GB, Ryzen 7 9800X3D, 64 GB RAM, Windows 11</li><li>20 fps without frame generation, no crashes, verified by PortWatch. README: 26-30 fps in the opening</li><li>DLSS upscaling and frame generation, 2x to 6x on RTX 50 cards, switched from an in-game F1 menu</li></ul></div>
+          <div class="blocks"><h4>What's blocking</h4><ul><li>No ray tracing by default; switching it on gives about 3 fps and a broken picture</li><li>Stutters, worst on a first run while shaders compile; frame generation needs an RTX 40 or later</li><li>Mostly foxhound's code; its release exe is unsigned and can't be checked against the source, so build it yourself</li></ul></div>
+        </div>
+      </div>
+      <div class="e-foot">
+        <span class="stat-i" title="Stars">11k</span>
+        <span class="stat-i" title="Forks">3.3k</span>
+        <span class="stat-i" title="Open issues">2.2k</span>
+        <span class="stat-i" title="Commits in the last 7 days">100+ commits / 7d</span>
+        <span class="stat-i" title="Last push">pushed 1d ago</span>
+        <span class="spacer"></span>
+        <span class="w-muted" title="When this score was last reviewed">Reviewed 2026-11-27</span>
+        <button class="toggle" data-toggle="" aria-expanded="true">Hide details</button>
+        <a class="gh-link" href="https://github.com/trustno1-coder/VIctory-NVIDIA" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </li>
+  <li class="effort is-top" id="effort-dexnom">
+    <div class="e-rank">2</div>
+    <div class="e-main">
+      <div class="e-top">
+        <img class="e-avatar" src="https://github.com/DexNom.png?size=88" alt="" loading="lazy" data-hide-on-error="">
+        <div class="e-title">
+          <h3><a href="https://github.com/DexNom/VIctory" target="_blank" rel="noopener">DexNom</a></h3>
+          <p class="e-by">DexNom/VIctory</p>
+        </div>
+        <div class="e-score"><b>77.4<span>%</span></b><small>Playable</small></div>
+      </div>
+      <div class="tags"><span class="tag">Compatibility layer</span><span class="tag tag-gta">GTA VI only</span><span class="tag tag-amd" title="Runs on AMD graphics cards">AMD</span><span class="tag tag-ok" title="PortWatch has seen this build running">Verified by PortWatch</span><span class="tag tag-stale">Repo gone (404)</span></div>
+      <p class="e-summary">DexNom Runtime, a fork of VIctory for AMD Radeon, tested on a Radeon RX 7900 XTX. It builds on ZSlayerHQ's victory-world-runtime with its own fixes for shaders, texture streaming and GPU memory. PortWatch has seen it running with ray-traced lighting working, the first AMD build on our board to get it. Its picture is the best-rated on our board, though lighting and materials still have problems, and it plays through missions at about 3-4 fps (about 1 fps with ray tracing on), rarely crashing.</p>
+      <div class="bar" aria-label="DexNom progress 77.4 percent">
+        <div class="bar-track"><div class="bar-fill" data-width="77.4" data-seen="1"></div><div class="bar-ticks"><i style="left:10%"></i><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i></div></div>
+        <div class="ladder">
+      <span class="is-reached" title="Loader, system libraries, shader translation and graphics layer, built before the executable exists.">Groundwork</span>
+      <span class="is-reached" title="GTA VI's executable is mapped, its imports resolve and its own code starts running.">Exe runs</span><span class="is-reached" title="The game draws its first real frames: logos, a loading screen or the intro.">First frame</span><span class="is-reached" title="The title screen or first menus are reached and respond to input.">Main menu</span><span class="is-reached" title="Story mode loads into the game world and draws it, however broken.">In the world</span><span class="is-reached" title="You control a character in the world: move around, with the HUD or pause menu working.">Playable</span>
+    </div>
+    <div class="tracks">
+    <div class="trk" title="How far into the game you can play.">
+        <span class="trk-label">Story progress</span>
+        <span class="trk-bar"><i data-width="50" data-seen="1"></i></span>
+        <span class="trk-val">First act</span>
+      </div><div class="trk" title="How close the picture is to the console.">
+        <span class="trk-label">Rendering</span>
+        <span class="trk-bar"><i data-width="85" data-seen="1"></i></span>
+        <span class="trk-val">Close to the console, minor glitches</span>
+      </div><div class="trk" title="Average FPS ÷ 30, on a named PC.">
+        <span class="trk-label">Performance</span>
+        <span class="trk-bar"><i data-width="10" data-seen="1"></i></span>
+        <span class="trk-val">3 FPS</span>
+      </div><div class="trk" title="From crashing constantly to stable over long sessions.">
+        <span class="trk-label">Stability</span>
+        <span class="trk-bar"><i data-width="70" data-seen="1"></i></span>
+        <span class="trk-val">Rarely crashes</span>
+      </div>
+  </div>
+      </div>
+      <div class="e-details">
+        <div class="notes">
+          <div class="works"><h4>What works</h4><ul><li>Platform: AMD Radeon RX 7900 XTX, Windows x64</li><li>Ray-traced lighting working, seen by PortWatch: the first AMD build on our board to get it</li><li>Best-rated picture on our board; plays through missions</li><li>Translates 25,742 of the 25,758 shaders in its test archive; all 2,191 vertex shaders pass Microsoft's DXIL validator (its report)</li><li>Builds from source with its own Setup.cmd; no prebuilt downloads; GPL-3.0</li></ul></div>
+          <div class="blocks"><h4>What's blocking</h4><ul><li>About 1 fps with ray-traced lighting on; 3.5-4 fps indoors in Chapter 1's city without it (its test report)</li><li>Its README still calls ray-traced lighting experimental, and its test report finds interior lighting wrong (overexposed doorways, dark objects)</li><li>Tested on one AMD card only; not yet reproduced by others</li></ul></div>
+        </div>
+      </div>
+      <div class="e-foot">
+        <span class="stat-i" title="Stars">1.7k</span>
+        <span class="stat-i" title="Forks">254</span>
+        <span class="stat-i" title="Open issues">227</span>
+        <span class="stat-i" title="Commits in the last 7 days">100+ commits / 7d</span>
+        <span class="stat-i" title="Last push">pushed 2d ago</span>
+        <span class="spacer"></span>
+        <span class="w-muted" title="When this score was last reviewed">Reviewed 2026-11-25</span>
+        <button class="toggle" data-toggle="" aria-expanded="true">Hide details</button>
+        <a class="gh-link" href="https://github.com/DexNom/VIctory" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </li>
+  </ol>
+      <div class="private-builds" id="private-builds">
+        <h3 class="pb-title"><span class="pb-lock" aria-hidden="true"></span><span data-i18n="private.title">Private builds · not ranked</span></h3>
+        <p class="sub" data-i18n="private.sub">These have no public code, so nobody outside the group can check or run them. Each one names the public project it builds on, and that project keeps its place in the race.</p>
+        <ul class="pb-list" id="private-list">
+  <li class="pb" id="effort-cgbj">
+    <div class="pb-top">
+      <img class="e-avatar" src="assets/img/efforts/cgbj.png" alt="" loading="lazy" data-hide-on-error="">
+      <div class="e-title">
+        <h3><a href="news/2026-11-24-cgbj-in-game.html">CGBJ</a></h3>
+        <p class="e-by">Private code · based on VIctory and XCL</p>
+      </div>
+      <div class="pb-stage"><b>89.6<span>%</span></b><small>Playable · not ranked</small></div>
+    </div>
+    <div class="tags">
+      <span class="tag tag-based">Built on <a href="#effort-marvis">VIctory</a> and <a href="#effort-xcl">XCL</a></span>
+      <span class="tag tag-self" title="How PortWatch knows about this build">Evidence: Checked by PortWatch with the group</span>
+      <span class="tag tag-stale">No public code</span>
+      <a class="tag tag-proof" href="https://v.redd.it/137k5pow5w3i1" target="_blank" rel="noopener nofollow" title="https://v.redd.it/137k5pow5w3i1">Watch video ↗</a>
+    </div>
+    <p class="e-summary">Private VIctory/XCL build, PortWatch-verified. Owner rates story progress at 80%, rendering 0.7 and stability 0.85. It averages 25 fps with 8 GB system RAM and 16 GB VRAM. Its code was public briefly and is offline now.</p>
+    <div class="pb-ladder"><div class="ladder">
+      <span class="is-reached" title="Loader, system libraries, shader translation and graphics layer, built before the executable exists.">Groundwork</span>
+      <span class="is-reached" title="GTA VI's executable is mapped, its imports resolve and its own code starts running.">Exe runs</span><span class="is-reached" title="The game draws its first real frames: logos, a loading screen or the intro.">First frame</span><span class="is-reached" title="The title screen or first menus are reached and respond to input.">Main menu</span><span class="is-reached" title="Story mode loads into the game world and draws it, however broken.">In the world</span><span class="is-reached" title="You control a character in the world: move around, with the HUD or pause menu working.">Playable</span>
+    </div>
+    <div class="tracks">
+    <div class="trk" title="How far into the game you can play.">
+        <span class="trk-label">Story progress</span>
+        <span class="trk-bar"><i data-width="80" data-seen="1"></i></span>
+        <span class="trk-val">Half the story</span>
+      </div><div class="trk" title="How close the picture is to the console.">
+        <span class="trk-label">Rendering</span>
+        <span class="trk-bar"><i data-width="70" data-seen="1"></i></span>
+        <span class="trk-val">Lit, but major effects missing</span>
+      </div><div class="trk" title="Average FPS ÷ 30, on a named PC.">
+        <span class="trk-label">Performance</span>
+        <span class="trk-bar"><i data-width="83.33333333333334" data-seen="1"></i></span>
+        <span class="trk-val">25 FPS</span>
+      </div><div class="trk" title="From crashing constantly to stable over long sessions.">
+        <span class="trk-label">Stability</span>
+        <span class="trk-bar"><i data-width="85" data-seen="1"></i></span>
+        <span class="trk-val">Rarely crashes</span>
+      </div>
+  </div></div>
+    <a class="pb-more" href="news/2026-11-24-cgbj-in-game.html">Read our report →</a>
+  </li>
+  </ul>
+      </div>
+    </section>
+    <section class="wrap section" id="news" aria-labelledby="news-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="news.kicker">What's happening</p>
+          <h2 id="news-title" data-i18n="news.title">News</h2>
+          <p class="sub" data-i18n="news.sub">The moves that matter around the leak: takedowns, confirmed leaks, legal news and scams. Short summaries in our own words, with links to the original reporting.</p>
+        </div>
+        <a class="more-link" href="news/" data-i18n="news.all">All news</a>
+      </div>
+      <div class="news" id="news-list">
+    <a class="story " href="news/2026-11-27-belobug-dmca.html" data-story="2026-11-27-belobug-dmca">
+      <div class="story-media"><div class="cover cover-Takedown"></div><span class="story-cat">Takedown</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-27T18:33:11Z">Nov 27, 2026, 06:33 PM</time>
+        <h3>Exclusive: GitHub removes Belobug's GTA VI build over its Terms of Service</h3>
+        <p>The repository and GitHub account behind the best-rated build on our board are gone. PortWatch has confirmed that GitHub removed them for violating its Terms of Service.</p>
+      </div>
+    </a><div class="news-list">
+    <a class="story is-small" href="news/2026-11-26-multiplayer-running.html" data-story="2026-11-26-multiplayer-running">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Port</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-26T22:42:00Z">Nov 26, 2026, 10:42 PM</time>
+        <h3>Exclusive: GTA VI multiplayer is running on PC</h3>
+        <p>TeK's group has players, cars and proximity voice chat working at a stable 25 to 30 fps, on a private fork of CGBJ's build. PortWatch has verified the video is real.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-25-belobug-way-ahead.html" data-story="2026-11-25-belobug-way-ahead">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Port</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-25T11:02:05Z">Nov 25, 2026, 11:02 AM</time>
+        <h3>We've seen Belobug's AMD build, and it's way ahead</h3>
+        <p>GTA VI's open world looks close to the retail game on an all-AMD PC, and it plays through missions. It runs at about 3 fps, but nothing else on our board looks like it.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-25-zettrox-no-crashes.html" data-story="2026-11-25-zettrox-no-crashes">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Port</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-25T03:00:13Z">Nov 25, 2026, 03:00 AM</time>
+        <h3>ZETTROX's GTA VI build looks uncrashable so far</h3>
+        <p>It hasn't crashed once from Lucia's prologue to Jason's first mission, and it's slowly heading for free roam. Something in it is different.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-25-prologue-gone-fishing.html" data-story="2026-11-25-prologue-gone-fishing">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Port</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-25T00:38:35Z">Nov 25, 2026, 12:38 AM</time>
+        <h3>GTA VI builds clear Lucia's prologue and reach Jason's first mission</h3>
+        <p>Private builds now play through the opening and into "Gone Fishing", though most still render badly and vehicles rarely work.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-24-take-two-dmca-leonida-forks.html" data-story="2026-11-24-take-two-dmca-leonida-forks">
+      <div class="story-media"><div class="cover cover-Takedown"></div><span class="story-cat">Takedown</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-24T22:09:11Z">Nov 24, 2026, 10:09 PM</time>
+        <h3>Take-Two's first GTA VI port takedown disables Leonida and 3,007 forks</h3>
+        <p>A DMCA notice published by GitHub on Tuesday targets the Leonida repository, and GitHub applied it to the project's entire fork network.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-24-new-progress-scale.html" data-story="2026-11-24-new-progress-scale">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Port</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-24T20:38:08Z">Nov 24, 2026, 08:38 PM</time>
+        <h3>PortWatch's new scale: Playable is halfway, finishing the game is 100%</h3>
+        <p>Getting into GTA VI is now half the bar. The other half is how far you can play, how right it looks, how fast it runs and how long it keeps running.</p>
+      </div>
+    </a></div></div>
+      <div class="headlines card">
+        <h3 class="mini-title">Latest headlines <span class="w-muted">· gathered automatically from news feeds every 3 hours</span></h3>
+        <ul><li><a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxOVEpBZ3lLemZwRlFDN09BaHBvUmJMR0VlZWpxSGhYOFJIbXhoOTlmZEdtNmlKWmVkbmhoUFhxUnFyZndMNFBIbGF2VTRnMS16RGtzZVBlaFNUR0ZNSjg3amRDNXQyYzQ0cXhTZk1ZNGMwelo1RGM3YklONTVaTk9sQlEyNVBZQ29ZbjdCZ0R1RF83NFRoTDlKTmNsbUNDWk1acnR5Q1lpWWVtcVJaN3NJeTFEakhmd0E4bGNldWlWMHJ1R055Ni0xMzl6ZXk3SzBMaEpmSnJrUUk1WV80?oc=5" target="_blank" rel="noopener noreferrer">Rockstar Reportedly Shelled Out Tens of Millions for GTA 6's Music, According to Leaked Licensing Details</a><span>IGN · 3h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNeEZtbklZcGJ4V3pkWUZ3VnN6MUtPOTlCZ0dYYUlxd2tCcTdVbUxjeklnc1d0bkpDaXpXaGNlRjQ1dGNfdHNJUnJVMXFJRFcxOC15dXlGbXdiQk1ET0JCMGFSQUoyT3VvMnpUeEZNczdkeG1sRDczSHFCYTFFSjc2Wm9DU2FRUHM3M1J0bWpxaDZ6Mm5fVW9TYldlQQ?oc=5" target="_blank" rel="noopener noreferrer">Xbox GDK Leak: 3 GPU Vendors, 0 Verified GTA 6 PC Builds</a><span>shattered.io · 3h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQU3BKN2ZyTGRtdUNvODltMC1IQzE3dUllak5nWVJxa1lXTlVKeE9fWjJ2cWU5QW1tQlIySXcwM21zOTJuWlZOQm1XWmZfTF9Nd0FaSF80VVJ4RERBVWhyWk05UVJuenUtdnYyU0lqT2xvc29nbzZRNlJEYlBiX2kyVDNZb3NJbXNTYWkyLVFabHV2bVZlQndWOEZ3Qk5DTWlaOGxDNU90emF3NDdFTENfcy0tVQ?oc=5" target="_blank" rel="noopener noreferrer">Unofficial GTA 6 PC port hits 69 FPS on RTX 2070 Super and Core i7-10700</a><span>GameGPU · 4h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5SUnU0U0xqbGR3TTg5SVV3SkN0ak5SWWo1X3BSd011LTM1a3ItSzRVZEJQZTl4QXA0X1pkMlMwWnZGTnZaa3d6cXBEVnZseXNLU2I1U0x3Yjl3ZmpjUmpIUExXVG1kWE9ORHN5ZURra1ZNZE56VWhCLVFR?oc=5" target="_blank" rel="noopener noreferrer">Take-Two takes down unofficial Grand Theft Auto 6 PC projects</a><span>games.gg · 4h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTFA5UldRbldvZDExQnJXc3hoMHc5a01seF9CU2RkQmpVODVTRUpqWEpOUzZ3UEdFOGExM0cwMGg1WFo5bTB3V2l0Q0NYbmY1SHhiY0d4a2tSX184SUhjM1dUUWxuSW9YQ2p4Yi1iZ1N4NklxRmtxWUgzdQ?oc=5" target="_blank" rel="noopener noreferrer">GTA 6 hasn’t even been out 2 weeks and we already have faceless ‘leaks’ about its Online mode</a><span>Destructoid · 5h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMikAJBVV95cUxNeFA2Um11YThnc2JQSHd4RzB0clFQaWhUMGZxWWs1Nng0QmJySnRWcUNYZDZGRXFnZEdGc3ZtejJwOWlLQjBmUFp6U25uWF9WZ1IwSmxFWlluTmJ6dFBwTk9tNDdPR0gyOTNQbVRpRXNsRkllZWxDaW54WjRIVGJVd1VtcnE3NkEyOVF0RVBMems3eFc5dzg5bGVMSDc1blE3VVBlWmpVMWNVdGNQUGxXTmd6a1lNQ1hyME5xdVlUcWVfWGU0eGJocE9kVFV5WXFFT1BVS2ZIbzRvTVlvMlhXOUNoS1F4Q0o4SWRkb0NxbE14eXdPUlhvMTJueVZYaFFiYXRPbFh0NXUtQXg4dVhHdg?oc=5" target="_blank" rel="noopener noreferrer">11 unofficial GTA 6 PC porting efforts taken off the streets after Take-Two launch copyright raid on GitHub, citing fears about "leaked console binaries"</a><span>Rock Paper Shotgun · 7h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1OLXNIMFNtY0NFTjF6bl9IS1JPZHpsUFROWUF1SWZ1QmU0OVRVTkw0Z25mcU9iYWdLVU0ydkgza09rdzFUd2E5NDVERm1SbVdhZWdYb3NTYUVMSUtwVm15Ylp4dWhCV0h3SzZVTXJMYTlhMUc3TW1OMkpWRTJoaUk?oc=5" target="_blank" rel="noopener noreferrer">GTA 6 PC Port Purge Intensifies as Take-Two Forces 7,900 GitHub Repositories Offline</a><span>JournalArta · 7h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOVWl2OHBQV3dpSk52RTNuSVVWWFRfeUNqUTV1QWpnUE1kanotRE1uTW50NnRCOE82SjhFX1F6VmxMODY2cFd1d01ZbU1XaENkT2d4clpiTVRISlktTTlBWnBRS01vLTRGTjR3dVp2T25CUmRFZjRoeHNfeEd3RW1obHpTTzI3MmhQRE9iOGo2M0JROTZqUVlXRFNFNFlBNHVSU2c?oc=5" target="_blank" rel="noopener noreferrer">GTA 6's PC port is running on a nearly 10 year-old GPU, and it’s actually playable at 720p</a><span>MakeUseOf · 7h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQeC1Md3Joc1N0SC1mLWVScF9fZU9MbEQ2cnZTWjJTd2N4ZXp0N3NkaktNSmRXMUFjY1NPbC1TdFZ3LTVzVmlqeEl2bXVuczVuT1JtSFBGMzlxeFY2cUlzOUtxYk1waVVyUjkyc2dDSGlDT0lFU0dBeXB3bTgxVkFqRS1COXN2TTFmbFUxa0l5UXV2c1NvUlE?oc=5" target="_blank" rel="noopener noreferrer">Why GTA 6's Unofficial PC Ports Only Run Well on High-End Machines</a><span>Decrypt · 7h ago</span></li><li><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPNnh6Z2JIZXZpaEpFSV92OGZjR2U4V3RDUHJUM0pfWW04Y2Zhcldtd003Q2o5VVdKdFNIdDF0a18tcUV4RVN1c21pSG4zU05sN3I3NDNsWGxJMkdyMkxVdGxoNzNQZWt5U1BGRzZ5c0Fmb1dKdUx2WmxyT2lnNzgyclFsVzR4WGxwcTJMU1lNM3lPQUFJZFVhRVdQNk9nQmhFWDFXcG81dThyQjE1Q3ItbGNkdFZ3Y1YtOTNpLVVwdHN3YUhSanNuWlliTThXUQ?oc=5" target="_blank" rel="noopener noreferrer">GTA 6 is pushing older PS5 consoles to their limits, as repair shop reports a surge in hardware failures</a><span>PC Guide · 8h ago</span></li></ul>
+      </div>
+    </section>
+    <dialog class="reader" id="reader" aria-labelledby="reader-title">
+      <button class="reader-close" id="reader-close" aria-label="Close article" data-i18n-attr="aria-label:news.close">×</button>
+      <div id="reader-body"></div>
+    </dialog>
+    <section class="wrap section" id="watchlist" aria-labelledby="watch-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="watch.kicker">Further back</p>
+          <h2 id="watch-title" data-i18n="watch.title">Watchlist</h2>
+          <p class="sub" data-i18n="watch.sub">Projects further back: early, stalled or taking a different route. They move up to the race when they catch up with the leaders.</p>
+        </div>
+      </div>
+      <details class="fold">
+        <summary class="more-link" id="watch-toggle"><span class="fold-show">Show 27 projects</span><span class="fold-hide">Hide</span></summary>
+        <div class="watch card" id="watch-list" role="table" aria-label="Watchlist" data-i18n-attr="aria-label:watch.title">
+    <div class="w-row w-head" role="row"><span>Project</span><span>Approach</span><span>Progress</span><span>Stars</span><span>Last push</span></div>
+    <div class="w-row" role="row" id="effort-five-star-recomp">
+      <div class="w-name"><a href="https://github.com/ThatRecompDev/five-star-recomp" target="_blank" rel="noopener">Five Star Recomp</a><p>C# layer and toolkit for GTA VI. It reports the game loading story mode and playing the opening cutscene's title cards, dialogue and sound at 30 fps, but the cutscene's 3D world doesn't draw yet. Self-reported; no capture.</p></div>
+      <span class="w-muted">Compatibility layer · GTA VI only</span>
+      <div class="w-bar"><div class="bar-track"><div class="bar-fill" data-width="30" data-seen="1"></div></div><b>30%</b></div>
+      <span class="w-muted">★ 240</span>
+      <span class="w-muted">15h ago</span>
+    </div>
+    <div class="w-row" role="row" id="effort-keylime">
+      <div class="w-name"><a href="https://github.com/ethan00013/keylime" target="_blank" rel="noopener">keylime</a><p>A C++20 runtime written from scratch, with Vulkan graphics and its own RDNA2-to-SPIR-V translator. It reports GTA VI's intro and main menu at 30 fps and the world loading into the opening cutscene, which doesn't draw yet. Self-reported.</p></div>
+      <span class="w-muted">Compatibility layer · GTA VI only</span>
+      <div class="w-bar"><div class="bar-track"><div class="bar-fill" data-width="30" data-seen="1"></div></div><b>30%</b></div>
+      <span class="w-muted">★ 4</span>
+      <span class="w-muted">3d ago</span>
+    </div>
+    <div class="w-row" role="row" id="effort-xbox2windows">
+      <div class="w-name"><a href="https://github.com/R0Y00/Xbox2Windows" target="_blank" rel="noopener">Xbox2Windows</a><p>Static recompilation research turning Xbox Series code and shaders into Windows C++ and DXIL, with over 50 contributors. Footage the project shared shows GTA VI's menus, unstable. Its README now reports a modified diagnostic exe playing the intro and setup text; the original exe and the menus remain unverified.</p></div>
+      <span class="w-muted">Static recompilation<span class="w-gpu"><span class="tag tag-nvidia" title="Runs on NVIDIA graphics cards">NVIDIA</span><span class="tag tag-amd" title="Runs on AMD graphics cards">AMD</span><span class="tag tag-intel" title="Runs on Intel graphics cards">Intel</span></span></span>
+      <div class="w-bar"><div class="bar-track"><div class="bar-fill" data-width="25" data-seen="1"></div></div><b>25%</b></div>
+      <span class="w-muted">★ 2.1k</span>
+      <span class="w-muted">2h ago</span>
+    </div>
+    </div>
+      </details>
+    </section>
+    <section class="wrap section" id="toolkit" aria-labelledby="tool-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="tools.kicker">The asset side</p>
+          <h2 id="tool-title" data-i18n="tools.title">Toolkit</h2>
+          <p class="sub" data-i18n="tools.sub">These won't run the game, but every port leans on them: archive explorers, texture codecs and format notes.</p>
+        </div>
+      </div>
+      <details class="fold">
+        <summary class="more-link" id="tools-toggle"><span class="fold-show">Show 22 tools</span><span class="fold-hide">Hide</span></summary>
+        <div class="tools" id="tools-list">
+    <a class="tool" href="https://github.com/lynxnathan/rage-tools-vi" target="_blank" rel="noopener">
+      <span class="t-kind">Archive toolkit</span>
+      <h3>Rage Tools VI</h3>
+      <p>Python RPF9 toolkit: rebuilds archive entries from verified payloads, decodes audio and the script schema.</p>
+      <span class="t-meta">★ 28 · pushed 5d ago</span>
+    </a>
+    <a class="tool" href="https://github.com/fishingpvalues/gta6-pc-port-hub" target="_blank" rel="noopener">
+      <span class="t-kind">Coordination hub</span>
+      <h3>GTA VI PC port hub</h3>
+      <p>Shared notes for port projects: package inventory, shader census format, common blockers.</p>
+      <span class="t-meta">★ 9 · pushed 10d ago</span>
+    </a>
+    <a class="tool" href="https://github.com/holdmysocks/SixNG" target="_blank" rel="noopener">
+      <span class="t-kind">Asset extractor</span>
+      <h3>SixNG</h3>
+      <p>CLI and desktop app: models to glTF, textures and map data from your own install.</p>
+      <span class="t-meta">★ 157 · pushed 1h ago</span>
+    </a>
+    </div>
+      </details>
+    </section>
+    <section class="wrap section" id="method" aria-labelledby="method-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="method.kicker">Methodology</p>
+          <h2 id="method-title" data-i18n="method.title">How the progress bar works</h2>
+          <p class="sub" data-i18n="method.sub">One scale for every project, in two parts. Getting in is a ladder to 50%: groundwork fills the first 10%, then each step needs the one before it, up to Playable. Playing well fills the rest: how far you can play, how right it looks, how fast it runs and how long it keeps running. 100% is the whole game, finished.</p>
+        </div>
+      </div>
+      <div class="method">
+        <ol class="ladder-explain" id="ladder-explain">
+    <li><span class="le-at">0–10</span><div><h4>Groundwork</h4><p>Loader, system libraries, shader translation and graphics layer, built before the executable exists.</p></div></li>
+    <li><span class="le-at">10</span><div><h4>Exe runs</h4><p>GTA VI's executable is mapped, its imports resolve and its own code starts running.</p></div></li>
+    <li><span class="le-at">20</span><div><h4>First frame</h4><p>The game draws its first real frames: logos, a loading screen or the intro.</p></div></li>
+    <li><span class="le-at">30</span><div><h4>Main menu</h4><p>The title screen or first menus are reached and respond to input.</p></div></li>
+    <li><span class="le-at">40</span><div><h4>In the world</h4><p>Story mode loads into the game world and draws it, however broken.</p></div></li>
+    <li><span class="le-at">50</span><div><h4>Playable</h4><p>You control a character in the world: move around, with the HUD or pause menu working.</p></div></li><li class="le-tracks"><span class="le-at">50–100</span><div><h4>Playing well: four tracks</h4><p>Past Playable, the last 50 points come from four tracks side by side. Story and rendering follow the written steps below.</p>
+      <ul><li><b>Story progress<span>17.5 pts</span></b>How far into the game you can play.<small>Stuck in the opening → Prologue cleared → First missions → First act → Half the story → Main story to the credits → 100% completion</small></li><li><b>Rendering<span>12.5 pts</span></b>How close the picture is to the console.<small>Black or broken → Shapes drawn, mostly unlit or black → Lit, but major effects missing → Close to the console, minor glitches → Matches the console</small></li><li><b>Performance<span>10 pts</span></b>Average FPS ÷ 30, on a named PC.</li><li><b>Stability<span>10 pts</span></b>From crashing constantly to stable over long sessions.</li></ul></div></li></ol>
+        <div class="card gw-explain">
+          <h3 data-i18n="method.gwTitle">Groundwork, weighted</h3>
+          <ul id="gw-explain"><li><b>Loader &amp; system libraries<span>2 pts</span></b>PE loading plus stand-ins for the console-only DLLs (kernelx, xgameruntime, xmem…).</li><li><b>Shader translation<span>2.8 pts</span></b>Share of GTA VI's ~26,500 precompiled RDNA2 shaders translated to PC formats (SPIR-V / DXIL).</li><li><b>Graphics layer<span>3.2 pts</span></b>Xbox D3D12.X → PC D3D12 / Vulkan: devices, command lists, pipelines, draws, present.</li><li><b>Proven on another game<span>2 pts</span></b>The same layer already runs a different retail Xbox Series game (menu, in-game…).</li></ul>
+          <p class="fine" data-i18n="method.fine1">Partial steps, such as a menu that renders but is broken, count half. The four tracks only count once a build is Playable: you can't judge how well a game plays before you can play it.</p>
+          <p class="fine" data-i18n="method.fine2">Maintain a project and think it's mis-scored? Open an issue with a link to your evidence.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand brand-sm" href="#top"><span>PortWatch<b>VI</b></span></a>
+        <p data-i18n="footer.disclaimer">Fan-made tracker. Not affiliated with or endorsed by Rockstar Games, Take-Two or Microsoft. Grand Theft Auto and related marks belong to their owners. No game files, keys or executables are hosted or linked here.</p>
+      </div>
+      <div class="footer-meta">
+        <p><span data-i18n="footer.data">Data:</span> <a href="data/tracker.json">tracker.json</a><span data-i18n="footer.dataTail">, refreshed every 3 hours by the scout.</span></p>
+        <p id="scout-status">Last scout run 1h ago: 22 refreshed, 1 READMEs changed, 125 new candidates, 0 flagged.</p>
+      </div>
+    </div>
+  </footer>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden=""></div>
+</body></html>

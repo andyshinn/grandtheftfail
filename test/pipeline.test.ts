@@ -5,7 +5,7 @@ import { runCheck } from "../src/check/runCheck.ts";
 import { runProfile } from "../src/daily/runProfile.ts";
 import { rollupDay } from "../src/daily/rollup.ts";
 import { buildStandings, publishStandings, STANDINGS_KEY } from "../src/build/standings.ts";
-import { WATCHERS } from "../config/watchers.ts";
+import { SEED_WATCHERS, activeWatchers } from "../config/watchers.ts";
 import type { Renderer } from "../src/check/render.ts";
 import type { Standings } from "../src/types/standings.ts";
 import { env, resetDb } from "./helpers.ts";
@@ -24,7 +24,7 @@ const STATIC: Record<string, string> = {
   "portwatch-online": pwo,
 };
 const RENDERED: Record<string, string> = { ...STATIC, "portwatch-vi-xyz": pwxRendered };
-const SEEDS = WATCHERS.filter((w) => w.active);
+const SEEDS = SEED_WATCHERS.filter((w) => w.active);
 const byUrl = (url: string) => SEEDS.find((w) => w.url === url)!;
 
 const fetcher = (overrides: Record<string, string> = {}) =>
@@ -96,9 +96,10 @@ describe("hourly pipeline over the seed sites", () => {
     await waitOnExecutionContext(ctx);
     expect(send).toHaveBeenCalledTimes(1);
     const msgs = send.mock.calls[0][0] as { body: { kind: string; watcher_id: string }; delaySeconds: number }[];
-    expect(msgs.map((m) => m.body.watcher_id).sort()).toEqual(SEEDS.map((w) => w.id).sort());
-    expect(new Set(msgs.map((m) => m.delaySeconds)).size).toBe(SEEDS.length);
-    expect(await enqueueChecks(env, new Date())).toBe(SEEDS.length);
+    const active = activeWatchers();
+    expect(msgs.map((m) => m.body.watcher_id).sort()).toEqual(active.map((w) => w.id).sort());
+    expect(new Set(msgs.map((m) => m.delaySeconds)).size).toBe(active.length);
+    expect(await enqueueChecks(env, new Date())).toBe(active.length);
   });
 });
 

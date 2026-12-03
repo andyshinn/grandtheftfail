@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; media-src 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>GTA6 Port Watch · 移植生态日报</title>
+<title lang="en">GTA6 Port Watch — project index</title>
+<link rel="canonical" href="https://qaq271911.github.io/port-watch/">
+<link rel="alternate" hreflang="en" href="https://qaq271911.github.io/port-watch/?lang=en">
+<link rel="alternate" hreflang="zh-CN" href="https://qaq271911.github.io/port-watch/">
+<meta name="description" content="GTA 6 PC port index: 105 tracked repos, live/stale/DMCA/deleted status, stars and forks. Refreshed every 2 hours." >
+<meta name="keywords" content="GTA6, GTA VI, PC port, recompilation, VIctory, compatibility layer, foxhound, Mandy, DMCA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GTA6 Port Watch — can it run on PC yet?">
+<meta property="og:description" content="105 tracked repos across recompilers, emulators and compatibility layers. Who ships, who got taken down, who renders a frame." >
+<meta property="og:url" content="https://qaq271911.github.io/port-watch/">
+<meta property="og:image" content="https://qaq271911.github.io/port-watch/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/json" href="https://qaq271911.github.io/port-watch/data.json" title="Machine-readable project data">
+</head>
+<div id="toast"></div>
+<header class="top"><div class="in">
+<a class="brand" href="#top"><span class="logo">VI</span><span class="bt"><b><span class="zh" lang="zh">移植生态日报</span><span class="en" lang="en">GTA6 Port Watch</span></b><i><span class="zh" lang="zh">GTA6 · 移植生态</span><span class="en" lang="en">GTA6 · Port ecosystem</span></i></span></a>
+<nav class="nav4"><a href="#board"><span class="zh" lang="zh">榜</span><span class="en" lang="en">Board</span></a><a href="#moves"><span class="zh" lang="zh">今日</span><span class="en" lang="en">Today</span></a><a href="?status=dead"><span class="zh" lang="zh">状态</span><span class="en" lang="en">Status</span></a><button id="aBtn"><span class="zh" lang="zh">归档</span><span class="en" lang="en">Archive</span></button></nav>
+<a class="star" href="https://github.com/QAQ271911/port-watch" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh">★ 加星</span><span class="en" lang="en">★ Star</span></a>
+<button class="langbtn" id="lang"><span class="zh" lang="zh">英文 EN</span><span class="en" lang="en">中文 ZH</span></button>
+<button class="morebtn" id="moreBtn" aria-expanded="false" aria-label="更多 / More">⋯</button>
+<div class="top-extra" id="topExtra">
+<button class="musbtn" id="mus" aria-label="Vice City FM 音乐 / music"><i aria-hidden="true">♪</i><span>FM</span></button>
+<div class="live"><span class="pulse"></span><span class="zh" lang="zh">数据</span><span class="en" lang="en">Data</span> <time datetime="2026-12-02T17:21:11Z">2026-12-02T17:21:11Z</time> <b id="ago" aria-hidden="true"></b></div>
+</div>
+</div></header>
+<main class="app">
+<section class="hero" id="top">
+<div class="hero-in">
+<div class="l">
+<div class="eyebrow"><i class="edot"></i><span class="zh" lang="zh">GTA6 移植生态</span><span class="en" lang="en">GTA6 port ecosystem</span> · <time datetime="2026-12-03">2026-12-03</time></div>
+<h1 class="hero-h"><span class="zh">GTA6，现在能在 PC 上跑了吗？</span><span class="en" lang="en">Can GTA6 run on PC yet?</span></h1>
+<div class="verdict"><span class="zh">能跑，但还很勉强</span><span class="en" lang="en">Yes — barely</span></div>
+<p class="lede zh">追踪全部公开移植尝试：重编译器、模拟器与兼容层。点下方数字即筛选。</p>
+<p class="lede en">Every public port attempt in one index: recompilers, emulators, compatibility layers. Click a number below to filter.</p>
+</div>
+<div class="hero-numbers funnel-panel" id="funnel">
+<div class="hn-row">
+<button type="button" class="chip hchip" data-f="live" aria-label="67"><i class="g"></i><b>67</b> <span class="zh" lang="zh">在维护</span><span class="en" lang="en">live</span></button>
+<button type="button" class="chip hchip" data-f="stale" aria-label="5"><i class="w"></i><b>5</b> <span class="zh" lang="zh">已断更</span><span class="en" lang="en">stale</span></button>
+<button type="button" class="chip hchip" data-f="dead" aria-label="33"><i class="r"></i><b>33</b> <span class="zh" lang="zh">删库跑路</span><span class="en" lang="en">Gone / DMCA’d</span></button>
+<span class="hchip"><i class="p"></i><b>15</b> <span class="zh" lang="zh">今日变化</span><span class="en" lang="en">changes today</span></span>
+<span class="hchip fn"><i class="s"></i><b>72</b> <span class="zh" lang="zh">能启动</span><span class="en" lang="en">boots</span></span>
+<span class="hchip fn"><i class="s"></i><b>58</b> <span class="zh" lang="zh">首帧</span><span class="en" lang="en">first frame</span></span>
+<span class="hchip fn"><i class="s"></i><b>50</b> <span class="zh" lang="zh">主菜单</span><span class="en" lang="en">main menu</span></span>
+<span class="hchip fn"><i class="s"></i><b>25</b> <span class="zh" lang="zh">进入世界</span><span class="en" lang="en">in the world</span></span>
+</div></div>
+<aside class="clock" id="clock">
+<div class="ck-top"><i></i><span class="zh" lang="zh">大葱哥公布游戏</span><span class="en" lang="en">Cyberleek released the game</span></div>
+<div class="ck-line">
+<span class="ck-num" data-at="2026-11-19T00:00:00+08:00"><b>14</b>d <b>01</b>h</span>
+<time class="ck-when" datetime="2026-11-19T00:00:00+08:00"><span class="zh" lang="zh">公布于 11-19</span><span class="en" lang="en">released 11-19</span></time>
+<a class="ck-src" rel="noopener noreferrer" target="_blank" href="https://www.ithome.com/1/033/165.htm"><span class="zh" lang="zh">来源</span><span class="en" lang="en">source</span> ↗</a>
+</div>
+<div class="ck-track"><i class="done"></i><i class="done"></i><i></i></div>
+<div class="ck-steps"><span><span class="zh" lang="zh">公布 · 11-19</span><span class="en" lang="en">leak · 11-19</span></span><span><span class="zh" lang="zh">主程序 .exe 放出 · 11-23</span><span class="en" lang="en">Executable released · 11-23</span></span><span><span class="zh" lang="zh">官方 PC 版 · 未公布</span><span class="en" lang="en">Official PC version · TBA</span></span></div>
+</aside>
+</div></section>
+<section class="cockpit">
+<aside class="side">
+<div class="panel score-panel">
+<div class="score-inline"><b>70%</b><span class="s2"><span class="zh" lang="zh">全站体感 ≈20fps</span><span class="en" lang="en">site-wide ≈20fps</span></span><details><summary>ⓘ</summary><div class="zh">人工评估：现在约 20 fps，还不能算流畅；按稳定性、画面完整度、兼容性、可控性四项加权。</div><div class="en">Site-wide estimate, not a per-project benchmark. Weighted across stability, visual completeness, compatibility and control.</div></details></div>
+</div>
+<div class="panel grow">
+<div class="p-h" id="moves"><span class="pt"><span class="zh" lang="zh">最近变化</span><span class="en" lang="en">Recent changes</span></span> <b>15</b><span class="meta"><span class="zh" lang="zh">条 · 近 7 天</span><span class="en" lang="en">items · last 7d</span><em class="badge">当日 / same-day</em></span></div>
+<div class="p-b"><div class="tl">
+<div class="tli rel"><div class="t"><b><span class="zh" lang="zh">存档车库</span><span class="en" lang="en">save-garage</span></b> <span class="zh" lang="zh">发布</span><span class="en" lang="en">released</span> <span class="tag">v1.43.4</span></div><div class="m">NotHGM/save-garage · <time datetime="2026-12-02T16:31:43Z">12-03 00:31</time></div>
+<details><summary><span class="zh" lang="zh">版本说明</span><span class="en" lang="en">Release notes</span></summary>
+<pre>Save Garage 1.43.4 adds a button to take hair, make-up and tattoos back out of a save, for anyone whose barber, salon or tattoo shop stopped working. If you're on 1.31.0 or later, it installs itself the next time you start Save Garage. **From 1.30.1 or older on Windows or macOS, download it from the files below.** The guide and FAQ are on https://savegarage.dev
+### Downloads
+- **Desktop apps,** which open Save Garage in its own window:
+  - **Windows 10 and 11:** `SaveGarage-1.43.4-windows-x64-setup.exe`, an installer.
+  - **macOS:** `SaveGarage-1.43.4-macos.dmg`, notarised by Apple.
+- **Windows 10 and 11, in your web browser:** `SaveGarage-1.43.4-windows-x64.zip`. Unzip it and double-click **Start Save Garage.bat**.
+- **macOS, in your web browser:** `SaveGarage-1.43.4-macos.zip`. Unzip it and double-click **Start Save Garage.command** (the first time, open System Settings, then Privacy &amp; Security, and click Open Anyway). Needs Python 3.9 or newer.
+- **Linux:** `SaveGarage-1.43.4-linux-x64.tar.gz`. Unpack it and run `./SaveGarage --open`.
+- `SHA256SUMS.txt` lists a checksum for every file, and `SHA256SUMS.txt.sig` is its signature.
+### Wardrobe and gear
+- **Take hair, make-up and </pre></details>
+<a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/NotHGM/save-garage" aria-label="在 GitHub 打开 NotHGM/save-garage">↗</a></div>
+<div class="tli rel"><div class="t"><b><span class="zh" lang="zh">九头蛇版 VIctory</span><span class="en" lang="en">VIctory-Hydra</span></b> <span class="zh" lang="zh">发布</span><span class="en" lang="en">released</span> <span class="tag">stage17.2</span></div><div class="m">ToLIManl/VIctory-Hydra · <time datetime="2026-12-02T16:22:16Z">12-03 00:22</time></div>
+<details><summary><span class="zh" lang="zh">版本说明</span><span class="en" lang="en">Release notes</span></summary>
+<pre># VIctory-Hydra v2.0.2 (Stage 17.2 — Black Screen &amp; Fresh-Install Launch Hotfix)
+&gt; **Critical hotfix release** fixing the two fresh-install / black-screen issues reported after v2.0 / v2.0.1 (`#30` and `#31`), built on top of **Wave 8 (`A1 + A2 + A3`)** and **PRs `#25`, `#26`, `#27`, `#28`**.
+---
+## Fixed in v2.0.2 (Stage 17.2)
+1. **Permanent Black Screen After Loading on 32 GB RAM PCs (`#31`):**
+   - **Root cause:** `memguard::figures_now()` checked raw `ullAvailPageFile` against a `4096 MB` floor without counting Windows system-managed pagefile growth (`residency::available_commit`). On 32 GB RAM systems with a default ~5 GB initial pagefile, `ullAvailPageFile` dipped just under `4096 MB` (even with 8+ GB free physical RAM), deadlocking 500+ shader/pipeline compiles with synthetic `E_OUTOFMEMORY` (`0x8007000e`) — including the screen composite/tonemap pass!
+   - **Fix:** Wired `residency::available_commit(&amp;m)` into `memguard::figures_now()` (`memguard.rs`, `residency.rs`) and set `VICTORY_COMMIT_FLOOR_MB=1536` in `Play-VIctory.cmd` (matching `residency::critical_commit`).
+2. **Fresh-Install Crash on Launch / Missing DLSS &amp; FSR 3 SDK Path (`#30`):**
+   - **Root cause:** `Setup</pre></details>
+<a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/ToLIManl/VIctory-Hydra" aria-label="在 GitHub 打开 ToLIManl/VIctory-Hydra">↗</a></div>
+<div class="tli rel"><div class="t"><b><span class="zh" lang="zh">SixNG 资源提取器</span><span class="en" lang="en">SixNG</span></b> <span class="zh" lang="zh">发布</span><span class="en" lang="en">released</span> <span class="tag">v0.29.2</span></div><div class="m">holdmysocks/SixNG · <time datetime="2026-12-02T16:06:14Z">12-03 00:06</time></div>
+<details><summary><span class="zh" lang="zh">版本说明</span><span class="en" lang="en">Release notes</span></summary>
+<pre>## What's New in SixNG v0.29.2
+### Bug Fixes &amp; UI Improvements
+- **Skin Overlay Weight Math &amp; MUV Accessory PBR Textures (`#764`, Refs `#762`):**
+  - Fixes skin-overlay weight shaping (`skinoverlay.rs` cache v2) eliminating face grid-line crosshairs and blotchy body veins on characters like `cs_valentina` while preserving nipple/areola and anatomical overlays.
+  - Wires wardrobe `Asset` albedo/normal/metallic-roughness PBR textures onto non-preset `ped_standard_*muv*` accessories (fixing missing textures on bracelets and multi-piercings).
+- **Archives Panel Resize &amp; `Index` Button Layout (`#763`, Refs `#762`):** Fixes the Archives left panel width cap so drag-to-resize works freely and long archive paths truncate cleanly without clipping the `Index` button on 1080p displays.
+- **Downlevel GPU Startup Fix (`#766`, Fixes `#765`, thanks `@R1y3n`!):** Restricts the `atmo scene` storage buffer binding to `COMPUTE` stage visibility and caps requested `max_storage_buffers_per_shader_stage` to adapter limits, fixing startup crashes on downlevel Vulkan/GL adapters without fragment-stage storage buffers.
+**SHA-256**
+- `SixNG-v0.29.2-windows-x64.zip`: `b034a61d95aaf3f9387ec9aad86dd407c9227b</pre></details>
+<a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/holdmysocks/SixNG" aria-label="在 GitHub 打开 holdmysocks/SixNG">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">曼迪整合包</span><span class="en" lang="en">mandy</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T17:12:57Z">2026-12-03</time> · ProjectLeonida/mandy</div><div class="m" style="color:var(--ink2)">Merge pull request #3097 from OreoFR/feat/compare-on-sender</div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/ProjectLeonida/mandy" aria-label="在 GitHub 打开 ProjectLeonida/mandy">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">显存版 VIctory</span><span class="en" lang="en">VIctory-xmem</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T16:13:46Z">2026-12-03</time> · lobomfz/VIctory-xmem</div><div class="m" style="color:var(--ink2)">Merge pull request #202 from Spel0/fix/camera-pictures</div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/lobomfz/VIctory-xmem" aria-label="在 GitHub 打开 lobomfz/VIctory-xmem">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">PortWatchVI 源码</span><span class="en" lang="en">portwatch-vi</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T17:17:08Z">2026-12-03</time> · 4lwayz/portwatch-vi</div><div class="m" style="color:var(--ink2)">scout: update 2026-12-02 17:17 UTC</div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/4lwayz/portwatch-vi" aria-label="在 GitHub 打开 4lwayz/portwatch-vi">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">8G 显存版 LNX</span><span class="en" lang="en">LNX-victory</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T16:18:03Z">2026-12-03</time> · Linox-IDK/LNX-victory</div><div class="m" style="color:var(--ink2)">Launcher: keep the Start menu entry of another working copy</div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/Linox-IDK/LNX-victory" aria-label="在 GitHub 打开 Linox-IDK/LNX-victory">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">PS5 存档转换</span><span class="en" lang="en">gta6-ps5-to-victory</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T17:21:20Z">2026-12-03</time> · Noamb15/gta6-ps5-to-victory</div><div class="m" style="color:var(--ink2)">v2.2.0: Mandy support (PS5 &lt;-&gt; Mandy), read every copy in a PS5 zip</div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/Noamb15/gta6-ps5-to-victory" aria-label="在 GitHub 打开 Noamb15/gta6-ps5-to-victory">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">存档车库</span><span class="en" lang="en">save-garage</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T16:31:42Z">2026-12-03</time> · NotHGM/save-garage</div><div class="m" style="color:var(--ink2)">Wardrobe: a button to remove the shop cosmetics (hair, make-up, tattoos) that break the shops</div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/NotHGM/save-garage" aria-label="在 GitHub 打开 NotHGM/save-garage">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">九头蛇版 VIctory</span><span class="en" lang="en">VIctory-Hydra</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T16:22:15Z">2026-12-03</time> · ToLIManl/VIctory-Hydra</div><div class="m" style="color:var(--ink2)">fix(gpu/memguard): include system pagefile commit growth to fix black-screen compile deadlock (fixes #31)</div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/ToLIManl/VIctory-Hydra" aria-label="在 GitHub 打开 ToLIManl/VIctory-Hydra">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">SixNG 资源提取器</span><span class="en" lang="en">SixNG</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T16:05:51Z">2026-12-03</time> · holdmysocks/SixNG</div><div class="m" style="color:var(--ink2)">chore: bump version to 0.29.2 (#767)</div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/holdmysocks/SixNG" aria-label="在 GitHub 打开 holdmysocks/SixNG">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">Xbox 转 Windows</span><span class="en" lang="en">Xbox2Windows</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T17:04:02Z">2026-12-03</time> · R0Y00/Xbox2Windows</div><div class="m" style="color:var(--ink2)"></div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/R0Y00/Xbox2Windows" aria-label="在 GitHub 打开 R0Y00/Xbox2Windows">↗</a></div>
+<div class="tli"><div class="t"><b><span class="zh" lang="zh">VIctory Mac 版</span><span class="en" lang="en">VIctory-macOS</span></b> <span class="zh" lang="zh">有新提交</span><span class="en" lang="en">new commit</span></div><div class="m"><time datetime="2026-12-02T16:31:06Z">2026-12-03</time> · pragyaangaur/VIctory-macOS</div><div class="m" style="color:var(--ink2)"></div><a class="glink" rel="noopener noreferrer" target="_blank" href="https://github.com/pragyaangaur/VIctory-macOS" aria-label="在 GitHub 打开 pragyaangaur/VIctory-macOS">↗</a></div>
+</div></div></div>
+<details class="panel machinecard">
+<summary class="p-h"><span class="zh" lang="zh">给机器 / AI</span><span class="en" lang="en">For machines / AI</span></summary>
+<div class="mc-body">
+<div class="tplrow"><button type="button" class="mbtn cpAIx" data-tpl="answer"><span class="zh" lang="zh">问进展</span><span class="en" lang="en">Ask status</span></button><button type="button" class="mbtn cpAIx" data-tpl="changes"><span class="zh" lang="zh">盯异动</span><span class="en" lang="en">Watch changes</span></button><button type="button" class="mbtn cpAIx" data-tpl="view"><span class="zh" lang="zh">查当前视图</span><span class="en" lang="en">Ask this view</span></button><button type="button" class="mbtn cpAIx" data-tpl="cite"><span class="zh" lang="zh">引用我</span><span class="en" lang="en">Cite this</span></button></div>
+</div></details>
+</aside>
+<section class="panel board" id="board">
+<div class="board-h">
+<div class="p-h"><span class="zh" lang="zh">项目索引</span><span class="en" lang="en">Project index</span> <b>105</b><span class="meta"><em class="badge">全量 / full</em> <span class="zh" lang="zh">数据更新于</span><span class="en" lang="en">Data updated</span> <time datetime="2026-12-02T17:21:11Z">2026-12-02T17:21:11Z</time></span></div>
+<div class="search"><input id="q" type="search" maxlength="60" placeholder="搜索项目或仓库…" data-ph-zh="搜索项目或仓库…" data-ph-en="Search projects or repos…" autocomplete="off"></div>
+<select id="sort" class="sortsel" title="排序"><option value="">默认 / Default</option><option value="stars">收藏 / Stars</option><option value="forks">分支 / Forks</option><option value="push">更新 / Updated</option></select>
+<span class="sorthint"><span class="zh" lang="zh">默认按收藏数从高到低；失效/删除的沉底，非推荐顺序</span><span class="en" lang="en">Default: most stars first; dead repos sink. Not a ranking</span></span>
+</div>
+<div class="tools">
+<button class="chip on" data-f="*"><span class="zh" lang="zh">全部</span><span class="en" lang="en">All</span> <b>105</b></button>
+<button class="chip" data-f="live"><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span> <b>67</b></button>
+<button class="chip" data-f="stale"><span class="zh" lang="zh">已断更</span><span class="en" lang="en">Stale</span> <b>5</b></button>
+<button class="chip" data-f="dead"><span class="zh" lang="zh">删库跑路</span><span class="en" lang="en">Gone / DMCA’d</span> <b>33</b></button>
+<button class="chip" data-f="N卡"><span class="zh" lang="zh">N卡</span><span class="en" lang="en">NVIDIA</span> <b>34</b></button>
+<button class="chip" data-f="A卡"><span class="zh" lang="zh">A卡</span><span class="en" lang="en">AMD</span> <b>11</b></button>
+<button class="chip" data-f="8G卡"><span class="zh" lang="zh">8G卡</span><span class="en" lang="en">8GB</span> <b>6</b></button>
+<button class="chip" data-f="工具"><span class="zh" lang="zh">工具</span><span class="en" lang="en">Tools</span> <b>20</b></button>
+<button class="chip" data-f="Linux"><span class="zh" lang="zh">Linux</span><span class="en" lang="en">Linux</span> <b>3</b></button>
+<button class="chip" data-f="macOS"><span class="zh" lang="zh">macOS</span><span class="en" lang="en">macOS</span> <b>3</b></button>
+<button class="chip" data-f="通用"><span class="zh" lang="zh">通用</span><span class="en" lang="en">Universal</span> <b>28</b></button>
+</div>
+<div class="table-wrap"><table><thead><tr><th style="width:38px" title="索引号，不代表推荐顺序 / Index only, not a ranking">#</th><th><span class="zh" lang="zh">项目</span><span class="en" lang="en">Project</span></th><th class="dcol"><span class="zh" lang="zh">简介</span><span class="en" lang="en">About</span></th><th class="c" style="width:56px"><span class="zh" lang="zh">类型</span><span class="en" lang="en">Type</span></th><th class="r" data-k="stars" style="width:70px;cursor:pointer"><span class="zh" lang="zh">收藏</span><span class="en" lang="en">Stars</span></th><th class="r" data-k="forks" style="width:50px;cursor:pointer" title="GitHub forks"><span class="zh" lang="zh">分支</span><span class="en" lang="en">Forks</span></th><th class="c" style="width:96px"><span class="zh" lang="zh">口碑 好/中/差</span><span class="en" lang="en">Sentiment +/0/-</span></th><th class="r" data-k="push" style="width:84px;cursor:pointer"><span class="zh" lang="zh">上次更新</span><span class="en" lang="en">Last update</span></th><th class="c" style="width:84px"><span class="zh" lang="zh">状态</span><span class="en" lang="en">Status</span></th></tr></thead><tbody>
+<tr data-r='xcl-dev/xcl' data-t='通用' data-s='live' data-q='xcl-dev/xcl XCL' data-stars='9026' data-forks='1240' data-push='2026-12-02T17:21:15Z'><td class='rank'>#01</td><td><div class='pr'><a href='https://github.com/xcl-dev/xcl' rel='noopener noreferrer' target='_blank'>xcl-dev/xcl</a></div><div class='pn'><a href='https://github.com/xcl-dev/xcl' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">XCL</span><span class="en" lang="en">XCL</span></a><button class='cid' data-id='xcl' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>Xbox Series 游戏兼容层。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">通用</span><span class="en" lang="en">Universal</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>9026</span><span class='up'>+17</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>1.2k</span></td><td class='c'><span class='none'><span class="zh" lang="zh">无样本</span><span class="en" lang="en">no data</span></span></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-03</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='4lwayz/portwatch-vi' data-t='通用' data-s='live' data-q='4lwayz/portwatch-vi PortWatchVI 源码' data-stars='8146' data-forks='245' data-push='2026-12-02T17:17:08Z'><td class='rank'>#02</td><td><div class='pr'><a href='https://github.com/4lwayz/portwatch-vi' rel='noopener noreferrer' target='_blank'>4lwayz/portwatch-vi</a></div><div class='pn'><a href='https://github.com/4lwayz/portwatch-vi' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">PortWatchVI 源码</span><span class="en" lang="en">portwatch-vi</span></a><button class='cid' data-id='portwatch-vi' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>社区最有名的移植进度站 portwatch-vi.xyz 的开源仓库，8121★，本项目参考过它的版式。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">通用</span><span class="en" lang="en">Universal</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>8146</span><span class='up'>+10</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>245</span></td><td class='c'><div class='rep'><div class='b'><i class='g' style='width:10%'></i><i class='m' style='width:70%'></i><i class='d' style='width:20%'></i></div><div class='v'><b>10</b><i>70</i><u>20</u></div></div></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-03</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='ubiquitarianism/leonida' data-t='工具' data-s='live' data-q='ubiquitarianism/leonida Leonida 续作' data-stars='5022' data-forks='1084' data-push='2026-12-02T17:12:57Z'><td class='rank'>#03</td><td><div class='pr'><a href='https://github.com/ubiquitarianism/leonida' rel='noopener noreferrer' target='_blank'>ubiquitarianism/leonida</a></div><div class='pn'><a href='https://github.com/ubiquitarianism/leonida' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">Leonida 续作</span><span class="en" lang="en">Leonida Continued</span></a><button class='cid' data-id='leonida' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>已中止的 Leonida 重编译项目的续作。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">工具</span><span class="en" lang="en">Tools</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>5022</span><span class='up'>+50</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>1.1k</span></td><td class='c'><span class='none'><span class="zh" lang="zh">无样本</span><span class="en" lang="en">no data</span></span></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-03</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='ProjectLeonida/mandy' data-t='N卡' data-s='live' data-q='ProjectLeonida/mandy 曼迪整合包' data-stars='5021' data-forks='1084' data-push='2026-12-02T17:12:57Z'><td class='rank'>#04</td><td><div class='pr'><a href='https://github.com/ProjectLeonida/mandy' rel='noopener noreferrer' target='_blank'>ProjectLeonida/mandy</a></div><div class='pn'><a href='https://github.com/ProjectLeonida/mandy' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">曼迪整合包</span><span class="en" lang="en">mandy</span></a><button class='cid' data-id='mandy' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>Leonida 团队的整合包，4.7k 星，PortWatch 70.9%；把多条公开移植成果打包成一份。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">N卡</span><span class="en" lang="en">NVIDIA</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>5021</span><span class='up'>+50</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>1.1k</span></td><td class='c'><div class='rep'><div class='b'><i class='g' style='width:20%'></i><i class='m' style='width:0%'></i><i class='d' style='width:80%'></i></div><div class='v'><b>20</b><i>0</i><u>80</u></div></div></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-03</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='readmet3xt-lab/foxhound' data-t='N卡' data-s='live' data-q='readmet3xt-lab/foxhound 猎狐犬' data-stars='3186' data-forks='482' data-push='2026-12-02T10:25:43Z'><td class='rank'>#05</td><td><div class='pr'><a href='https://github.com/readmet3xt-lab/foxhound' rel='noopener noreferrer' target='_blank'>readmet3xt-lab/foxhound</a></div><div class='pn'><a href='https://github.com/readmet3xt-lab/foxhound' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">猎狐犬</span><span class="en" lang="en">foxhound</span></a><button class='cid' data-id='foxhound' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>唯一还活着且天天更新的 N 卡分支。我们从它身上取参考，但引擎已经是两条不同的线。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">N卡</span><span class="en" lang="en">NVIDIA</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>3186</span><span class='up'>+31</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>482</span></td><td class='c'><div class='rep'><div class='b'><i class='g' style='width:14%'></i><i class='m' style='width:57%'></i><i class='d' style='width:29%'></i></div><div class='v'><b>14</b><i>57</i><u>29</u></div></div></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-02</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='R0Y00/Xbox2Windows' data-t='工具' data-s='live' data-q='R0Y00/Xbox2Windows Xbox 转 Windows' data-stars='2089' data-forks='241' data-push='2026-12-02T17:04:02Z'><td class='rank'>#06</td><td><div class='pr'><a href='https://github.com/R0Y00/Xbox2Windows' rel='noopener noreferrer' target='_blank'>R0Y00/Xbox2Windows</a></div><div class='pn'><a href='https://github.com/R0Y00/Xbox2Windows' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">Xbox 转 Windows</span><span class="en" lang="en">Xbox2Windows</span></a><button class='cid' data-id='xbox2windows' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>Xbox Series 游戏的翻译工具链。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">工具</span><span class="en" lang="en">Tools</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>2089</span><span class='eq'>±0</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>241</span></td><td class='c'><span class='none'><span class="zh" lang="zh">无样本</span><span class="en" lang="en">no data</span></span></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-03</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='omonkeyz/xbox-emulator' data-t='通用' data-s='live' data-q='omonkeyz/xbox-emulator Xbox 模拟器' data-stars='1842' data-forks='119' data-push='2026-11-25T13:47:56Z'><td class='rank'>#07</td><td><div class='pr'><a href='https://github.com/omonkeyz/xbox-emulator' rel='noopener noreferrer' target='_blank'>omonkeyz/xbox-emulator</a></div><div class='pn'><a href='https://github.com/omonkeyz/xbox-emulator' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">Xbox 模拟器</span><span class="en" lang="en">xbox-emulator</span></a><button class='cid' data-id='xbox-emulator' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>Xbox Series 游戏兼容层。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">通用</span><span class="en" lang="en">Universal</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>1842</span><span class='eq'>±0</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>119</span></td><td class='c'><span class='none'><span class="zh" lang="zh">无样本</span><span class="en" lang="en">no data</span></span></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>11-25</span><div class='sub'><span class="zh" lang="zh">7 天前</span><span class="en" lang="en">7d ago</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='lobomfz/VIctory-xmem' data-t='N卡' data-s='live' data-q='lobomfz/VIctory-xmem 显存版 VIctory' data-stars='1402' data-forks='307' data-push='2026-12-02T16:13:46Z'><td class='rank'>#08</td><td><div class='pr'><a href='https://github.com/lobomfz/VIctory-xmem' rel='noopener noreferrer' target='_blank'>lobomfz/VIctory-xmem</a></div><div class='pn'><a href='https://github.com/lobomfz/VIctory-xmem' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">显存版 VIctory</span><span class="en" lang="en">VIctory-xmem</span></a><button class='cid' data-id='victory-xmem' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>PortWatch 实验室当前第一（79.2%），社区实测 20.5 fps；把整条渲染链塞进显存的思路。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">N卡</span><span class="en" lang="en">NVIDIA</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>1402</span><span class='up'>+41</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>307</span></td><td class='c'><div class='rep'><div class='b'><i class='g' style='width:0%'></i><i class='m' style='width:50%'></i><i class='d' style='width:50%'></i></div><div class='v'><b>0</b><i>50</i><u>50</u></div></div></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-03</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='DoubleGhosty/cool_fox' data-t='N卡' data-s='live' data-q='DoubleGhosty/cool_fox cool_fox' data-stars='1268' data-forks='525' data-push='2026-12-02T14:17:36Z'><td class='rank'>#09</td><td><div class='pr'><a href='https://github.com/DoubleGhosty/cool_fox' rel='noopener noreferrer' target='_blank'>DoubleGhosty/cool_fox</a></div><div class='pn'><a href='https://github.com/DoubleGhosty/cool_fox' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">cool_fox</span><span class="en" lang="en">cool_fox</span></a><button class='cid' data-id='doubleghosty-cool-fox' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>CGBJ 运行时的主力延续线，1252★/526 分支，最近仍在推送；原 cool_fox 换 owner 后重开。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">N卡</span><span class="en" lang="en">NVIDIA</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>1268</span><span class='up'>+5</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>525</span></td><td class='c'><div class='rep'><div class='b'><i class='g' style='width:0%'></i><i class='m' style='width:38%'></i><i class='d' style='width:62%'></i></div><div class='v'><b>0</b><i>38</i><u>62</u></div></div></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-02</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='Ahmet-Dedeler/awesome-gta6-reverse-engineering' data-t='通用' data-s='live' data-q='Ahmet-Dedeler/awesome-gta6-reverse-engineering 逆向工程资料集' data-stars='992' data-forks='69' data-push='2026-12-02T04:20:15Z'><td class='rank'>#10</td><td><div class='pr'><a href='https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering' rel='noopener noreferrer' target='_blank'>Ahmet-Dedeler/awesome-gta6-reverse-engineering</a></div><div class='pn'><a href='https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">逆向工程资料集</span><span class="en" lang="en">awesome-gta6-reverse-engineering</span></a><button class='cid' data-id='awesome-gta6-reverse-engineering' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>GTA VI 逆向工具与 RAGE 9 文档的精选清单，987★，适合入门。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">通用</span><span class="en" lang="en">Universal</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>992</span><span class='eq'>±0</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>69</span></td><td class='c'><div class='rep'><div class='b'><i class='g' style='width:25%'></i><i class='m' style='width:75%'></i><i class='d' style='width:0%'></i></div><div class='v'><b>25</b><i>75</i><u>0</u></div></div></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-02</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='eikkapine/jaxe' data-t='A卡' data-s='live' data-q='eikkapine/jaxe AMD 版 jaxe' data-stars='967' data-forks='149' data-push='2026-12-01T22:30:30Z'><td class='rank'>#11</td><td><div class='pr'><a href='https://github.com/eikkapine/jaxe' rel='noopener noreferrer' target='_blank'>eikkapine/jaxe</a></div><div class='pn'><a href='https://github.com/eikkapine/jaxe' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">AMD 版 jaxe</span><span class="en" lang="en">jaxe</span></a><button class='cid' data-id='jaxe' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>原来的 victory-amd，现改名 jaxe；AMD 卡上跑得最远的兼容层，PortWatch 66.1%。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">A卡</span><span class="en" lang="en">AMD</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>967</span><span class='up'>+4</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>149</span></td><td class='c'><div class='rep'><div class='b'><i class='g' style='width:0%'></i><i class='m' style='width:55%'></i><i class='d' style='width:45%'></i></div><div class='v'><b>0</b><i>55</i><u>45</u></div></div></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-02</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+<tr data-r='dazacode/vilauncher' data-t='工具' data-s='live' data-q='dazacode/vilauncher VI 启动器' data-stars='924' data-forks='95' data-push='2026-12-02T02:11:19Z'><td class='rank'>#12</td><td><div class='pr'><a href='https://github.com/dazacode/vilauncher' rel='noopener noreferrer' target='_blank'>dazacode/vilauncher</a></div><div class='pn'><a href='https://github.com/dazacode/vilauncher' rel='noopener noreferrer' target='_blank'><span class="zh" lang="zh">VI 启动器</span><span class="en" lang="en">vilauncher</span></a><button class='cid' data-id='vilauncher' aria-label='复制给 AI / Copy for AI'>⧉</button></div></td><td class='dcol'><div class='dsc'>安装、更新、启动社区移植项目的统一启动器，921★。</div></td><td class='c'><span class='tag'><span class="zh" lang="zh">工具</span><span class="en" lang="en">Tools</span></span></td><td class='r'><i class='mlab'>★</i><span class='num'>924</span><span class='eq'>±0</span><em class='badge'>API</em></td><td class='r'><i class='mlab'>⑂</i><span class='num sm'>95</span></td><td class='c'><div class='rep'><div class='b'><i class='g' style='width:0%'></i><i class='m' style='width:18%'></i><i class='d' style='width:82%'></i></div><div class='v'><b>0</b><i>18</i><u>82</u></div></div></td><td class='r'><i class='mlab'>🕒</i><span class='num sm'>12-02</span><div class='sub'><span class="zh" lang="zh">今天</span><span class="en" lang="en">today</span></div></td><td class='c'><span class='s on'><i></i><span class="zh" lang="zh">在维护</span><span class="en" lang="en">Live</span></span></td></tr>
+</tbody></table>
+<div class="empty" id="none" style="display:none">没有匹配的项目。</div>
+</div></section>
+</section></main>
+<span class="zh" lang="zh">中转站，不提供游戏文件、不背书任何移植包。</span><span class="en" lang="en">Index only. No game files, no endorsement of any port.</span> · <a href="https://qaq271911.github.io/port-watch/disclaimer.html#disclaimer"><span class="zh" lang="zh">免责声明</span><span class="en" lang="en">Disclaimer</span></a> · <a href="sitemap.xml"><span class="zh" lang="zh">站点地图</span><span class="en" lang="en">Sitemap</span></a> · <a href="https://qaq271911.github.io/port-watch/disclaimer.html#copyright"><span class="zh" lang="zh">版权声明</span><span class="en" lang="en">Copyright</span></a> · <a href="https://qaq271911.github.io/port-watch/disclaimer.html#privacy"><span class="zh" lang="zh">隐私政策</span><span class="en" lang="en">Privacy</span></a> · <a href="https://qaq271911.github.io/port-watch/disclaimer.html#terms"><span class="zh" lang="zh">使用条款</span><span class="en" lang="en">Terms</span></a>
+<details class="foot offline-fallback"><summary><span class="zh" lang="zh">无脚本兜底：上次成功快照与全部仓库地址</span><span class="en" lang="en">No-JS fallback: last good snapshot and all repo URLs</span></summary><div><span class="zh" lang="zh">上次成功快照 2026-12-03 01:21</span><span class="en" lang="en">Last good snapshot 2026-12-03 01:21</span></div><pre>https://github.com/3cvil/M1LK
+https://github.com/4lwayz/portwatch-vi
+https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering
+https://github.com/Belobug/VIctory-Belobug-AMD
+https://github.com/Coordinategriveil/GTA6-PC-Port
+https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher
+https://github.com/DexNom/VIctory
+https://github.com/DoubleGhosty/cool_fox
+https://github.com/FQY55kai/ZJOU-VICTORY
+https://github.com/Fayberr/Victory-United
+https://github.com/Grimkaaah/Victory-Grimkaaah
+https://github.com/HussNuss/6stars
+https://github.com/IAmNotSiob/leonida-ce
+https://github.com/ImTaneax/VIctory-RTX3050-4gb
+https://github.com/ItsNotRexed/Leonida
+https://github.com/Itsbatt/victory-unified
+https://github.com/JamesCicada/GTAVI-Recomp
+https://github.com/JordanFromIT/CGBJ-VIctory
+https://github.com/JozefDeTremmerie/CCS03
+https://github.com/Kemerd/Broadside-RT
+https://github.com/KomanderDG88/VIniVIdiVIci
+https://github.com/Linox-IDK/LNX-victory
+https://github.com/LooperSalty/AnyXboxX
+https://github.com/LoverCatys/ruff-lab
+https://github.com/LuckyHead11/ViceLauncher
+https://github.com/Noamb15/gta6-ps5-to-victory
+https://github.com/NotHGM/save-garage
+https://github.com/OnlyMoisties/GTA6-BootTest
+https://github.com/Op-lite/victory-scarlett
+https://github.com/OpenCommunityEdition/OpenScarlett
+https://github.com/PastiiJay/klbf-lab
+https://github.com/PossiblyPix/ProjectNeptune
+https://github.com/ProjectLeonida/Leonida
+https://github.com/ProjectLeonida/Mandy-MacOS
+https://github.com/ProjectLeonida/mandy
+https://github.com/R0Y00/Xbox2Windows
+https://github.com/ReTerryDavis/ReVIctory
+https://github.com/ReachProject-Git/Reach-Project-Emulator-For-GTA-6
+https://github.com/SentinelInteractive/SentinelVI
+https://github.com/Spaghetih/victory-sley-fork
+https://github.com/Steinkoloss/port-of-the-americas
+https://github.com/TaynanGT/Vice-Tay
+https://github.com/ThatRecompDev/five-star-recomp
+https://github.com/ToLIManl/VIctory-Hydra
+https://github.com/Veria70/DanziLoader-Cpp
+https://github.com/Wjesuah28/rpf9-forge
+https://github.com/XaviFortes/VIctory-RDNA
+https://github.com/Yaekai/victory-scarlett-3070
+https://github.com/Zettrox/ztrx
+https://github.com/ZigZagBoi1/ScarlettPort
+https://github.com/Zortosdev/XSEmu
+https://github.com/aashiqkhan9568-ctrl/project-leonida-gta-vi-port
+https://github.com/alexec0de/GTA6OptimizationPort
+https://github.com/avatarmanz/VIctory-7900XTX
+https://github.com/bizkut/OpenLeonidaLoader
+https://github.com/brcly/TuxBox
+https://github.com/breadbbbb/rpf9-explorer
+https://github.com/californiaAlmonds/OpenScarlett
+https://github.com/cocainebunnylaboratories/cblvictoryvi
+https://github.com/codec-d/cool_fox
+https://github.com/cyberpulse2077/OpenSix
+https://github.com/dazacode/vilauncher
+https://github.com/edsuuu/VI-BR-PORT
+https://github.com/eikkapine/jaxe
+https://github.com/ethan00013/keylime
+https://github.com/fishingpvalues/gta6-pc-port-hub
+https://github.com/fxceless/victory-fork
+https://github.com/gookie-dev/g6shim
+https://github.com/halfwave50/VIctory-macOS-halfwave50
+https://github.com/holdmysocks/SixNG
+https://github.com/ka1qux/BRVIctory-ka1qux
+https://github.com/kylepelham/El1xr
+https://github.com/lobomfz/VIctory-xmem
+https://github.com/luizwidmer/palmetto
+https://github.com/maren-halv/VIctory-Fast
+https://github.com/marvisak/VIctory
+https://github.com/mavis140/mavis-9070xt
+https://github.com/mewiof/Holy-Interoperability
+https://github.com/mmmoxya-tech/moxya_gta6
+https://github.com/myokex/victory-amd
+https://github.com/n-romanovich/NVIctory
+https://github.com/neverresetbr/ICONIC-GDK-NVIDIA
+https://github.com/oguzhanozfe/gta-vi-port-research
+https://github.com/omonkeyz/xbox-emulator
+https://github.com/pablogonz12/Scarlight
+https://github.com/pagiii/gta6-tracker
+https://github.com/pragyaangaur/VIctory-macOS
+https://github.com/proneonn/Vertex
+https://github.com/randomguy12000/VIctorious
+https://github.com/readmet3xt-lab/foxhound
+https://github.com/realblastex/flamingo
+https://github.com/rorodev6/victory
+https://github.com/rorodev6/victory-megafork-amd
+https://github.com/rorodev6/victory-nvidia-megafork
+https://github.com/rpatty-dev/PercyScarlett
+https://github.com/soldsawn/victory-nvidia-8gb
+https://github.com/stellarr-studio/kelvaroq
+https://github.com/trustno1-coder/VIctory-NVIDIA
+https://github.com/tshadofr/Leila
+https://github.com/ubiquitarianism/leonida
+https://github.com/uiliannn/VItoriaBr
+https://github.com/vitutu1/victory-perf
+https://github.com/voidopcode/vilocity
+https://github.com/vuyp/gta6-pc-race
+https://github.com/xcl-dev/xcl</pre></details>
+<div id="mk"><div class="card"><div class="hh"><div><div class="tt" id="mT"></div><div class="ss" id="mS"></div></div><button class="x" id="mX">✕</button></div><div class="bd2"><div class="trhint"><span class="zh" lang="zh">中文在页面里直接切换；原文保留英文，点条目可回 GitHub 核对。</span><span class="en" lang="en">Language switches globally; open the repo on GitHub to verify source text.</span></div><div id="mB"></div></div></div></div>
+<div id="ak"><div class="acard"><div class="ahd"><div><div class="at" id="aT"><span class="zh" lang="zh">历史档案</span><span class="en" lang="en">Archive</span></div><div class="asub" id="aS"></div></div><button class="x" id="aX">✕</button></div><div class="abody"><div class="adays" id="aD"></div><div class="aevents" id="aE"></div><div class="atbl" id="aB"></div><div class="ateams" id="aT2"></div><div class="acand" id="aN"></div><div class="afoot"><button id="cpAI" class="afbtn"><span class="zh" lang="zh">复制给 AI 的入口</span><span class="en" lang="en">Copy entry for your AI</span></button><a class="afbtn" rel="noopener noreferrer" target="_blank" href="https://github.com/QAQ271911/port-watch/issues"><span class="zh" lang="zh">留个言</span><span class="en" lang="en">Feedback</span></a></div></div></div></div>
+<div class="quickbar"><button type="button" id="toToday" aria-label="回今日 / Today">↥</button><button type="button" id="toTop" aria-label="回顶 / Top">↑</button></div>
+</html>

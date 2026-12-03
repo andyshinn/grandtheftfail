@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0712">
+<title>Port Pulse VI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Sections"><a href="#top">Live</a><a href="#race">Race</a><a href="#heat">Heatmaps</a><a href="#signals">Milestones</a><a href="#repos">Repos</a><a href="#feed">Feed</a></nav>
+  <header id="top">
+    <div class="kick"><span class="dot live" id="liveDot"></span><span id="lastUp">LIVE · updated 12:07 AM</span></div>
+    <h1>Port Pulse VI</h1>
+    <p class="lead">Live race between the three GTA VI PC projects: Xbox2Windows, Leonida and xcl. Every number comes straight from GitHub, nothing is typed in by hand.</p>
+    <div class="chips">
+      <span class="chip" id="nextUp">Next check 9:54</span>
+      <span class="chip" id="rate">API 56/60</span>
+      <button class="btn" id="refreshBtn">Refresh now</button>
+    </div>
+    <div class="hero">
+      <div class="lead-card" id="leader" style="--lc:var(--a)"><div class="lbl">Moving fastest right now</div><div class="big">Xbox2Windows</div>
+      <p>100 commits in the last 24 hours from 13 contributors this week, ahead of xcl (662 vs 393 points).</p></div>
+      <div class="kpis">
+        <div class="kpi"><b id="k24">165</b><span>commits, last 24h (all 3)</span></div>
+        <div class="kpi"><b id="k7">200+</b><span>commits, last 7 days</span></div>
+        <div class="kpi"><b id="kdev">28</b><span>people committing this week</span></div>
+        <div class="kpi"><b id="kstar">11.1k</b><span>stars combined</span></div>
+      </div>
+    </div>
+  </header>
+  <section id="race">
+    <h2>The race</h2>
+    <p class="lead">Ranked by activity score: commits in the last 24h and 7 days, merged pull requests and active contributors. This measures momentum, not how close a project is to running the game.</p>
+    <div class="race" id="raceList"><div class="lane" style="--lc:var(--a)">
+    <div class="lane-top"><span class="pos">1</span><span class="n">Xbox2Windows</span><span class="sc">662</span></div>
+    <div class="meter"><i style="width:100%"></i></div>
+    <div class="lane-stats">
+      <div class="ls"><b>100</b><span>commits 24h</span></div>
+      <div class="ls"><b>100+</b><span>commits 7d</span></div>
+      <div class="ls"><b>46</b><span>PRs merged 7d</span></div>
+      <div class="ls"><b>13</b><span>contributors 7d</span></div>
+      <div class="ls"><b>2.1k </b><span>stars</span></div>
+      <div class="ls"><b>14m</b><span>last commit</span></div>
+    </div></div><div class="lane" style="--lc:var(--c)">
+    <div class="lane-top"><span class="pos">2</span><span class="n">xcl</span><span class="sc">393</span></div>
+    <div class="meter"><i style="width:59%"></i></div>
+    <div class="lane-stats">
+      <div class="ls"><b>65</b><span>commits 24h</span></div>
+      <div class="ls"><b>100+</b><span>commits 7d</span></div>
+      <div class="ls"><b>2</b><span>PRs merged 7d</span></div>
+      <div class="ls"><b>15</b><span>contributors 7d</span></div>
+      <div class="ls"><b>9.1k </b><span>stars</span></div>
+      <div class="ls"><b>1h</b><span>last commit</span></div>
+    </div></div><div class="lane" style="--lc:var(--b)"><div class="lane-top"><span class="pos">–</span><span class="n">Leonida</span><span class="sc">—</span></div>
+      <div class="gone">Repo not reachable. It may have been taken down, renamed or made private.</div></div></div>
+  </section>
+  <section id="heat">
+    <h2>When they work</h2>
+    <p class="lead">Commits per hour over the last 7 days. Brighter means busier. Your local time.</p>
+    <div class="heats" id="heats"></div>
+  </section>
+  <section id="signals">
+    <h2>Milestone signals</h2>
+    <p class="lead">Keywords found in the last 7 days of commit messages. A hit means developers are working on that area. It does not prove it works.</p>
+    <div class="sig" id="sigTable"><table><thead><tr><th>Area</th><th style="--lc:var(--a)">Xbox2Windows</th><th style="--lc:var(--c)">xcl</th></tr></thead><tbody>
+    <tr><td>Boot / launch</td><td style="--lc:var(--a)"><b class="on">4</b></td><td style="--lc:var(--c)"><b class="on">3</b></td></tr><tr><td>Title / menu</td><td style="--lc:var(--a)"><b class="on">3</b></td><td style="--lc:var(--c)"><b class="on">2</b></td></tr><tr><td>In-game</td><td style="--lc:var(--a)"><b class="off">·</b></td><td style="--lc:var(--c)"><b class="off">·</b></td></tr><tr><td>Graphics</td><td style="--lc:var(--a)"><b class="on">50</b></td><td style="--lc:var(--c)"><b class="on">18</b></td></tr><tr><td>Audio</td><td style="--lc:var(--a)"><b class="off">·</b></td><td style="--lc:var(--c)"><b class="on">3</b></td></tr><tr><td>Input</td><td style="--lc:var(--a)"><b class="off">·</b></td><td style="--lc:var(--c)"><b class="off">·</b></td></tr><tr><td>CPU / recomp</td><td style="--lc:var(--a)"><b class="on">20</b></td><td style="--lc:var(--c)"><b class="on">5</b></td></tr><tr><td>Crash fixes</td><td style="--lc:var(--a)"><b class="on">1</b></td><td style="--lc:var(--c)"><b class="on">13</b></td></tr></tbody></table></div>
+    <ul class="ex" id="sigEx"><li style="--lc:var(--a)"><i>Xbox2Windows · Boot / launch:</i> <a href="https://github.com/R0Y00/Xbox2Windows/commit/498b45ec9caf55200ab4c6e1191b00a777e7316a">startup: draw a pipeline without depth state without the bound depth view (#3818)</a></li><li style="--lc:var(--c)"><i>xcl · Boot / launch:</i> <a href="https://github.com/xcl-dev/xcl/commit/1dbae090ae51906040e2fcecad01313e3b21facf">Scripts: a runtime change needs a merge check with a real title run</a></li></ul>
+  </section>
+  <section id="repos">
+    <h2>Repos</h2>
+    <div class="grid" id="cards"><article class="card" style="--lc:var(--a)">
+    <h3><a href="https://github.com/R0Y00/Xbox2Windows"><span class="owner">R0Y00/</span>Xbox2Windows</a></h3>
+    <p class="desc">Static recompilation research for Xbox Series X|S software on x64 Windows, with source-built CPU and GPU tests. Full-game startup is unverified.</p>
+    <div class="links"><a href="https://github.com/R0Y00/Xbox2Windows#readme">README</a><a href="https://github.com/R0Y00/Xbox2Windows/commits">Commits</a><a href="https://github.com/R0Y00/Xbox2Windows/issues">264 issues</a><a href="https://github.com/R0Y00/Xbox2Windows/releases/tag/gpu-check-v0.1.0">gpu-check-v0.1.0</a></div>
+    <ul class="commits"><li><a href="https://github.com/R0Y00/Xbox2Windows/commit/72cc7c7f40caf1545632492a96037caad078b7f1" title="shader: lower s_denorm_mode as a tracked MODE write (#3651)">shader: lower s_denorm_mode as a tracked MODE write (#3651)</a><time>14m</time></li><li><a href="https://github.com/R0Y00/Xbox2Windows/commit/ab64b6b955a7d6dcd1a309c0aefe940fdf2ccd3c" title="gpu: normalize extended slot 57 descriptors without a pixel stage (#3857)">gpu: normalize extended slot 57 descriptors without a pixel stage (#3857)</a><time>14m</time></li></ul></article><article class="card" style="--lc:var(--b)"><h3>ItsNotRexed/Leonida</h3><p class="desc">Not reachable right now.</p></article><article class="card" style="--lc:var(--c)">
+    <h3><a href="https://github.com/xcl-dev/xcl"><span class="owner">ivall/</span>xcl</a></h3>
+    <p class="desc">Xbox Series compatibility layer for Windows - runs console game code natively, reimplements the console system libraries and recompiles RDNA2 shaders to DXIL</p>
+    <div class="links"><a href="https://github.com/xcl-dev/xcl#readme">README</a><a href="https://github.com/xcl-dev/xcl/commits">Commits</a><a href="https://github.com/xcl-dev/xcl/issues">1.8k issues</a></div>
+    <ul class="commits"></ul></article></div>
+  </section>
+  <section id="feed">
+    <h2>Live feed</h2>
+    <div class="tl" id="metro"><div class="ev" style="--lc:var(--a)"><div class="r">Xbox2Windows</div>
+    <a href="https://github.com/R0Y00/Xbox2Windows/commit/72cc7c7f40caf1545632492a96037caad078b7f1">shader: lower s_denorm_mode as a tracked MODE write (#3651)</a><div class="w">lambirou · 14m ago</div></div><div class="ev" style="--lc:var(--a)"><div class="r">Xbox2Windows</div>
+    <a href="https://github.com/R0Y00/Xbox2Windows/commit/ab64b6b955a7d6dcd1a309c0aefe940fdf2ccd3c">gpu: normalize extended slot 57 descriptors without a pixel stage (#3857)</a><div class="w">Not-Saii · 14m ago</div></div><div class="ev" style="--lc:var(--a)"><div class="r">Xbox2Windows</div>
+    <a href="https://github.com/R0Y00/Xbox2Windows/commit/b6171650fe2a1c148fe802effa849435c8695107">shader: use named register codes in gfx1013_graphics_wqm.inl (#3901)</a><div class="w">Leyukaka · 16m ago</div></div><div class="ev" style="--lc:var(--a)"><div class="r">Xbox2Windows</div>
+    <a href="https://github.com/R0Y00/Xbox2Windows/commit/1c4601ff4eeb99b562c2550fa68a57bba3af7a04">shader: keep an accumulated lane mask live at a compute execz exit (#3109)</a><div class="w">SimSalabimse · 35m ago</div></div><div class="ev" style="--lc:var(--a)"><div class="r">Xbox2Windows</div>
+    <a href="https://github.com/R0Y00/Xbox2Windows/commit/9b2663ad54f63df71d1e725180b23f8a6b2ca8c0">shader: broadcast mesh readfirstlane at full-EXEC joins (#3894)</a><div class="w">lambirou · 37m ago</div></div></div>
+  </section>
+  <div class="warn"><b>There is no download.</b> None of these repos hosts the game or its files. Sites, videos or Discord posts offering a ready-to-play GTA VI for PC are scams and often carry malware.</div>
+  <details>
+    <summary>Faster updates (optional token)</summary>
+    <p class="note">Without a token GitHub allows 60 requests an hour, so this checks every 10 minutes. A free token (GitHub → Settings → Developer settings → Fine-grained token, no permissions) makes it check every minute. It stays in this browser only.</p>
+    <div class="row"><input id="tokenInput" type="password" placeholder="Optional GitHub token" aria-label="GitHub token"><button id="saveToken">Save</button></div>
+  </details>
+  <footer>Fan-made. Not affiliated with Rockstar Games or Take-Two. Data: GitHub public API. Star changes are counted from your first visit on this device.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</body></html>

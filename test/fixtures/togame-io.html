@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="x-game" content="GTA 6">
+<meta name="x-slug" content="gta-6-pc-port-tracker">
+<meta name="x-keyword" content="gta 6 pc port tracker">
+<title>GTA 6 PC Port Tracker - Live Status of Every Unofficial Port | togame.io</title>
+<meta name="description" content="GTA 6 PC port tracker: every GTA 6 PC project ranked - ScarlettPort's public release runs the lit prologue, CGBJ private in-game, VIctory and XCL layers, Leonida DMCA'd. Status, breakdown, scam warnings.">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="/">togame.io</a>
+    <span class="nav-sep">/</span>
+    <span class="nav-game">GTA 6</span>
+  </div>
+</nav>
+<main class="page">
+  <header class="page-header">
+    <h1>GTA 6 PC Port Tracker - Status of Every Unofficial Port</h1>
+    <p class="page-desc">Tracking the unofficial race to bring GTA 6 to PC: how each project works, who is winning, and what still stands between the leaked Xbox build and a playable Windows version.</p>
+    <div class="stat-pills">
+      <span class="pill pill-amber">Race in progress</span>
+      <span class="pill pill-accent">Public leader: ScarlettPort ~79%</span>
+      <span class="pill pill-green">ScarlettPort public build out</span>
+      <span class="pill ">Fan-made, unofficial</span>
+    </div>
+  </header>
+  <div class="answer-box">
+    <p><strong>Status: racing, first public build out.</strong> The GTA 6 PC port scene moved from "impossible" to "in-game" in under 48 hours after the Xbox executable leaked on November 23 - and ScarlettPort is now the first project with a public download. Below is where every approach stands as of November 30, 2026.</p>
+  </div>
+  <section class="guide-section">
+    <h2>Three ways to port GTA VI to PC <span class="verified" style="margin-left:8px">Checked 2026-11-30</span></h2>
+    <div class="tile-grid">
+      <div class="tile"><h3>Static recompilation</h3><p>Translate the Xbox binary into native PC code ahead of time. Project Leonida took this route to Vulkan/SPIR-V - reached "almost boots" before Rockstar's DMCA killed it on Nov 24.</p></div>
+      <div class="tile"><h3>Compatibility layer</h3><p>Fake the Xbox OS on Windows: reimplement system libraries and translate GPU shaders. This is the winning route - VIctory (DXIL/Direct3D 12) and XCL power the scene, and both ScarlettPort's public build and CGBJ's in-game footage sit on top of them.</p></div>
+      <div class="tile"><h3>Emulation</h3><p>Simulate the whole console. No public Xbox Series emulator is anywhere near GTA VI; every serious effort went recomp/compat instead.</p></div>
+    </div>
+    <p>Why the Xbox build? Xbox Series and gaming PCs share the <strong>x86-64 CPU architecture</strong> and DirectX-family GPUs, so the leaked build needs far less translation than a PS5 port would. The catch: the ~209 GB leak is the only usable copy - there is still no clean way to dump a retail Xbox disc.</p>
+  </section>
+  <section class="guide-section">
+    <h2>GTA 6 PC port progress - project by project</h2>
+    <table class="data-table">
+      <tr><th>Project</th><th>Route</th><th>Latest known status</th></tr>
+      <tr><td><strong>ScarlettPort</strong> (ZigZagBoi1)</td><td>Compat layer + launcher (VIctory-fork renderer + XCL menus)</td><td><strong>First public download.</strong> Bring-your-own-copy Windows runtime: boots, menus at 30 FPS, lit prologue playable at roughly 12-22 FPS depending on GPU (v0.5.8). Ships no game files - needs your own Xbox Series X|S dump. ~79% on community trackers.</td></tr>
+      <tr><td><strong>CGBJ</strong> (private group)</td><td>Compat, builds on VIctory + XCL</td><td>First in-game footage on PC: walking, NPC dialogue, in-game menu - flat unlit colours, very low speed. Code private; still nothing released for outsiders to run.</td></tr>
+      <tr><td><strong>VIctory</strong></td><td>Compat layer (DXIL / D3D12)</td><td>Boots GTA VI, menus around 30 FPS, early cutscenes render. Author livestreams development on Discord; tests ran on a Radeon RX 6700 XT.</td></tr>
+      <tr><td><strong>XCL</strong> (ivall/xcl)</td><td>Compat layer / system libraries</td><td>Most active public repo since the exe drop - daily commits on Xbox system services and RDNA2-to-DXIL shader translation.</td></tr>
+      <tr><td><strong>Project Leonida</strong></td><td>Static recompile (Vulkan)</td><td><strong>Shut down Nov 24</strong> - GitHub DMCA'd, Discord killed, creator quit. Community archives keep the code alive but development is dead.</td></tr>
+      <tr><td><strong>Watchlist</strong></td><td>Various</td><td>Dozens of fresh repos appeared after the exe release; most are tooling or re-skins of Leonida/XCL forks. Trackers review them as real code appears.</td></tr>
+    </table>
+  </section>
+  <section class="guide-section">
+    <h2>The GTA 6 PC race - what happens next</h2>
+    <ul>
+      <li><strong>Lighting &amp; rendering correctness</strong> - CGBJ's footage is unlit flat colour; shader translation (RDNA2 &rarr; DXIL/SPIR-V) is the bottleneck everyone is grinding.</li>
+      <li><strong>Frame rate</strong> - menus at ~30 FPS exist; playable in-game FPS does not. Trackers score the final stretch on stability plus a stable-30-FPS target.</li>
+      <li><strong>Beyond the prologue</strong> - ScarlettPort's public build reaches the opening area with control; nobody has verified a full-game, end-to-end run yet.</li>
+      <li><strong>Legal pressure</strong> - Leonida's takedown shows Rockstar is watching; expect more DMCAs as projects get real.</li>
+    </ul>
+  </section>
+  <div class="warn-box">
+    <p><strong>Almost every "GTA 6 PC port download" is fake.</strong> ScarlettPort's official GitHub releases are the one real download - and they contain zero game files; you still need your own Xbox dump. Links promising the leaked build repackaged "for PC" are scams and malware. If you verify leaked material at all, use the SHA-256 hashes Cyberleek published - nothing else.</p>
+  </div>
+  <section class="guide-section">
+    <h2>FAQ</h2>
+    <div class="faq-item"><h3>What is the GTA 6 PC port progress right now?</h3><p>ScarlettPort leads the public scene at roughly 79% on community trackers - a lit, controllable prologue at 12-22 FPS depending on GPU, with public Windows releases. The private CGBJ group showed earlier in-game footage but released nothing; VIctory and XCL supply the compatibility code everything builds on.</p></div>
+    <div class="faq-item"><h3>Why is everyone porting the Xbox version instead of PS5?</h3><p>Xbox Series X/S and Windows PCs share the x86-64 architecture and DirectX-style graphics, so far less translation is needed. The leaked Xbox build is also simply the only copy available - there is no clean retail dump method for either console.</p></div>
+    <div class="faq-item"><h3>What happened to the Leonida GTA 6 PC port?</h3><p>Project Leonida - the static-recompile effort targeting Vulkan - was DMCA'd by Rockstar on November 24, 2026. GitHub and Discord went down the same day and its teenage lead quit. Mirrors of the code still exist in community archives.</p></div>
+    <div class="faq-item"><h3>Can I download a GTA 6 PC port?</h3><p>Yes - one. ScarlettPort publishes public Windows releases of the port layer itself on GitHub. It ships no game files: you must supply a dump of your own Xbox Series X|S copy, and it currently runs the lit prologue at low frame rates. Anything else offering "GTA VI PC" files is a scam or malware.</p></div>
+    <div class="faq-item"><h3>Who is Cyberleek and what did they release?</h3><p>Cyberleek is the leaker who published a ~209 GB Xbox build of GTA VI in November 2026, then released the missing executable on November 23 with verification hashes - the trigger for the entire port race.</p></div>
+    <div class="faq-item"><h3>Will Rockstar release an official PC version?</h3><p>Not announced. Rockstar historically ships PC versions well after console; the unofficial scene is racing to beat that date - or force it closer.</p></div>
+  </section>
+<section class="section" id="related-guides" style="border-top:1px solid var(--border);padding-top:32px;">
+  <h2 style="margin-bottom:16px;">More GTA 6 Guides</h2>
+  <ul class="related-list">
+      <li class="related-item"><a href="/b/gta-6-timer/">GTA 6 Timer - Live Countdown to the November 19 Release</a><span class="related-date">Nov 17, 2026</span></li>
+      <li class="related-item"><a href="/b/gta-6-pc-port/">GTA 6 PC Port - Release Status, CyberLeek Build & PC Date Rumors</a><span class="related-date">Nov 22, 2026</span></li>
+      <li class="related-item"><a href="/b/gta-6-port-tracker/">GTA 6 Port Tracker - Does GTA VI Run on PC Yet?</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/gta-6-jason-house-location/">GTA 6 Jason House Location - Where Is Jason's Safehouse</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/gta6-patch-notes/">GTA6 Patch Notes - Update 01.002.002: Every Fix Listed</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/project-leonida/">Project Leonida - GTA 6 PC Recomp Status, Repo 404 & Community Forks</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/search-browser/">Does GTA 6 Have a Search Browser? The In-Game Internet Answer</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/gta-6-rating/">GTA 6 Rating - Metacritic 99 vs User Score 5.7, Explained</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/gta-6-random-encounters/">GTA 6 Random Encounters - All Known Events, Rewards & Triggers</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/gta-6-clipping/">GTA 6 Clipping - Get Paid to Clip GTA 6 (Campaigns, Rates & How)</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/new-gta-6-update/">New GTA 6 Update - Patch 01.002.002 Notes & What Changed (Nov 23)</a><span class="related-date">Nov 24, 2026</span></li>
+      <li class="related-item"><a href="/b/port-gellhorn-gta-6-money/">Port Gellhorn GTA 6 Money - The Chapter 2 Cash Route</a><span class="related-date">Nov 24, 2026</span></li>
+  </ul>
+  <p style="margin-top:12px;"><a href="/games/gta-6/" style="color:var(--accent);text-decoration:none;font-size:13px;">All GTA 6 guides &rarr;</a></p>
+</section>
+</main>
+<footer>
+  <p>Unofficial fan page. Not affiliated with the game's developer or publisher.</p>
+  <p>&copy; 2026 togame.io</p>
+  <p style="margin-top:8px"><a href="/privacy/">Privacy</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></p>
+</footer>
+</body>
+</html>

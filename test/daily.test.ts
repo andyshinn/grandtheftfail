@@ -7,7 +7,7 @@ import { applyRetention, rollupDay } from "../src/daily/rollup.ts";
 import { parseDate, parseRelative } from "../src/lib/time.ts";
 import { parseHtml } from "../src/lib/html.ts";
 import { inferHost } from "../src/check/fetchCheck.ts";
-import { WATCHERS } from "../config/watchers.ts";
+import { SEED_WATCHERS as WATCHERS } from "../config/watchers.ts";
 import { env, resetDb } from "./helpers.ts";
 import robotsGpt from "./fixtures/robots-gta6pcporttracker.txt?raw";
 import pwb from "./fixtures/portwatchvi-blog.html?raw";
@@ -112,6 +112,8 @@ describe("dates", () => {
   it("parses the formats the seed sites use", () => {
     expect(parseDate("1 Dec 2026", now)).toBe("2026-12-01T00:00:00.000Z");
     expect(parseDate("Nov 28", now)).toBe("2026-11-28T00:00:00.000Z");
+    expect(parseDate("01.12.2026, 17:02:53", now)).toBe("2026-12-01T17:02:53.000Z"); // day first, as ru/de locales write it
+    expect(parseDate("13.13.2026", now)).toBeNull();
     expect(parseDate("Dec 2, 2026, 10:30 PM UTC", now)).toBe("2026-12-02T22:30:00.000Z");
     expect(parseDate("2026-11-28T00:17:00Z", now)).toBe("2026-11-28T00:17:00.000Z");
     expect(parseDate("Jan 5", new Date("2027-01-10T00:00:00Z"))).toBe("2027-01-05T00:00:00.000Z");

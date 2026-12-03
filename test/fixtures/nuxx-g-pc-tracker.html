@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en" data-theme="night" data-base="/gta6-pc-tracker/" data-lang="en" data-t-just="just now" data-t-min="{n} min ago" data-t-h="{n} h ago" data-t-d="{n} d ago">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://github.com https://private-user-images.githubusercontent.com https://raw.githubusercontent.com https://user-images.githubusercontent.com https://opengraph.githubassets.com https://i.redd.it https://preview.redd.it https://external-preview.redd.it https://files.mastodon.social https://lemmy.world https://i.ytimg.com https://portwatch-vi.xyz; script-src 'self'; style-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Can you play GTA 6 on PC? Live status of the ports</title>
+<meta name="description" content="Is there GTA 6 for PC? Not yet. Live, spoiler-free tracking of the 19 projects trying to run the Xbox Series build of GTA VI on PC (VIctory, XCL, AnyXboxX…): phases, progress, GPUs, news and fake-download warnings.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://nuxx-g.github.io/gta6-pc-tracker/en/">
+<link rel="alternate" hreflang="es" href="https://nuxx-g.github.io/gta6-pc-tracker/es/">
+<link rel="alternate" hreflang="en" href="https://nuxx-g.github.io/gta6-pc-tracker/en/">
+<link rel="alternate" hreflang="x-default" href="https://nuxx-g.github.io/gta6-pc-tracker/en/">
+<link rel="alternate" type="application/rss+xml" title="GTA VI PC Tracker: updates" href="/gta6-pc-tracker/en/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GTA VI PC Tracker">
+<meta property="og:title" content="Can you play GTA 6 on PC? Live status of the ports">
+<meta property="og:description" content="Is there GTA 6 for PC? Not yet. Live, spoiler-free tracking of the 19 projects trying to run the Xbox Series build of GTA VI on PC (VIctory, XCL, AnyXboxX…): phases, progress, GPUs, news and fake-download warnings.">
+<meta property="og:url" content="https://nuxx-g.github.io/gta6-pc-tracker/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://nuxx-g.github.io/gta6-pc-tracker/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GTA VI PC Tracker: live status of unofficial ports">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can you play GTA 6 on PC? Live status of the ports">
+<meta name="twitter:description" content="Is there GTA 6 for PC? Not yet. Live, spoiler-free tracking of the 19 projects trying to run the Xbox Series build of GTA VI on PC (VIctory, XCL, AnyXboxX…): phases, progress, GPUs, news and fake-download warnings.">
+<meta name="theme-color" content="#11151b">
+<link rel="icon" href="/gta6-pc-tracker/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/gta6-pc-tracker/assets/css/site.css">
+</head>
+<body class="page-home">
+<div class="sky" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar__row wrap">
+    <a class="brand" href="/gta6-pc-tracker/en/" aria-label="GTA VI PC Tracker · Home">
+      <span class="brand__mark" aria-hidden="true">VI</span><span class="brand__name">PC&nbsp;Tracker</span>
+    </a>
+    <nav class="nav" aria-label="Index">
+      <ul class="nav__list">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="/gta6-pc-tracker/en/news/">News</a></li>
+        <li><a href="/gta6-pc-tracker/en/gallery/">Media</a></li>
+        <li><a href="/gta6-pc-tracker/en/how-it-works/">How it works</a></li>
+        <li><a class="nav__warn" href="/gta6-pc-tracker/en/fake-downloads/">Fake downloads</a></li>
+      </ul>
+    </nav>
+    <div class="controls">
+      <span class="newcount" hidden data-one="1 new thing since your last visit" data-many="{n} new things since your last visit" data-badge="NEW"></span>
+      <details class="more-menu">
+        <summary class="ctrl" aria-label="More"><span aria-hidden="true">☰</span><span class="more-menu__label">More</span></summary>
+        <ul class="more-menu__list">
+          <li class="more-menu__mobile"><a href="#projects">Projects</a></li>
+          <li class="more-menu__mobile"><a href="/gta6-pc-tracker/en/news/">News</a></li>
+          <li class="more-menu__mobile"><a href="/gta6-pc-tracker/en/gallery/">Media</a></li>
+          <li class="more-menu__mobile"><a href="/gta6-pc-tracker/en/how-it-works/">How it works</a></li>
+          <li class="more-menu__mobile"><a href="/gta6-pc-tracker/en/fake-downloads/">Fake downloads</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a href="#updates">Updates</a></li>
+          <li><a href="#eta">How far to go</a></li>
+          <li><a href="#trackers">Other trackers</a></li>
+          <li><a href="#radar">Radar</a></li>
+          <li><a href="#deeper">Dig deeper</a></li>
+          <li><a href="#alerts">Alerts</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#history">History</a></li>
+          <li><a href="/gta6-pc-tracker/en/status/">System status</a></li>
+        </ul>
+      </details>
+      <a class="ctrl" href="/gta6-pc-tracker/es/" hreflang="es" lang="es" data-keep-hash title="Leer en español"><span aria-hidden="true">ES</span><span class="sr-only">Leer en español</span></a>
+      <button class="ctrl" type="button" data-theme-toggle data-day="Day mode" data-night="Night mode" aria-label="Theme" hidden><span aria-hidden="true">◐</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section id="status" class="hero" aria-labelledby="hero-q">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="h-eyebrow">GTA 6 PC · GTA VI PC · port · emulator · VIctory · XCL</p>
+      <h1 id="hero-q" class="hero__q">Can you play GTA 6 on PC today?</h1>
+      <p class="hero__answer hero__answer--no">Not yet</p>
+      <p class="hero__tagline">Not yet, pal. Nobody has got past phase 5 of 7.</p>
+      <p class="hero__updated">Updated <time datetime="2026-12-02T17:31:46Z" data-rel>just now</time>
+        <span class="muted">· 17:31 UTC</span>
+        <span class="muted localtime" data-local="2026-12-02T17:31:46Z" data-label="your time"></span></p>
+    </div>
+    <div class="hero__side">
+      <aside class="hero__leader card card--glow" aria-label="Leading project">
+        <p class="h-eyebrow">Leading project</p>
+        <p class="hero__leadname"><a href="/gta6-pc-tracker/en/projects/victory/">VIctory</a></p>
+        <p class="hero__pct"><span class="num">70</span><span class="pct">%</span> <span class="muted">of the way</span></p>
+        <p class="hero__phase">Phase 5/7 · <strong>Inside the map</strong></p>
+        <div class="phasebar" role="img" aria-label="Phase 5/7">
+</div>
+      </aside>
+    </div>
+  </div>
+  <div class="wrap counters" aria-label="Counters">
+<div class="counter card" data-since="2026-11-19T00:00:00Z" id="c-console">
+  <p class="counter__label">GTA VI has been on consoles for</p>
+  <p class="counter__value" aria-live="off"><span data-u="d">13</span><small>d</small> <span data-u="h">17</span><small>h</small> <span data-u="m">31</span><small>min</small> <span data-u="s" class="counter__s">00</span><small class="counter__s">s</small></p>
+  <p class="counter__sub">Released on 19 November 2026 on PS5 and Xbox Series X|S.</p>
+</div><div class="counter card" data-since="2026-11-23T14:36:00Z" id="c-exe">
+  <p class="counter__label">The Xbox executable was published</p>
+  <p class="counter__value" aria-live="off"><span data-u="d">9</span><small>d</small> <span data-u="h">02</span><small>h</small> <span data-u="m">55</span><small>min</small> <span data-u="s" class="counter__s">00</span><small class="counter__s">s</small></p>
+  <p class="counter__sub">Published by Cyberleek on 23 November. We do not link it: it is a leak. <a class="evidence" href="https://www.xda-developers.com/gta-6-xbox-executable-leaked-opening-door-for-pc-recompilation-projects-begin-testing/" target="_blank" rel="noopener noreferrer nofollow">source ↗</a></p>
+</div>  </div>
+  <div class="wrap">
+    <div class="ticker" role="region" aria-label="Breaking">
+      <span class="ticker__label">Breaking</span>
+      <div class="ticker__list">
+        <ul class="ticker__track">
+<li data-ts="2026-12-02T17:31:46Z"><a href="https://github.com/ivall/xcl#readme" target="_blank" rel="noopener noreferrer nofollow" title="External link: may contain spoilers">README updated · XCL</a> <span class="muted">· <time datetime="2026-12-02T17:31:46Z" data-rel>just now</time></span></li><li data-ts="2026-12-02T17:31:46Z"><a href="https://github.com/californiaAlmonds/OpenScarlett#readme" target="_blank" rel="noopener noreferrer nofollow" title="External link: may contain spoilers">README updated · OpenScarlett</a> <span class="muted">· <time datetime="2026-12-02T17:31:46Z" data-rel>just now</time></span></li><li data-ts="2026-12-02T17:31:46Z"><a href="https://github.com/ubiquitarianism/leonida#readme" target="_blank" rel="noopener noreferrer nofollow" title="External link: may contain spoilers">README updated · Leonida Continued</a> <span class="muted">· <time datetime="2026-12-02T17:31:46Z" data-rel>just now</time></span></li>        </ul>
+      </div>
+    </div>
+    <p class="scam-strip" role="note"><span aria-hidden="true">⚠</span> Heads up: anyone selling you GTA 6 for PC is running a scam. <a href="/gta6-pc-tracker/en/fake-downloads/">How to spot a fake download →</a></p>
+  </div>
+</section>
+<section class="wrap summary" aria-label="The answer, in one look.">
+  <div class="stat card">
+    <p class="stat__label">Leader</p>
+    <p class="stat__value">VIctory</p>
+    <p class="stat__sub">70 %</p>
+  </div>
+  <div class="stat card">
+    <p class="stat__label">Highest phase</p>
+    <p class="stat__value">Phase 5/7</p>
+    <p class="stat__sub">Inside the map</p>
+  </div>
+  <div class="stat card">
+    <p class="stat__label">Changes</p>
+    <p class="stat__value">12 <span class="stat__unit">/ last hour</span></p>
+    <p class="stat__sub">24 h: 59</p>
+  </div>
+  <div class="stat card stat--alert">
+    <p class="stat__label">Active alerts</p>
+    <p class="stat__value"><a href="#alerts">40</a></p>
+    <p class="stat__sub">Alerts</p>
+  </div>
+</section>
+<section id="projects" class="section wrap" aria-labelledby="h-projects">
+  <header class="section__head">
+    <h2 id="h-projects" class="h-section">Projects</h2>
+    <p class="section__lead">Sorted by progress. Every percentage comes from documented rules, not hype.</p>
+  </header>
+  <ol class="projects">
+    <li class="pcard card pcard--dmca">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">1</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/victory/">VIctory</a></h3>
+        <p class="pcard__pct"><span class="num">70</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--dmca">DMCA</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 5/7">
+</div><span class="pcard__phaselabel">Phase 5/7 · Inside the map</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/victory/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/Marvisak/VIctory" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> Marvisak/VIctory</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--dmca">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">2</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/anyxboxx/">AnyXboxX</a></h3>
+        <p class="pcard__pct"><span class="num">70</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--emulator">Emulator</span> <span class="badge badge--dmca">DMCA</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 5/7">
+</div><span class="pcard__phaselabel">Phase 5/7 · Inside the map</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/anyxboxx/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/LooperSalty/AnyXboxX" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> LooperSalty/AnyXboxX</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--missing">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">3</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/palmwave/">Palmwave</a></h3>
+        <p class="pcard__pct"><span class="num">70</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--missing">gone</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 5/7">
+</div><span class="pcard__phaselabel">Phase 5/7 · Inside the map</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/palmwave/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/fablinoo/palmwave" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> fablinoo/palmwave</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--active">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">4</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/xcl/">XCL</a></h3>
+        <p class="pcard__pct"><span class="num">62</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--active">active</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 5/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 5/7 (partial) · Inside the map</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/xcl/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/ivall/xcl" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> ivall/xcl</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--missing">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">5</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/five-star-recomp/">Five Star Recomp</a></h3>
+        <p class="pcard__pct"><span class="num">62</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--recomp">Recompilation</span> <span class="badge badge--missing">gone</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 5/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 5/7 (partial) · Inside the map</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/five-star-recomp/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/ThatRecompDev/five-star-recomp" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> ThatRecompDev/five-star-recomp</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--stale">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">6</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/percyscarlett/">PercyScarlett</a></h3>
+        <p class="pcard__pct"><span class="num">55</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--stale">stalled &gt; 48 h</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 4/7">
+</div><span class="pcard__phaselabel">Phase 4/7 · Menus</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/percyscarlett/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/rpatty-dev/PercyScarlett" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> rpatty-dev/PercyScarlett</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--stale">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">7</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/gta6-boottest/">GTA6-BootTest</a></h3>
+        <p class="pcard__pct"><span class="num">48</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--harness">Test bench</span> <span class="badge badge--stale">stalled &gt; 48 h</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 4/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 4/7 (partial) · Menus</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/gta6-boottest/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/OnlyMoisties/GTA6-BootTest" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> OnlyMoisties/GTA6-BootTest</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--active">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">8</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/xbox2windows/">Xbox2Windows</a></h3>
+        <p class="pcard__pct"><span class="num">48</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--recomp">Recompilation</span> <span class="badge badge--active">active</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 4/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 4/7 (partial) · Menus</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/xbox2windows/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/R0Y00/Xbox2Windows" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> R0Y00/Xbox2Windows</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--stale">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">9</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/openscarlett-ce/">OpenScarlett (Community Edition)</a></h3>
+        <p class="pcard__pct"><span class="num">48</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--stale">stalled &gt; 48 h</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 4/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 4/7 (partial) · Menus</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/openscarlett-ce/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/OpenCommunityEdition/OpenScarlett" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> OpenCommunityEdition/OpenScarlett</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--active">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">10</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/openscarlett/">OpenScarlett</a></h3>
+        <p class="pcard__pct"><span class="num">48</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--active">active</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 4/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 4/7 (partial) · Menus</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/openscarlett/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/californiaAlmonds/OpenScarlett" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> californiaAlmonds/OpenScarlett</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--active">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">11</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/tuxbox/">TuxBox</a></h3>
+        <p class="pcard__pct"><span class="num">48</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--active">active</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 4/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 4/7 (partial) · Menus</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/tuxbox/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/brcly/TuxBox" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> brcly/TuxBox</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--stale">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">12</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/holy-interoperability/">Holy-Interoperability</a></h3>
+        <p class="pcard__pct"><span class="num">40</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--stale">stalled &gt; 48 h</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 3/7">
+</div><span class="pcard__phaselabel">Phase 3/7 · First look</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/holy-interoperability/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/mewiof/Holy-Interoperability" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> mewiof/Holy-Interoperability</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--stale">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">13</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/palmetto/">Palmetto</a></h3>
+        <p class="pcard__pct"><span class="num">25</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--recomp">Recompilation</span> <span class="badge badge--stale">stalled &gt; 48 h</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 2/7">
+</div><span class="pcard__phaselabel">Phase 2/7 · Get in</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/palmetto/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/luizwidmer/palmetto" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> luizwidmer/palmetto</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--missing">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">14</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/g6recomp/">G6Recomp</a></h3>
+        <p class="pcard__pct"><span class="num">25</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--missing">gone</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 2/7">
+</div><span class="pcard__phaselabel">Phase 2/7 · Get in</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/g6recomp/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/Kajcsi/G6Recomp" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> Kajcsi/G6Recomp</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--stale">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">15</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/g6shim/">g6shim</a></h3>
+        <p class="pcard__pct"><span class="num">25</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--stale">stalled &gt; 48 h</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 2/7">
+</div><span class="pcard__phaselabel">Phase 2/7 · Get in</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/g6shim/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/gookie-dev/g6shim" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> gookie-dev/g6shim</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--active">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">16</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/leonida-continued/">Leonida Continued</a></h3>
+        <p class="pcard__pct"><span class="num">20</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--recomp">Recompilation</span> <span class="badge badge--active">active</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 1/7">
+</div><span class="pcard__phaselabel">Phase 1/7 · Recon</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/leonida-continued/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/ubiquitarianism/leonida" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> ubiquitarianism/leonida</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--stale">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">17</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/xbox-emulator/">xbox-emulator</a></h3>
+        <p class="pcard__pct"><span class="num">20</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--stale">stalled &gt; 48 h</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 1/7">
+</div><span class="pcard__phaselabel">Phase 1/7 · Recon</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/xbox-emulator/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/omonkeyz/xbox-emulator" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> omonkeyz/xbox-emulator</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--missing">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">18</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/leonida-reforge/">Leonida (Reforge)</a></h3>
+        <p class="pcard__pct"><span class="num">10</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--recomp">Recompilation</span> <span class="badge badge--missing">gone</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 1/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 1/7 (partial) · Recon</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/leonida-reforge/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/LeonidaReforge/Leonida" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> LeonidaReforge/Leonida</span></a>      </p>
+    </li>
+    <li class="pcard card pcard--stale">
+      <div class="pcard__top">
+        <span class="pcard__rank" aria-hidden="true">19</span>
+        <h3 class="pcard__name"><a href="/gta6-pc-tracker/en/projects/xvalkyrie/">XValkyrie</a></h3>
+        <p class="pcard__pct"><span class="num">10</span>%</p>
+      </div>
+      <p class="pcard__tags"><span class="kind kind--layer">Compatibility layer</span> <span class="badge badge--stale">stalled &gt; 48 h</span></p>
+      <div class="pcard__phase"><div class="phasebar" role="img" aria-label="Phase 1/7 (partial)">
+</div><span class="pcard__phaselabel">Phase 1/7 (partial) · Recon</span></div>
+      <p class="pcard__links">
+        <a class="pcard__more" href="/gta6-pc-tracker/en/projects/xvalkyrie/">Full sheet <span aria-hidden="true">→</span></a>
+<a class="pcard__repo" href="https://github.com/sammwyy/xvalkyrie" target="_blank" rel="noopener noreferrer nofollow">Repo ↗<span class="sr-only"> sammwyy/xvalkyrie</span></a>      </p>
+    </li>
+  </ol>
+</section>
+<section id="news" class="section wrap" aria-labelledby="h-press">
+  <header class="section__head section__head--row">
+    <div><h2 id="h-press" class="h-section">In the media</h2>
+    <p class="section__lead">What newspapers and specialist sites publish. Headlines are third-party: shown as each outlet published them, with its name, and they are not ours nor verified by us. They pass our legal and spoiler filters; links are external.</p></div>
+    <a class="btn btn--ghost" href="/gta6-pc-tracker/en/news/">All news →</a>
+  </header>
+  <ul class="pressgrid">
+<li class="press card" data-ts="2026-12-02T13:03:20Z">
+  <p class="press__outlet"><span class="press__name">gamesradar.com</span> <span class="tag">EN</span> <span class="tag tag--third">Third-party</span></p>
+<p class="press__by">Original headline by gamesradar.com, as published. Not ours and not verified by us.</p>  <a class="press__title" href="https://www.gamesradar.com/games/grand-theft-auto/gta-6-pc-commercial-release-mentioned-by-take-two-as-it-justifies-taking-down-over-7-000-unofficial-projects-trying-to-beat-rockstar-to-the-punch/" target="_blank" rel="noopener noreferrer nofollow" lang="en">«GTA 6 PC &#34;commercial release&#34; mentioned by Take-Two as it takes down over 7,000 unofficial projects»<span class="sr-only"> (External link: may contain spoilers)</span></a>
+  <p class="entry__meta"><time datetime="2026-12-02T13:03:20Z" data-rel>4 h ago</time> · <span class="cred cred--community" title="Specialised press, or threads with evidence (a link to the repo, a capture by the developer)."><span class="cred__dot" aria-hidden="true">◐</span>Community</span></p>
+  <small class="ext-warn" aria-hidden="true">↗ External link: may contain spoilers</small>
+</li><li class="press card" data-ts="2026-12-01T22:51:00Z">
+  <p class="press__outlet"><span class="press__name">notebookcheck.net</span> <span class="tag">EN</span> <span class="tag tag--third">Third-party</span></p>
+<p class="press__by">Original headline by notebookcheck.net, as published. Not ours and not verified by us.</p>  <a class="press__title" href="https://www.notebookcheck.net/7-800-GitHub-repos-for-GTA-6-PC-ports-vanish-after-largest-Take-Two-DMCA-takedown-yet.1464613.0.html" target="_blank" rel="noopener noreferrer nofollow" lang="en">«7,800 GitHub repos for GTA 6 PC ports vanish after largest Take-Two DMCA takedown yet»<span class="sr-only"> (External link: may contain spoilers)</span></a>
+  <p class="entry__meta"><time datetime="2026-12-01T22:51:00Z" data-rel>18 h ago</time> · <span class="cred cred--community" title="Specialised press, or threads with evidence (a link to the repo, a capture by the developer)."><span class="cred__dot" aria-hidden="true">◐</span>Community</span></p>
+  <small class="ext-warn" aria-hidden="true">↗ External link: may contain spoilers</small>
+</li><li class="press card" data-ts="2026-12-01T08:00:00Z">
+  <p class="press__outlet"><span class="press__name">notebookcheck.net</span> <span class="tag">EN</span> <span class="tag tag--third">Third-party</span></p>
+<p class="press__by">Original headline by notebookcheck.net, as published. Not ours and not verified by us.</p>  <a class="press__title" href="https://www.notebookcheck.net/Turtle-Beach-GTA-6-map-contest-awards-25-000-for-spotting-a-Leonida-palm-tree.1463483.0.html" target="_blank" rel="noopener noreferrer nofollow" lang="en">«Turtle Beach GTA 6 map contest awards $25,000 for spotting a Leonida palm tree»<span class="sr-only"> (External link: may contain spoilers)</span></a>
+  <p class="entry__meta"><time datetime="2026-12-01T08:00:00Z" data-rel>33 h ago</time> · <span class="cred cred--community" title="Specialised press, or threads with evidence (a link to the repo, a capture by the developer)."><span class="cred__dot" aria-hidden="true">◐</span>Community</span></p>
+  <small class="ext-warn" aria-hidden="true">↗ External link: may contain spoilers</small>
+</li><li class="press card" data-ts="2026-11-30T16:05:14Z">
+  <p class="press__outlet"><span class="press__name">pcgamesn.com</span> <span class="tag">EN</span> <span class="tag tag--third">Third-party</span></p>
+<p class="press__by">Original headline by pcgamesn.com, as published. Not ours and not verified by us.</p>  <a class="press__title" href="https://www.pcgamesn.com/red-dead-redemption-2/gta-6-pc" target="_blank" rel="noopener noreferrer nofollow" lang="en">«GTA 6&#39;s PC absence sends Red Dead Redemption 2 Steam numbers soaring»<span class="sr-only"> (External link: may contain spoilers)</span></a>
+  <p class="entry__meta"><time datetime="2026-11-30T16:05:14Z" data-rel>2 d ago</time> · <span class="cred cred--community" title="Specialised press, or threads with evidence (a link to the repo, a capture by the developer)."><span class="cred__dot" aria-hidden="true">◐</span>Community</span></p>
+  <small class="ext-warn" aria-hidden="true">↗ External link: may contain spoilers</small>
+</li><li class="press card" data-ts="2026-11-30T09:25:50Z">
+  <p class="press__outlet"><span class="press__name">eurogamer.net</span> <span class="tag">EN</span> <span class="tag tag--third">Third-party</span></p>
+<p class="press__by">Original headline by eurogamer.net, as published. Not ours and not verified by us.</p>  <a class="press__title" href="https://www.eurogamer.net/red-dead-redemption-2-steam-peak-concurrent-record-grand-theft-auto-6" target="_blank" rel="noopener noreferrer nofollow" lang="en">«PC players missing out on GTA 6 flock to Red Dead Redemption 2 on Steam, pushing it to its highest concurrent player-count ever»<span class="sr-only"> (External link: may contain spoilers)</span></a>
+  <p class="entry__meta"><time datetime="2026-11-30T09:25:50Z" data-rel>2 d ago</time> · <span class="cred cred--community" title="Specialised press, or threads with evidence (a link to the repo, a capture by the developer)."><span class="cred__dot" aria-hidden="true">◐</span>Community</span></p>
+  <small class="ext-warn" aria-hidden="true">↗ External link: may contain spoilers</small>
+</li><li class="press card" data-ts="2026-11-30T00:01:00Z">
+  <p class="press__outlet"><span class="press__name">notebookcheck.net</span> <span class="tag">EN</span> <span class="tag tag--third">Third-party</span></p>
+<p class="press__by">Original headline by notebookcheck.net, as published. Not ours and not verified by us.</p>  <a class="press__title" href="https://www.notebookcheck.net/Unofficial-GTA-6-PC-project-boosts-RTX-3060-FPS-by-up-to-71-and-adds-FSR-3.1462938.0.html" target="_blank" rel="noopener noreferrer nofollow" lang="en">«Unofficial GTA 6 PC project boosts RTX 3060 FPS by up to 71% and adds FSR 3»<span class="sr-only"> (External link: may contain spoilers)</span></a>
+  <p class="entry__meta"><time datetime="2026-11-30T00:01:00Z" data-rel>2 d ago</time> · <span class="cred cred--community" title="Specialised press, or threads with evidence (a link to the repo, a capture by the developer)."><span class="cred__dot" aria-hidden="true">◐</span>Community</span></p>
+  <small class="ext-warn" aria-hidden="true">↗ External link: may contain spoilers</small>
+</li>  </ul>
+</section>
+<section id="updates" class="section wrap" aria-labelledby="h-news">
+  <header class="section__head">
+    <h2 id="h-news" class="h-section">Updates</h2>
+    <p class="section__lead">What moved, grouped by project and tagged by how much you can trust it.</p>
+    <p class="reddit-note" role="status">Reddit up to date: newest thread 8 min ago.</p>
+  </header>
+  <div class="tabs" data-tabs>
+    <div class="tabs__list" role="tablist" hidden>
+      <button type="button" role="tab" id="tab-hour" aria-controls="panel-hour" aria-selected="true">Last hour <span class="count">12</span></button>
+      <button type="button" role="tab" id="tab-day" aria-controls="panel-day" aria-selected="false" tabindex="-1">24 h <span class="count">59</span></button>
+    </div>
+    <div class="tabs__panel" role="tabpanel" id="panel-hour" aria-labelledby="tab-hour">
+      <h3 class="tabs__fallback">Last hour</h3>
+      <div class="newsgroups">
+        <section class="newsgroup card">
+          <h4 class="newsgroup__name">Leonida Continued</h4>
+          <ul class="entries">
+<li class="entry" data-ts="2026-12-02T17:31:46Z">
+  <div class="entry__main">
+<a class="ext " href="https://github.com/ubiquitarianism/leonida#readme" target="_blank" rel="noopener noreferrer nofollow">README updated · Leonida Continued<span class="sr-only"> (External link: may contain spoilers)</span></a>    <span class="entry__meta"><time datetime="2026-12-02T17:31:46Z" data-rel>just now</time> · <span class="cred cred--confirmed" title="Said by the project&#39;s own README or commits, or reproduced by a tracker or a second PC."><span class="cred__dot" aria-hidden="true">●</span>Confirmed</span></span>
+  </div>
+</li><li class="entry" data-ts="2026-12-02T16:55:29Z">
+  <div class="entry__main">
+<a class="ext " href="https://github.com/ubiquitarianism/leonida/commits" target="_blank" rel="noopener noreferrer nofollow">49 new commits · Leonida Continued · GPU/graphics, other, docs<span class="sr-only"> (External link: may contain spoilers)</span></a>    <span class="entry__meta"><time datetime="2026-12-02T16:55:29Z" data-rel>36 min ago</time> · <span class="cred cred--confirmed" title="Said by the project&#39;s own README or commits, or reproduced by a tracker or a second PC."><span class="cred__dot" aria-hidden="true">●</span>Confirmed</span></span>
+  </div>
+</li></ul>
+        </section>
+      </div>
+    </div>
+    <div class="tabs__panel" role="tabpanel" id="panel-day" aria-labelledby="tab-day">
+      <h3 class="tabs__fallback">24 h</h3>
+      <div class="newsgroups">
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section wrap guides" aria-label="Guides">
+  <a class="guide card card--glow" href="/gta6-pc-tracker/en/how-it-works/">
+    <span class="guide__art" aria-hidden="true"></span>
+    <span class="guide__body"><span class="guide__title">Emulator, recomp, compatibility layer?</span>
+    <span class="guide__text">What each project actually does, why an Xbox game does not just run on PC and why seeing a menu does not mean you can play. Explained for players.</span>
+    <span class="guide__cta">Read the guide →</span></span>
+  </a>
+  <a class="guide guide--warn card" href="/gta6-pc-tracker/en/fake-downloads/">
+    <span class="guide__art" aria-hidden="true"></span>
+    <span class="guide__body"><span class="guide__title">Watch out for fake downloads</span>
+    <span class="guide__text">There is no GTA 6 for PC. How to spot the sites, videos and repos that steal accounts, and what to do if you fell for one.</span>
+    <span class="guide__cta">How to protect yourself →</span></span>
+  </a>
+</section>
+<section id="eta" class="section wrap" aria-labelledby="h-eta">
+  <header class="section__head">
+    <h2 id="h-eta" class="h-section">How far to go?</h2>
+    <p class="section__lead">Milestones and indicative estimates. They are wide ranges on purpose: nobody knows.</p>
+  </header>
+  <ol class="timeline">
+    <li class="timeline__item is-reached">
+      <span class="timeline__dot" aria-hidden="true">2</span>
+      <div class="timeline__body">
+        <p class="timeline__title"><strong>Get in</strong> <span class="muted">· the exe starts</span></p>
+        <p class="ok-text">✓ Reached by VIctory, AnyXboxX, Palmwave</p>
+      </div>
+    </li>
+    <li class="timeline__item is-reached">
+      <span class="timeline__dot" aria-hidden="true">3</span>
+      <div class="timeline__body">
+        <p class="timeline__title"><strong>First look</strong> <span class="muted">· first frame on screen</span></p>
+        <p class="ok-text">✓ Reached by VIctory, AnyXboxX, Palmwave</p>
+      </div>
+    </li>
+    <li class="timeline__item is-reached">
+      <span class="timeline__dot" aria-hidden="true">4</span>
+      <div class="timeline__body">
+        <p class="timeline__title"><strong>Menus</strong> <span class="muted">· menus work</span></p>
+        <p class="ok-text">✓ Reached by VIctory, AnyXboxX, Palmwave</p>
+      </div>
+    </li>
+    <li class="timeline__item is-reached">
+      <span class="timeline__dot" aria-hidden="true">5</span>
+      <div class="timeline__body">
+        <p class="timeline__title"><strong>Inside the map</strong> <span class="muted">· the world loads</span></p>
+        <p class="ok-text">✓ Reached by VIctory, AnyXboxX, Palmwave</p>
+      </div>
+    </li>
+    <li class="timeline__item is-pending">
+      <span class="timeline__dot" aria-hidden="true">6</span>
+      <div class="timeline__body">
+        <p class="timeline__title"><strong>Lights on</strong> <span class="muted">· world rendered and lit</span></p>
+        <p><span class="badge badge--est">indicative estimate</span> <strong>2–7 weeks</strong> <span class="muted">(XCL)</span></p>
+        <details class="why"><summary>Why this range?</summary><p>From phase 4 to phase 6 takes 2 step(s). We add a rule-based range per step (14–60) and scale it by recent activity (high: ×0.7). Wide on purpose.</p></details>
+      </div>
+    </li>
+    <li class="timeline__item is-pending">
+      <span class="timeline__dot" aria-hidden="true">7</span>
+      <div class="timeline__body">
+        <p class="timeline__title"><strong>Job done</strong> <span class="muted">· playable at real frame rates</span></p>
+        <p><span class="badge badge--est">indicative estimate</span> <strong>1–6 months</strong> <span class="muted">(XCL)</span></p>
+        <details class="why"><summary>Why this range?</summary><p>From phase 4 to phase 7 takes 3 step(s). We add a rule-based range per step (30–180) and scale it by recent activity (high: ×0.7). Wide on purpose.</p></details>
+      </div>
+    </li>
+  </ol>
+</section>
+<section id="alerts" class="section wrap" aria-labelledby="h-alerts">
+  <header class="section__head">
+    <h2 id="h-alerts" class="h-section">Alerts</h2>
+    <p class="section__lead">Takedowns, missing repos, suspicious clones and debunked claims.</p>
+  </header>
+  <ul class="alerts">
+    <li class="alert alert--scam"><strong class="alert__title">Permanent warning</strong> There is no official GTA 6 for PC. Any &#39;GTA 6 PC download&#39; is a scam or malware. Do not run anything a stranger sends you. <a href="/gta6-pc-tracker/en/fake-downloads/">How to spot a fake download →</a></li>
+    <li class="alert alert--bad">
+      <strong class="alert__title">DMCA confirmed</strong>
+      <span class="">VIctory: a GitHub DMCA notice mentions it.</span>
+ <a class="evidence" href="https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md" target="_blank" rel="noopener noreferrer nofollow">Notice ↗</a>    </li>
+    <li class="alert alert--bad">
+      <strong class="alert__title">DMCA confirmed</strong>
+      <span class="">AnyXboxX: a GitHub DMCA notice mentions it.</span>
+ <a class="evidence" href="https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-3.md" target="_blank" rel="noopener noreferrer nofollow">Notice ↗</a>    </li>
+  </ul>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <section aria-labelledby="ft-brand">
+      <p id="ft-brand" class="brand"><span class="brand__mark" aria-hidden="true">VI</span><span class="brand__name">PC&nbsp;Tracker</span></p>
+      <p class="muted">Updated every hour with GitHub Actions.</p>
+      <ul class="health" aria-label="Source status">
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>GitHub API <span class="sr-only">: OK</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>GitHub DMCA log <span class="sr-only">: OK</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>GitHub search (radar) <span class="sr-only">: OK</span></li>
+        <li class="health__item is-fail"><span class="health__dot" aria-hidden="true"></span>Reddit (RSS) <span class="sr-only">: failing</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>Arctic Shift <span class="sr-only">: OK</span></li>
+        <li class="health__item is-fail"><span class="health__dot" aria-hidden="true"></span>PullPush <span class="sr-only">: failing</span></li>
+        <li class="health__item is-fail"><span class="health__dot" aria-hidden="true"></span>Bing (discovery) <span class="sr-only">: failing</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>Hacker News (Algolia) <span class="sr-only">: OK</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>Bluesky <span class="sr-only">: OK</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>Mastodon <span class="sr-only">: OK</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>Lemmy <span class="sr-only">: OK</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>YouTube (search) <span class="sr-only">: OK</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>News (Google News and publishers) <span class="sr-only">: OK</span></li>
+        <li class="health__item is-ok"><span class="health__dot" aria-hidden="true"></span>External trackers <span class="sr-only">: OK</span></li>
+      </ul>
+      <p><a href="/gta6-pc-tracker/en/status/">Full system status →</a></p>
+    </section>
+    <section aria-labelledby="ft-guides">
+      <h2 id="ft-guides" class="h-eyebrow">Guides</h2>
+    </section>
+    <section aria-labelledby="ft-legal">
+      <h2 id="ft-legal" class="h-eyebrow">Legal notice</h2>
+      <p>Informational, non-commercial project. Not affiliated with Rockstar Games, Take-Two Interactive or Microsoft. We do not provide or link the game or any leaked files. Any &#39;GTA 6 PC download&#39; is a scam or malware.</p>
+      <p>Takedown requests: open a GitHub issue with the &#34;Takedown request&#34; template. We remove first and review afterwards.</p>
+      <p class="muted">No cookies, no analytics. External images and videos only load if you click them.</p>
+    </section>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">PortWatch VI: Запускается ли уже GTA VI на ПК?</title>
+  <meta name="description" content="Живой трекер всех попыток сообщества рекомпилировать, эмулировать или портировать слитый билд Xbox Series игры GTA VI на ПК — на единой шкале от базовой подготовки до полного прохождения.">
+  <link rel="canonical" href="https://portwatch-vi.xyz/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:site_name" content="PortWatch VI">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portwatch-vi.xyz/">
+  <meta property="og:title" content="Запускается ли уже GTA VI на ПК?">
+  <meta property="og:description" content="Все серьёзные проекты рекомпиляции и эмуляции на единой шкале прогресса. Обновляется каждые 3 часа.">
+  <meta property="og:image" content="https://portwatch-vi.xyz/assets/img/social-miami.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Does GTA VI run on PC yet? PortWatch VI, a live tracker of every PC port effort">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="PortWatch VI news" href="news/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=4e308f2c">
+</head>
+<body>
+  <a class="skip" href="#race" data-i18n="skip">Перейти к рейтингу</a>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="На главную PortWatch VI" data-i18n-attr="aria-label:nav.home">
+        <span>PortWatch<b>VI</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Разделы" data-i18n-attr="aria-label:nav.sections">
+        <a href="#race" data-i18n="nav.race">Гонка</a>
+        <a href="#news" data-i18n="nav.news">Новости</a>
+        <a href="#watchlist" data-i18n="nav.watchlist">В наблюдении</a>
+        <a href="#toolkit" data-i18n="nav.toolkit">Инструменты</a>
+        <a href="#method" data-i18n="nav.scoring">Оценка</a>
+      </nav>
+      <span class="nav-updated" id="nav-updated" data-i18n="common.loading" title="01.12.2026, 17:02:53">Обновлено 1 дн назад</span>
+    <div class="lang-pick"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Язык: Русский" title="Язык: Русский"><span>RU</span></button><div class="theme-menu lang-menu" role="menu" hidden=""><button type="button" role="menuitemradio" lang="ru" data-lang="ru" aria-checked="true"><span>Русский</span></button><button type="button" role="menuitemradio" lang="en" data-lang="en" aria-checked="false"><span>English</span></button><button type="button" role="menuitemradio" lang="pt-BR" data-lang="pt-BR" aria-checked="false"><span>Português (Brasil)</span></button><button type="button" role="menuitemradio" lang="es" data-lang="es" aria-checked="false"><span>Español</span></button><p class="lang-note">Интерфейс, описания проектов и новости переведены на русский язык.</p></div></div><div class="theme-pick"><button type="button" class="theme-btn" aria-haspopup="true" aria-expanded="false" aria-label="Тема: Системная" title="Тема: Системная"></button><div class="theme-menu" role="menu" hidden=""><button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="true"><span>Системная</span></button><button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span>Светлая</span></button><button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span>Тёмная</span></button></div></div></div>
+  </header>
+  <main>
+    <section class="hero has-photo" id="top">
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-photo" id="hero-photo" style="background-image: url(&quot;assets/img/hero-miami.jpg&quot;);"></div>
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="hero-tags">
+            <div class="hero-ctas">
+              <a class="follow-x" href="https://x.com/intent/user?user_id=1132278337295069184" target="_blank" rel="noopener">
+                <span data-i18n="hero.followX">Читать в X</span>
+              </a>
+              <a class="star-gh" href="https://github.com/4lwayz/portwatch-vi" target="_blank" rel="noopener">
+                <span data-i18n="hero.starGh">Звезда на GitHub</span>
+              </a>
+            </div>
+          </div>
+          <h1 data-i18n="hero.title">Запускается ли уже GTA VI на&nbsp;ПК?</h1>
+          <p class="answer" id="answer" data-i18n="answer.notYet">Почти.</p>
+          <p class="lede" data-i18n="hero.lede">Все серьёзные попытки рекомпилировать, эмулировать или портировать слитый билд Xbox Series на ПК — на единой шкале от базовой подготовки до полного прохождения игры.</p>
+        </div>
+        <div class="hero-side">
+          <aside class="countdown is-released" id="countdown" aria-live="polite">
+            <p class="cd-label"><span class="cd-pulse" aria-hidden="true"></span><span id="cd-title" data-i18n="cd.drop">Исполняемый файл слит</span></p>
+            <div class="cd-digits" id="cd-digits">
+              <div><span id="cd-d">09</span><small data-i18n="cd.days">дн</small></div>
+              <i>:</i>
+              <div><span id="cd-h">09</span><small data-i18n="cd.hours">ч</small></div>
+              <i>:</i>
+              <div><span id="cd-m">32</span><small data-i18n="cd.min">мин</small></div>
+              <i>:</i>
+              <div><span id="cd-s">29</span><small data-i18n="cd.sec">сек</small></div>
+            </div>
+            <p class="cd-status" id="cd-status">Времени с момента слива .exe. Проекты уже пробуют запускать настоящий код игры.</p>
+            <p class="cd-foot" id="cd-foot">В сети с пн, 23 нояб., 14:36 UTC · <a href="https://www.xda-developers.com/gta-6-xbox-executable-leaked-opening-door-for-pc-recompilation-projects-begin-testing/" target="_blank" rel="noopener">источник</a></p>
+          </aside>
+          <aside class="pinned" id="pinned" aria-labelledby="pin-label">
+            <p class="pin-label" id="pin-label">
+              <span data-i18n="pin.label">Закреплено</span>
+            </p>
+            <div class="pin-msg">
+              <span class="pin-avatar"><img alt="" decoding="async" src="assets/img/4lwayz-2.jpg"><b aria-hidden="true">4</b></span>
+              <div class="pin-bubble">
+                <p class="pin-head"><b class="pin-name">4lwayz</b><span class="pin-badge" data-i18n="pin.badge">Автор</span><time class="pin-time" datetime="2026-12-01T15:00:45Z" title="01.12.2026, 15:00:45">1 дн назад</time></p>
+                <p class="pin-text">ReVIctory и Mandy — это проекты, которые, кажется, пока дают многообещающие результаты, но требуют дополнительных испытаний для подтверждения.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <p class="art-credit" id="art-credit"></p>
+    </section>
+    <section class="wrap overall-wrap" aria-labelledby="ov-title">
+      <div class="card overall" id="overall">
+        <div class="overall-head">
+          <div class="ov-main">
+            <p class="kicker" id="ov-title" data-i18n="ov.title">Общий прогресс · ближайший к полноценной игре проект</p>
+            <div class="big-score"><span id="ov-score">91.3</span><span class="pct">%</span></div>
+            <p class="ov-leader" id="ov-leader">Лидер: <a href="#effort-belobug">Belobug</a> <span class="ov-private"><span class="pb-lock" aria-hidden="true"></span>приватная сборка на базе <a href="#effort-marvis">VIctory</a>.</span> Достиг этапа «Играбельно».</p>
+          </div>
+          <div class="ov-stats">
+            <div class="ov-stat"><b id="ov-stage">Играбельно</b><small data-i18n="ov.furthest">Дальний рубеж</small></div>
+            <div class="ov-stat"><b id="ov-top3">90.3%</b><small data-i18n="ov.top3">Среднее топ-3</small></div>
+            <div class="ov-stat"><b id="ov-boot">19 / 41</b><small data-i18n="ov.boot">Запускают GTA VI</small></div>
+            <div class="ov-stat"><b id="ov-count">41</b><small data-i18n="ov.count">Проектов в трекере</small></div>
+          </div>
+        </div>
+        <div class="mega" id="mega">
+          <div class="mega-markers" id="mega-markers"><a class="marker  is-private" href="#effort-doomsday" style="left:866.0649999999999px;bottom:34px;--i:0" data-tip-title="Doomsday · 82.1%" data-tip="Играбельно · приватная сборка на базе -">
+                <span class="mk-name">Doomsday · 82.1%</span>
+                <span class="mk-face"><img src="assets/img/efforts/doomsday.jpg" alt="" loading="lazy" data-fallback="Do"><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a><a class="marker  is-private" href="#effort-darkworldhm" style="left:908.0649999999999px;bottom:34px;--i:1" data-tip-title="darkworldhm · 84.8%" data-tip="Играбельно · приватная сборка на базе VIctory">
+                <span class="mk-name">darkworldhm · 84.8%</span>
+                <span class="mk-face"><span class="mk-fallback">da</span><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a><a class="marker  is-private" href="#effort-notnozy" style="left:950.0649999999999px;bottom:34px;--i:2" data-tip-title="NotNozy · 87.1%" data-tip="Играбельно · приватная сборка на базе -">
+                <span class="mk-name">NotNozy · 87.1%</span>
+                <span class="mk-face"><span class="mk-fallback">No</span><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a><a class="marker  is-private" href="#effort-cgbj" style="left:992.0649999999999px;bottom:34px;--i:3" data-tip-title="CGBJ · 89.6%" data-tip="Играбельно · приватная сборка на базе VIctory, XCL">
+                <span class="mk-name">CGBJ · 89.6%</span>
+                <span class="mk-face"><img src="assets/img/efforts/cgbj.png" alt="" loading="lazy" data-fallback="CG"><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a><a class="marker " href="#effort-victory-nvidia" style="left:1034.065px;bottom:34px;--i:4" data-tip-title="VIctory-NVIDIA · 90%" data-tip="Играбельно · Слой совместимости">
+                <span class="mk-name">VIctory-NVIDIA · 90%</span>
+                <img src="https://github.com/trustno1-coder.png?size=88" alt="" loading="lazy" data-fallback="VI">
+              </a><a class="marker is-leader is-private" href="#effort-belobug" style="left:1076.065px;bottom:34px;--i:5" data-tip-title="Belobug · 91.3%" data-tip="Играбельно · приватная сборка на базе VIctory">
+                <span class="mk-name">Belobug · 91.3%</span>
+                <span class="mk-face"><span class="mk-fallback">Be</span><span class="bp-lock"><span class="pb-lock" aria-hidden="true"></span></span></span>
+              </a></div>
+          <div class="mega-track"><div class="mega-fill" id="mega-fill" data-width="91.3" data-seen="1"></div><div class="mega-ticks" id="mega-ticks"><i style="left:10%"></i><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i></div></div>
+          <div class="mega-labels" id="mega-labels" style="height: 92px;"><div class="mega-label is-reached" style="left: 0%; top: 0px;" data-tip="Загрузчик, системные библиотеки, транслятор шейдеров и графический слой, созданные ещё до появления исполняемого файла." data-tip-title="Подготовка"><b>0%</b><span class="dot"></span>Подготовка</div><div class="mega-label is-reached" style="left: 10%; top: 42px;" data-tip="Исполняемый файл GTA VI загружен в память, импорты разрешены и собственный код игры начинает выполняться." data-tip-title="Код запущен"><b>10%</b><span class="dot"></span>Код запущен</div><div class="mega-label is-reached" style="left: 20%; top: 0px;" data-tip="Игра отрисовывает первые настоящие кадры: логотипы, экран загрузки или вступительный ролик." data-tip-title="Первый кадр"><b>20%</b><span class="dot"></span>Первый кадр</div><div class="mega-label is-reached" style="left: 30%; top: 42px;" data-tip="Игра доходит до титульного экрана или главного меню и реагирует на управление." data-tip-title="Главное меню"><b>30%</b><span class="dot"></span>Главное меню</div><div class="mega-label is-reached" style="left: 40%; top: 0px;" data-tip="Сюжетный режим загружает игровой мир и отрисовывает его, пусть даже с артефактами." data-tip-title="В мире игры"><b>40%</b><span class="dot"></span>В мире игры</div><div class="mega-label is-reached" style="left: 50%; top: 42px;" data-tip="Вы управляете персонажем в игровом мире: можно ходить, работает HUD или меню паузы." data-tip-title="Играбельно"><b>50%</b><span class="dot"></span>Играбельно</div><div class="mega-label is-next" style="left: 100%; top: 0px;" data-tip="Всю игру можно пройти до конца с консольной графикой при 30+ FPS и без вылетов." data-tip-title="Финал"><b>100%</b><span class="dot"></span>Финал</div><p class="mega-zone" data-tip="После этапа «Играбельно» оставшиеся 50 баллов складываются из четырёх параллельных направлений. Сюжет и рендеринг оцениваются по ступеням, указанным ниже." data-tip-title="Качество игры: четыре направления">Сюжет · Рендеринг · Производительность · Стабильность</p></div>
+        </div>
+        <div class="ov-history" id="ov-history"><p>Оценка лидера по дням</p>
+    </div>
+      </div>
+    </section>
+    <section class="wrap section changes-section" id="changes" aria-labelledby="changes-title">
+      <div class="changes-card card">
+        <h2 class="mini-title" id="changes-title" data-i18n="changes.title">Что изменилось</h2>
+        <ol class="changes" id="changes-list"><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил gitlab.com/Ahmet-Dedeler/Percy6Stars (содержательность 44).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил gitlab.com/Ahmet-Dedeler/SixNG (содержательность 52).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил gitlab.com/Ahmet-Dedeler/OpenScarlett (содержательность 39).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил gitlab.com/Xbygone/victory-bygone-deletion_scheduled-89606450 (содержательность 44).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил gitlab.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering (содержательность 52).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил gitlab.com/Ahmet-Dedeler/GTA6-Asset-Info (содержательность 44).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил 0xjohnnydev/VIctory-macOS-halfwave50 (возможный проект, содержательность 98).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил b1tninja/gta6 (инструмент, содержательность 37).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил rpfexplorer/ViceViewerVI (возможный проект, содержательность 43).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил SentinelInteractive/SentinelVI (инструмент, содержательность 37).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил cyberpulse2077/OpenSix (инструмент, содержательность 67).</span></li><li><span class="ck ck-new"></span><time>1 дек.</time><span>Скаут обнаружил Mashrien/game-archive-stream (возможный проект, содержательность 38).</span></li></ol>
+      </div>
+    </section>
+    <section class="wrap section" id="race" aria-labelledby="race-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="race.kicker">Таблица лидеров</p>
+          <h2 id="race-title" data-i18n="race.title">Гонка</h2>
+          <p class="sub" data-i18n="race.sub">Проекты с открытым исходным кодом, отсортированные по близости к полноценному запуску игры. Оценки ставятся по публичным README, коммитам и ишью каждого проекта. Неподтверждённые заявления авторов помечены. Приватные сборки показаны ниже вне общего зачёта.</p>
+        </div>
+        <div class="controls">
+          <div class="chips" id="race-chips" role="group" aria-label="Фильтр проектов" data-i18n-attr="aria-label:race.filterLabel"><button class="chip is-on" data-filter="all">Все</button><button class="chip" data-filter="AMD" title="Работает на видеокартах AMD">AMD</button><button class="chip" data-filter="NVIDIA" title="Работает на видеокартах NVIDIA">NVIDIA</button></div>
+          <label class="sort"><span data-i18n="race.sort">Сортировка</span>
+            <select id="sort">
+              <option value="score" data-i18n="race.sortScore">По прогрессу</option>
+              <option value="stars" data-i18n="race.sortStars">По звёздам</option>
+              <option value="active" data-i18n="race.sortActive">По активности</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ol class="race" id="race-list">
+  <li class="effort is-top" id="effort-victory-nvidia">
+    <div class="e-rank">1</div>
+    <div class="e-main">
+      <div class="e-top">
+        <img class="e-avatar" src="https://github.com/trustno1-coder.png?size=88" alt="" loading="lazy" data-hide-on-error="">
+        <div class="e-title">
+          <h3><a href="https://github.com/trustno1-coder/VIctory-NVIDIA" target="_blank" rel="noopener">VIctory-NVIDIA</a></h3>
+          <p class="e-by">trustno1-coder/VIctory-NVIDIA</p>
+        </div>
+        <div class="e-score"><b>90<span>%</span></b><small>Играбельно</small></div>
+      </div>
+      <div class="tags"><span class="tag">Слой совместимости</span><span class="tag tag-gta">Только GTA VI</span><span class="tag tag-nvidia" title="Работает на видеокартах NVIDIA">NVIDIA</span><span class="tag tag-ok" title="Команда PortWatch лично видела работу этой сборки">Проверено PortWatch</span></div>
+      <p class="e-summary">Форк VIctory под видеокарты NVIDIA на базе ветки foxhound (readmet3xt-lab) с поддержкой DLSS, генерацией кадров и внутриигровым меню настроек. Проверено PortWatch: играбельно на уровне лидеров — стабильные 20 FPS без генерации кадров и без вылетов.</p>
+      <div class="bar" aria-label="Прогресс VIctory-NVIDIA: 90%">
+        <div class="bar-track"><div class="bar-fill" data-width="90" data-seen="1"></div><div class="bar-ticks"><i style="left:10%"></i><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i></div></div>
+        <div class="ladder">
+      <span class="is-reached" title="Загрузчик, системные библиотеки, транслятор шейдеров и графический слой, созданные ещё до появления исполняемого файла.">Подготовка</span>
+      <span class="is-reached" title="Исполняемый файл GTA VI загружен в память, импорты разрешены и собственный код игры начинает выполняться.">Код запущен</span><span class="is-reached" title="Игра отрисовывает первые настоящие кадры: логотипы, экран загрузки или вступительный ролик.">Первый кадр</span><span class="is-reached" title="Игра доходит до титульного экрана или главного меню и реагирует на управление.">Главное меню</span><span class="is-reached" title="Сюжетный режим загружает игровой мир и отрисовывает его, пусть даже с артефактами.">В мире игры</span><span class="is-reached" title="Вы управляете персонажем в игровом мире: можно ходить, работает HUD или меню паузы.">Играбельно</span>
+    </div>
+    <div class="tracks">
+    <div class="trk" title="Как далеко можно пройти игру.">
+        <span class="trk-label">Сюжет</span>
+        <span class="trk-bar"><i data-width="80" data-seen="1"></i></span>
+        <span class="trk-val">Половина сюжета</span>
+      </div><div class="trk" title="Насколько картинка близка к консольной версии.">
+        <span class="trk-label">Рендеринг</span>
+        <span class="trk-bar"><i data-width="75" data-seen="1"></i></span>
+        <span class="trk-val">Близко к консоли, мелкие артефакты</span>
+      </div><div class="trk" title="Средний FPS ÷ 30 на указанном ПК.">
+        <span class="trk-label">Производительность</span>
+        <span class="trk-bar"><i data-width="66.66666666666666" data-seen="1"></i></span>
+        <span class="trk-val">20 FPS</span>
+      </div><div class="trk" title="От постоянных вылетов до стабильной работы в долгих сессиях.">
+        <span class="trk-label">Стабильность</span>
+        <span class="trk-bar"><i data-width="100" data-seen="1"></i></span>
+        <span class="trk-val">Стабильно</span>
+      </div>
+  </div>
+      </div>
+      <div class="e-details">
+        <div class="notes">
+          <div class="works"><h4>Что уже работает</h4><ul><li>Тестовый стенд из README: GeForce RTX 5070 12 ГБ, Ryzen 7 9800X3D, 64 ГБ ОЗУ, Windows 11</li><li>20 FPS без генерации кадров и без вылетов (проверено PortWatch). В README заявлено 26–30 FPS в начале игры</li><li>Апскейлинг DLSS и генерация кадров (от 2x до 6x на картах RTX 50), переключаются во внутриигровом меню по клавише F1</li></ul></div>
+          <div class="blocks"><h4>Что мешает / ограничения</h4><ul><li>Рейтрейсинг по умолчанию отключён; при его включении FPS падает до ~3, а картинка ломается</li><li>Фризы при первом запуске во время компиляции шейдеров; для генерации кадров нужна карта RTX 40 или новее</li><li>Большая часть кода взята из foxhound; готовый релизный .exe не подписан, поэтому рекомендуется собирать из исходников самостоятельно</li></ul></div>
+        </div>
+      </div>
+      <div class="e-foot">
+        <span class="stat-i" title="Звёзды">11k</span>
+        <span class="stat-i" title="Форки">3.3k</span>
+        <span class="stat-i" title="Открытые ишью">2.2k</span>
+        <span class="stat-i" title="Коммиты за последние 7 дней">100+ коммитов / 7 дн</span>
+        <span class="stat-i" title="Последний пуш">пуш 1 дн назад</span>
+        <span class="spacer"></span>
+        <span class="w-muted" title="Когда эта оценка проверялась в последний раз">Проверено 2026-11-27</span>
+        <button class="toggle" data-toggle="" aria-expanded="true">Скрыть подробности</button>
+        <a class="gh-link" href="https://github.com/trustno1-coder/VIctory-NVIDIA" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </li>
+  <li class="effort is-top" id="effort-dexnom">
+    <div class="e-rank">2</div>
+    <div class="e-main">
+      <div class="e-top">
+        <img class="e-avatar" src="https://github.com/DexNom.png?size=88" alt="" loading="lazy" data-hide-on-error="">
+        <div class="e-title">
+          <h3><a href="https://github.com/DexNom/VIctory" target="_blank" rel="noopener">DexNom</a></h3>
+          <p class="e-by">DexNom/VIctory</p>
+        </div>
+        <div class="e-score"><b>77.4<span>%</span></b><small>Играбельно</small></div>
+      </div>
+      <div class="tags"><span class="tag">Слой совместимости</span><span class="tag tag-gta">Только GTA VI</span><span class="tag tag-amd" title="Работает на видеокартах AMD">AMD</span><span class="tag tag-ok" title="Команда PortWatch лично видела работу этой сборки">Проверено PortWatch</span></div>
+      <p class="e-summary">DexNom Runtime — форк VIctory для видеокарт AMD Radeon (тестировался на Radeon RX 7900 XTX). Основан на victory-world-runtime от ZSlayerHQ с собственными исправлениями шейдеров, стриминга текстур и видеопамяти. Команда PortWatch лично видела работу трассировки лучей (первый билд на AMD с рабочим RT). Картинка оценена выше всех на трекере, хотя остаётся ряд проблем с материалами, а скорость составляет 3–4 FPS (около 1 FPS с рейтрейсингом) при редких вылетах.</p>
+      <div class="bar" aria-label="Прогресс DexNom: 77.4%">
+        <div class="bar-track"><div class="bar-fill" data-width="77.4" data-seen="1"></div><div class="bar-ticks"><i style="left:10%"></i><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i></div></div>
+        <div class="ladder">
+      <span class="is-reached" title="Загрузчик, системные библиотеки, транслятор шейдеров и графический слой, созданные ещё до появления исполняемого файла.">Подготовка</span>
+      <span class="is-reached" title="Исполняемый файл GTA VI загружен в память, импорты разрешены и собственный код игры начинает выполняться.">Код запущен</span><span class="is-reached" title="Игра отрисовывает первые настоящие кадры: логотипы, экран загрузки или вступительный ролик.">Первый кадр</span><span class="is-reached" title="Игра доходит до титульного экрана или главного меню и реагирует на управление.">Главное меню</span><span class="is-reached" title="Сюжетный режим загружает игровой мир и отрисовывает его, пусть даже с артефактами.">В мире игры</span><span class="is-reached" title="Вы управляете персонажем в игровом мире: можно ходить, работает HUD или меню паузы.">Играбельно</span>
+    </div>
+    <div class="tracks">
+    <div class="trk" title="Как далеко можно пройти игру.">
+        <span class="trk-label">Сюжет</span>
+        <span class="trk-bar"><i data-width="50" data-seen="1"></i></span>
+        <span class="trk-val">Первый акт</span>
+      </div><div class="trk" title="Насколько картинка близка к консольной версии.">
+        <span class="trk-label">Рендеринг</span>
+        <span class="trk-bar"><i data-width="85" data-seen="1"></i></span>
+        <span class="trk-val">Близко к консоли, мелкие артефакты</span>
+      </div><div class="trk" title="Средний FPS ÷ 30 на указанном ПК.">
+        <span class="trk-label">Производительность</span>
+        <span class="trk-bar"><i data-width="10" data-seen="1"></i></span>
+        <span class="trk-val">3 FPS</span>
+      </div><div class="trk" title="От постоянных вылетов до стабильной работы в долгих сессиях.">
+        <span class="trk-label">Стабильность</span>
+        <span class="trk-bar"><i data-width="70" data-seen="1"></i></span>
+        <span class="trk-val">Редко вылетает</span>
+      </div>
+  </div>
+      </div>
+      <div class="e-details">
+        <div class="notes">
+          <div class="works"><h4>Что уже работает</h4><ul><li>Платформа: AMD Radeon RX 7900 XTX, Windows x64</li><li>Работающее освещение с трассировкой лучей (подтверждено PortWatch) — впервые среди сборок для AMD</li><li>Лучшая оценка качества графики в рейтинге; проходятся сюжетные миссии</li><li>Транслирует 25 742 из 25 758 шейдеров тестового архива; все 2 191 вершинных шейдеров проходят валидатор DXIL от Microsoft</li><li>Собирается из исходников собственным скриптом Setup.cmd; без готовых бинарников; лицензия GPL-3.0</li></ul></div>
+          <div class="blocks"><h4>Что мешает / ограничения</h4><ul><li>Около 1 FPS с включённым рейтрейсингом; 3.5–4 FPS в помещениях города в Главе 1 без него</li><li>В README трассировка лучей всё ещё помечена как экспериментальная: в интерьерах бывают пересветы дверных проёмов и слишком тёмные объекты</li><li>Протестировано только на одной видеокарте AMD; пока не воспроизведено другими</li></ul></div>
+        </div>
+      </div>
+      <div class="e-foot">
+        <span class="stat-i" title="Звёзды">1.7k</span>
+        <span class="stat-i" title="Форки">254</span>
+        <span class="stat-i" title="Открытые ишью">227</span>
+        <span class="stat-i" title="Коммиты за последние 7 дней">100+ коммитов / 7 дн</span>
+        <span class="stat-i" title="Последний пуш">пуш 2 дн назад</span>
+        <span class="spacer"></span>
+        <span class="w-muted" title="Когда эта оценка проверялась в последний раз">Проверено 2026-11-25</span>
+        <button class="toggle" data-toggle="" aria-expanded="true">Скрыть подробности</button>
+        <a class="gh-link" href="https://github.com/DexNom/VIctory" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </li>
+  </ol>
+      <div class="private-builds" id="private-builds">
+        <h3 class="pb-title"><span class="pb-lock" aria-hidden="true"></span><span data-i18n="private.title">Приватные сборки · вне рейтинга</span></h3>
+        <p class="sub" data-i18n="private.sub">У этих сборок нет открытого кода, поэтому никто со стороны не может проверить или запустить их. Для каждой указан открытый проект, на котором она основана, и этот проект сохраняет своё место в гонке.</p>
+        <ul class="pb-list" id="private-list">
+  <li class="pb" id="effort-cgbj">
+    <div class="pb-top">
+      <img class="e-avatar" src="assets/img/efforts/cgbj.png" alt="" loading="lazy" data-hide-on-error="">
+      <div class="e-title">
+        <h3><a href="news/2026-11-24-cgbj-in-game.html">CGBJ</a></h3>
+        <p class="e-by">Закрытый код · на базе VIctory и XCL</p>
+      </div>
+      <div class="pb-stage"><b>89.6<span>%</span></b><small>Играбельно · вне рейтинга</small></div>
+    </div>
+    <div class="tags">
+      <span class="tag tag-based">На базе <a href="#effort-marvis">VIctory</a> и <a href="#effort-xcl">XCL</a></span>
+      <span class="tag tag-self" title="Откуда PortWatch известно об этой сборке">Доказательство: Проверено PortWatch вместе с авторами</span>
+      <span class="tag tag-stale">Без открытого кода</span>
+      <a class="tag tag-proof" href="https://v.redd.it/137k5pow5w3i1" target="_blank" rel="noopener nofollow" title="https://v.redd.it/137k5pow5w3i1">смотреть видео ↗</a>
+    </div>
+    <p class="e-summary">Приватная сборка на базе VIctory и XCL, проверенная PortWatch. Авторы оценивают прогресс сюжета в 80%, рендеринг — в 0.7, стабильность — в 0.85. В среднем выдаёт 25 FPS при потреблении 8 ГБ ОЗУ и 16 ГБ VRAM. Код ненадолго открывался публично, но сейчас снова закрыт.</p>
+    <div class="pb-ladder"><div class="ladder">
+      <span class="is-reached" title="Загрузчик, системные библиотеки, транслятор шейдеров и графический слой, созданные ещё до появления исполняемого файла.">Подготовка</span>
+      <span class="is-reached" title="Исполняемый файл GTA VI загружен в память, импорты разрешены и собственный код игры начинает выполняться.">Код запущен</span><span class="is-reached" title="Игра отрисовывает первые настоящие кадры: логотипы, экран загрузки или вступительный ролик.">Первый кадр</span><span class="is-reached" title="Игра доходит до титульного экрана или главного меню и реагирует на управление.">Главное меню</span><span class="is-reached" title="Сюжетный режим загружает игровой мир и отрисовывает его, пусть даже с артефактами.">В мире игры</span><span class="is-reached" title="Вы управляете персонажем в игровом мире: можно ходить, работает HUD или меню паузы.">Играбельно</span>
+    </div>
+    <div class="tracks">
+    <div class="trk" title="Как далеко можно пройти игру.">
+        <span class="trk-label">Сюжет</span>
+        <span class="trk-bar"><i data-width="80" data-seen="1"></i></span>
+        <span class="trk-val">Половина сюжета</span>
+      </div><div class="trk" title="Насколько картинка близка к консольной версии.">
+        <span class="trk-label">Рендеринг</span>
+        <span class="trk-bar"><i data-width="70" data-seen="1"></i></span>
+        <span class="trk-val">Освещение есть, но не хватает важных эффектов</span>
+      </div><div class="trk" title="Средний FPS ÷ 30 на указанном ПК.">
+        <span class="trk-label">Производительность</span>
+        <span class="trk-bar"><i data-width="83.33333333333334" data-seen="1"></i></span>
+        <span class="trk-val">25 FPS</span>
+      </div><div class="trk" title="От постоянных вылетов до стабильной работы в долгих сессиях.">
+        <span class="trk-label">Стабильность</span>
+        <span class="trk-bar"><i data-width="85" data-seen="1"></i></span>
+        <span class="trk-val">Редко вылетает</span>
+      </div>
+  </div></div>
+    <a class="pb-more" href="news/2026-11-24-cgbj-in-game.html">Читать наш разбор →</a>
+  </li>
+  </ul>
+      </div>
+    </section>
+    <section class="wrap section" id="news" aria-labelledby="news-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="news.kicker">Что происходит</p>
+          <h2 id="news-title" data-i18n="news.title">Новости</h2>
+          <p class="sub" data-i18n="news.sub">Главные события вокруг утечки: блокировки репозиториев, подтверждённые сливы, юридические новости и фейки. Короткие сводки своими словами со ссылками на первоисточники.</p>
+        </div>
+        <a class="more-link" href="news/" data-i18n="news.all">Все новости</a>
+      </div>
+      <div class="news" id="news-list">
+    <a class="story " href="news/2026-11-29-portwatch-lab.html" data-story="2026-11-29-portwatch-lab">
+      <div class="story-media"><div class="cover cover-Lab"></div><span class="story-cat">Lab</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-29T22:14:22Z">29 нояб. 2026 г., 22:14</time>
+        <h3>PortWatch Lab уже здесь: протестируйте сборки GTA VI для ПК самостоятельно</h3>
+        <p>Запустите сборку на своем компьютере, сообщите о ее ходе и помогите нам повысить оценку сообщества, начиная с VIctory-NVIDIA и DexNom.</p>
+      </div>
+    </a><div class="news-list">
+    <a class="story is-small" href="news/2026-11-27-belobug-dmca.html" data-story="2026-11-27-belobug-dmca">
+      <div class="story-media"><div class="cover cover-Takedown"></div><span class="story-cat">Блокировка</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-27T18:33:11Z">27 нояб. 2026 г., 18:33</time>
+        <h3>Эксклюзив: GitHub удалил сборку GTA VI от Belobug за нарушение Условий использования</h3>
+        <p>Репозиторий и аккаунт GitHub, стоявшие за самой высокооценённой сборкой в нашем рейтинге, удалены. PortWatch подтвердил, что GitHub снёс их за нарушение правил сервиса (ToS).</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-26-multiplayer-running.html" data-story="2026-11-26-multiplayer-running">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Порт</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-26T22:42:00Z">26 нояб. 2026 г., 22:42</time>
+        <h3>Эксклюзив: на ПК запустили мультиплеер GTA VI</h3>
+        <p>Группа разработчика TeK добилась работы синхронизации игроков, машин и голосового чата по близости (proximity voice chat) при стабильных 25–30 FPS на приватном форке сборки CGBJ. PortWatch подтвердил подлинность видео.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-25-belobug-way-ahead.html" data-story="2026-11-25-belobug-way-ahead">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Порт</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-25T11:02:05Z">25 нояб. 2026 г., 11:02</time>
+        <h3>Мы увидели сборку Belobug для AMD вживую — и она далеко впереди</h3>
+        <p>Открытый мир GTA VI на ПК с процессором и видеокартой AMD выглядит близко к консольной версии и позволяет проходить миссии.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-25-zettrox-no-crashes.html" data-story="2026-11-25-zettrox-no-crashes">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Порт</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-25T03:00:13Z">25 нояб. 2026 г., 03:00</time>
+        <h3>Сборка GTA VI от ZETTROX оказалась практически неубиваемой</h3>
+        <p>Ни одного вылета от пролога Люсии до первой миссии Джейсона — игра медленно, но верно движется к свободному миру.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-25-prologue-gone-fishing.html" data-story="2026-11-25-prologue-gone-fishing">
+      <div class="story-media"><div class="cover cover-Port"></div><span class="story-cat">Порт</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-25T00:38:35Z">25 нояб. 2026 г., 00:38</time>
+        <h3>Сборки GTA VI проходят пролог Люсии и доходят до первой миссии Джейсона</h3>
+        <p>Приватные билды уже позволяют пройти вступление и начать миссию «Gone Fishing», хотя графика во многих местах ещё сломана, а транспорт слушается с трудом.</p>
+      </div>
+    </a>
+    <a class="story is-small" href="news/2026-11-24-take-two-dmca-leonida-forks.html" data-story="2026-11-24-take-two-dmca-leonida-forks">
+      <div class="story-media"><div class="cover cover-Takedown"></div><span class="story-cat">Блокировка</span></div>
+      <div class="story-body">
+        <time datetime="2026-11-24T22:09:11Z">24 нояб. 2026 г., 22:09</time>
+        <h3>Первый DMCA-страйк от Take-Two против порта GTA VI отключил Leonida и 3 007 форков</h3>
+        <p>Опубликованная во вторник DMCA-жалоба на GitHub была направлена против репозитория Leonida, и площадка применила её ко всей сети форков проекта.</p>
+      </div>
+    </a></div></div>
+      <div class="headlines card">
+        <h3 class="mini-title">Свежие заголовки СМИ <span class="w-muted">· автоматически собираются из новостных лент каждые 3 часа</span></h3>
+        <ul><li><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE12VTc3ZHQtR2xucW9IU0RZNmRsYVVMWUViamJ5Xzh4R3FJc1ZHc1V1STRLeDk1aEJfQ25TbTk1bTk5OVRpU21xSF9hNjNjQTdJNEd5d1pYXy1NU2s5TlhWLTEyOENSa0hPRHBMcVpZOWViY3dRejhjSQ?oc=5" target="_blank" rel="noopener noreferrer">Материнская компания Rockstar Games закрыла несанкционированный порт GTA 6 на ПК</a><span>Mashable · 1 дн назад</span></li><li><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNOXQwTnlOQjBVcXg3LUtWeGRfNjU5WXVQVWdoZVh2bHAzZnpnQ2Vfa0l5b1pzY2xxSnFJTXZuU0k4ZXh0c21iR2tYZFZWUmk4aWcwVjRLU1dfT1BQeVg5azNRemtfMS1kV3ZEbk9pd01pWlEtTmhBOWhvaXNFRkhaaE1qSjE4cHVsV09HT0I2VV9LanhNT2g2bmh3VQ?oc=5" target="_blank" rel="noopener noreferrer">Как найти Джейсона и Люсию из «Утечки 2022 года» в GTA 6</a><span>EGW.News · 1 дн назад</span></li><li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQnFqVUs1WU5OWmJOWl83WGZQQjlOZGlSb09ZYTI2TWhHUmhEVVIzbXRmODB1d1NISkU4NmQzSWdSM0ZKT3NrR3BmR1piSExDOTNmR0hOZE9TSm5ZNGVZa1ZUYll2LTBnMy1jeXYzYU05SDdDcFZJWmwxREROMFZQSlNHeERCYTJZamhrQ3pSNldGSEctSkNlRkE3eFJRcmhtVGx5QkxVOWUwdw?oc=5" target="_blank" rel="noopener noreferrer">Последнее обновление GTA 6 могло стать официальным релизом для ПК в 2027 году</a><span>Sportskeeda Tech · 1 дн назад</span></li><li><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxPYU91VnJldnVFcV9OZ1p6NHNoM3FJZFFJbGpWWnVoUmEtM3h3ellYa0xnZ2Y0UDA2R2JkU0N6YW9LVXpiNGxRMWNrMFNUUGcyaDFyWWo0MkdxTEtaOTc3bTBUWUNOTjVILUxZSmZIdEd0eVZ3cWJXVnlHYTA5aTRicDNkNmVlUQ?oc=5" target="_blank" rel="noopener noreferrer">Cyberleek Leaks: Кастомизация Люсии и плотность NPC GTA 6</a><span>TechJuice · 2 дн назад</span></li><li><a href="https://www.msn.com/en-ca/news/other/gta-6-live-rockstar-games-shares-first-statement-since-game-launch/ar-AA2iBdz0" target="_blank" rel="noopener noreferrer">GTA 6 в прямом эфире: Rockstar Games делится первым заявлением с момента запуска игры</a><span>Indy100 on MSN · 2 дн назад</span></li><li><a href="https://www.huffingtonpost.co.uk/entry/gta6-pc-release-date_uk_6b0ee145e4b075a289b57851" target="_blank" rel="noopener noreferrer">Когда выйдет GTA 6 на ПК? Все, что мы знаем</a><span>HuffPost UK · 2 дн назад</span></li><li><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdG1QRng2V281WmI4VXkxVENKZ0VfeGVPWHl5QmtXcVQ1SlJwRjlIbTV2SlRMNk1HVHpmT1lxWENrcVEzbUhxRnF5YXRxQUlxcEdBSUk0ejFncTA2dGhNVzVScll0WGxfeURFcThhYndiLUpWaktFSkh2YXVja2U0NmE0cXQ5dmVRN0dNZGZXdkVVS0JfWG13a2tKUXJKM3hpaldrd24tdUlZLS1kTUlqa0lqU2NyZkRQZXFOdE1ETUU3WHlzcXVtQzJPamhZZzlDSlE?oc=5" target="_blank" rel="noopener noreferrer">Порт GTA 6 для ПК. ScarlettPort сообщает, что теперь вы можете импортировать сохранение для PS5 и продолжать играть на ПК.</a><span>TweakTown · 2 дн назад</span></li><li><a href="https://www.msn.com/en-us/gaming/rockstar-games/pc-gamers-unable-to-play-gta-6-flock-to-red-dead-redemption-2/ar-AA2iCY37" target="_blank" rel="noopener noreferrer">Компьютерные геймеры, которые не могут играть в GTA 6, стекаются в Red Dead Redemption 2</a><span>Inven Global on MSN · 2 дн назад</span></li><li><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOMk1URmRzcnd0cVJEbjgyV3QtbXBxMDZ3Y1JnQ3BLLWl6NmhPSFdJYUs3SlU2MzFZbWl3VWFhVFdUU2ZuTlBXeEVKeVpNUmNBWlpMYS1rUnVXRkw5TUpqcjRCRVg4ODljZHlOektBUFJwNEw3THFhYWhfd296Zlc2dUtMTVJGS0h4dGpXSjdxaWkydW00Qlh6TGducHlfY0pWcUNUWGRZYWFrOUVmVVRXdHpfWTdSTEl2M3lNUUN5bjg5VmZJNGswa0JCZw?oc=5" target="_blank" rel="noopener noreferrer">GTA 6 на ПК можно установить в один клик, поскольку RecompLauncher добавляет четыре играбельные сборки</a><span>TweakTown · 2 дн назад</span></li><li><a href="https://www.tweaktown.com/news/115026/someone-may-have-just-run-gta-6-on-pc-through-a-ps5-emulator-and-theres-footage/index.html" target="_blank" rel="noopener noreferrer">Возможно кто-то только что запустил GTA 6 на ПК через эмулятор PS5, и есть кадры</a><span>TweakTown · 2 дн назад</span></li></ul>
+      </div>
+    </section>
+    <dialog class="reader" id="reader" aria-labelledby="reader-title">
+      <button class="reader-close" id="reader-close" aria-label="Закрыть статью" data-i18n-attr="aria-label:news.close">×</button>
+      <div id="reader-body"></div>
+    </dialog>
+    <section class="wrap section" id="watchlist" aria-labelledby="watch-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="watch.kicker">На ранних этапах</p>
+          <h2 id="watch-title" data-i18n="watch.title">В наблюдении</h2>
+          <p class="sub" data-i18n="watch.sub">Проекты на более ранней стадии: только начатые, приостановленные или идущие другим путём. Они переходят в основную гонку, когда догоняют лидеров.</p>
+        </div>
+      </div>
+      <details class="fold">
+        <summary class="more-link" id="watch-toggle"><span class="fold-show">Показать проекты (27)</span><span class="fold-hide">Скрыть</span></summary>
+        <div class="watch card" id="watch-list" role="table" aria-label="В наблюдении" data-i18n-attr="aria-label:watch.title">
+    <div class="w-row w-head" role="row"><span>Проект</span><span>Подход</span><span>Прогресс</span><span>Звёзды</span><span>Обновлён</span></div>
+    <div class="w-row" role="row" id="effort-five-star-recomp">
+      <div class="w-name"><a href="https://github.com/ThatRecompDev/five-star-recomp" target="_blank" rel="noopener">Five Star Recomp</a><p>Слой совместимости и инструментарий на C# для GTA VI. Сообщает о загрузке сюжетного режима и воспроизведении титров, диалогов и звука вступительной катсцены при 30 FPS, но 3D-мир в катсцене пока не рисуется.</p></div>
+      <span class="w-muted">Слой совместимости · Только GTA VI</span>
+      <div class="w-bar"><div class="bar-track"><div class="bar-fill" data-width="30" data-seen="1"></div></div><b>30%</b></div>
+      <span class="w-muted">★ 237</span>
+      <span class="w-muted">1 дн назад</span>
+    </div>
+    <div class="w-row" role="row" id="effort-keylime">
+      <div class="w-name"><a href="https://github.com/ethan00013/keylime" target="_blank" rel="noopener">keylime</a><p>Рантайм на C++20, написанный с нуля, с графикой на Vulkan и собственным транслятором RDNA2 → SPIR-V. Сообщает о работе интро и главного меню GTA VI при стабильных 30 FPS и загрузке мира до вступительной катсцены (которая пока не отрисовывается). Со слов автора.</p></div>
+      <span class="w-muted">Слой совместимости · Только GTA VI</span>
+      <div class="w-bar"><div class="bar-track"><div class="bar-fill" data-width="30" data-seen="1"></div></div><b>30%</b></div>
+      <span class="w-muted">★ 2</span>
+      <span class="w-muted">3 дн назад</span>
+    </div>
+    <div class="w-row" role="row" id="effort-xbox2windows">
+      <div class="w-name"><a href="https://github.com/R0Y00/Xbox2Windows" target="_blank" rel="noopener">Xbox2Windows</a><p>Исследовательский проект статической рекомпиляции кода и шейдеров Xbox Series в C++ и DXIL для Windows (более 50 контрибьюторов). Опубликованные кадры показывают меню GTA VI, но работа нестабильна. В README сообщается, что модифицированный диагностический .exe проигрывает интро и текст настройки.</p></div>
+      <span class="w-muted">Статическая рекомпиляция<span class="w-gpu"><span class="tag tag-nvidia" title="Работает на видеокартах NVIDIA">NVIDIA</span><span class="tag tag-amd" title="Работает на видеокартах AMD">AMD</span><span class="tag tag-intel" title="Работает на видеокартах Intel">Intel</span></span></span>
+      <div class="w-bar"><div class="bar-track"><div class="bar-fill" data-width="25" data-seen="1"></div></div><b>25%</b></div>
+      <span class="w-muted">★ 2.1k</span>
+      <span class="w-muted">1 дн назад</span>
+    </div>
+    </div>
+      </details>
+    </section>
+    <section class="wrap section" id="toolkit" aria-labelledby="tool-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="tools.kicker">Работа с ресурсами</p>
+          <h2 id="tool-title" data-i18n="tools.title">Инструменты</h2>
+          <p class="sub" data-i18n="tools.sub">Сами по себе они игру не запустят, но на них опирается каждый порт: просмотрщики архивов RPF9, декодеры текстур и документация по форматам.</p>
+        </div>
+      </div>
+      <details class="fold">
+        <summary class="more-link" id="tools-toggle"><span class="fold-show">Показать инструменты (22)</span><span class="fold-hide">Скрыть</span></summary>
+        <div class="tools" id="tools-list">
+    <a class="tool" href="https://github.com/lynxnathan/rage-tools-vi" target="_blank" rel="noopener">
+      <span class="t-kind">Инструментарий архивов</span>
+      <h3>Rage Tools VI</h3>
+      <p>Набор утилит для RPF9 на Python: пересобирает записи архивов из проверенных данных, декодирует звук и схему скриптов.</p>
+      <span class="t-meta">★ 26 · пуш 5 дн назад</span>
+    </a>
+    <a class="tool" href="https://github.com/fishingpvalues/gta6-pc-port-hub" target="_blank" rel="noopener">
+      <span class="t-kind">Координационный хаб</span>
+      <h3>GTA VI PC port hub</h3>
+      <p>Общие заметки для проектов портирования: инвентаризация пакетов, формат переписи шейдеров и общие блокеры.</p>
+      <span class="t-meta">★ 8 · пуш 10 дн назад</span>
+    </a>
+    <a class="tool" href="https://github.com/holdmysocks/SixNG" target="_blank" rel="noopener">
+      <span class="t-kind">Экстрактор ресурсов</span>
+      <h3>SixNG</h3>
+      <p>Консольная утилита и десктопное приложение: экспорт 3D-моделей в glTF, текстур и данных карты из вашей копии игры.</p>
+      <span class="t-meta">★ 146 · пуш 1 дн назад</span>
+    </a>
+    </div>
+      </details>
+    </section>
+    <section class="wrap section" id="method" aria-labelledby="method-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="method.kicker">Методология</p>
+          <h2 id="method-title" data-i18n="method.title">Как работает шкала прогресса</h2>
+          <p class="sub" data-i18n="method.sub">Единая шкала для всех проектов из двух половин. Первые 50% — лестница запуска: базовая подготовка даёт первые 10%, а затем каждый следующий шаг требует предыдущего вплоть до этапа «Играбельно». Оставшиеся 50% — качество самой игры: как далеко проходится сюжет, насколько чистая графика, какой FPS и как долго игра работает без вылетов. 100% — вся игра, проходимая от начала до конца.</p>
+        </div>
+      </div>
+      <div class="method">
+        <ol class="ladder-explain" id="ladder-explain">
+    <li><span class="le-at">0–10</span><div><h4>Подготовка</h4><p>Загрузчик, системные библиотеки, транслятор шейдеров и графический слой, созданные ещё до появления исполняемого файла.</p></div></li>
+    <li><span class="le-at">10</span><div><h4>Код запущен</h4><p>Исполняемый файл GTA VI загружен в память, импорты разрешены и собственный код игры начинает выполняться.</p></div></li>
+    <li><span class="le-at">20</span><div><h4>Первый кадр</h4><p>Игра отрисовывает первые настоящие кадры: логотипы, экран загрузки или вступительный ролик.</p></div></li>
+    <li><span class="le-at">30</span><div><h4>Главное меню</h4><p>Игра доходит до титульного экрана или главного меню и реагирует на управление.</p></div></li>
+    <li><span class="le-at">40</span><div><h4>В мире игры</h4><p>Сюжетный режим загружает игровой мир и отрисовывает его, пусть даже с артефактами.</p></div></li>
+    <li><span class="le-at">50</span><div><h4>Играбельно</h4><p>Вы управляете персонажем в игровом мире: можно ходить, работает HUD или меню паузы.</p></div></li><li class="le-tracks"><span class="le-at">50–100</span><div><h4>Качество игры: четыре направления</h4><p>После этапа «Играбельно» оставшиеся 50 баллов складываются из четырёх параллельных направлений. Сюжет и рендеринг оцениваются по ступеням, указанным ниже.</p>
+      <ul><li><b>Сюжет<span>17.5 балл.</span></b>Как далеко можно пройти игру.<small>Застрял в начале → Пролог пройден → Первые миссии → Первый акт → Половина сюжета → Основной сюжет до титров → 100% прохождение</small></li><li><b>Рендеринг<span>12.5 балл.</span></b>Насколько картинка близка к консольной версии.<small>Чёрный экран или сломано → Силуэты видны, почти без освещения или в темноте → Освещение есть, но не хватает важных эффектов → Близко к консоли, мелкие артефакты → Точь-в-точь как на консоли</small></li><li><b>Производительность<span>10 балл.</span></b>Средний FPS ÷ 30 на указанном ПК.</li><li><b>Стабильность<span>10 балл.</span></b>От постоянных вылетов до стабильной работы в долгих сессиях.</li></ul></div></li></ol>
+        <div class="card gw-explain">
+          <h3 data-i18n="method.gwTitle">Базовая подготовка (с весами)</h3>
+          <ul id="gw-explain"><li><b>Загрузчик и системные библиотеки<span>2 балл.</span></b>Загрузка PE-файла и прослойки для консольных DLL (kernelx, xgameruntime, xmem…).</li><li><b>Трансляция шейдеров<span>2.8 балл.</span></b>Доля из ~26 500 предкомпилированных шейдеров RDNA2 из GTA VI, переведённых в форматы ПК (SPIR-V / DXIL).</li><li><b>Графический слой<span>3.2 балл.</span></b>Xbox D3D12.X → D3D12 / Vulkan на ПК: устройства, списки команд, пайплайны, вызовы отрисовки, вывод кадра.</li><li><b>Проверено на другой игре<span>2 балл.</span></b>Этот же слой уже запускает другую коммерческую игру для Xbox Series (меню, геймплей…).</li></ul>
+          <p class="fine" data-i18n="method.fine1">Частично выполненные шаги (например, меню открывается, но отображается с ошибками) дают половину баллов этапа. Четыре полосы качества начинают учитываться только тогда, когда сборка достигает этапа «Играбельно»: нельзя оценивать качество геймплея, пока в игру нельзя играть.</p>
+          <p class="fine" data-i18n="method.fine2">Вы автор проекта и считаете, что оценка неточна? Откройте issue на GitHub со ссылкой на подтверждение.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand brand-sm" href="#top"><span>PortWatch<b>VI</b></span></a>
+        <p class="i18n-note">Неофициальный русский перевод фанатского трекера <a href="https://portwatch-vi.xyz/" target="_blank" rel="noopener">PortWatch VI</a>. Данные, оценки и новости принадлежат авторам оригинала; перевод обновляется автоматически.</p>
+        <p data-i18n="footer.disclaimer">Фанатский трекер. Не связан с Rockstar Games, Take-Two или Microsoft и не одобрен ими. Товарные знаки Grand Theft Auto принадлежат их правообладателям. Никакие игровые файлы, ключи или исполняемые файлы здесь не размещаются и ссылки на них не публикуются.</p>
+      </div>
+      <div class="footer-meta">
+        <p><span data-i18n="footer.data">Данные:</span> <a href="data/tracker.json">tracker.json</a><span data-i18n="footer.dataTail">, обновляются скаутом каждые 3 часа.</span></p>
+        <p id="scout-status">Последний обход скаута 1 дн назад: 29 refreshed, 1 READMEs changed, 112 new candidates, 0 flagged.</p>
+      </div>
+    </div>
+  </footer>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden=""></div>
+</body></html>

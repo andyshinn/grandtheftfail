@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI Port Check: live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+<section class="band">
+ <div class="wrap">
+  <h1>GTA VI on PC, done the trustworthy way</h1>
+  <p class="lede">David wants VIctory-NVIDIA running on his own PC without touching the Skidrow release. The plan: audit the open-source code, build <code>victory.exe</code> ourselves with GitHub Actions, verify every extra file it needs, and write a safe run guide. This page updates itself as the work happens.</p>
+  <div class="live" id="live" role="status" aria-live="polite">
+   <span><span class="dot"></span><strong id="liveAge">Live · updated 46 h ago</strong></span>
+   <span>Working now: <strong id="current">Waiting for David's first play session (session-01)</strong></span>
+   <span>Agent: <strong id="agent">Cursor / Opus 5.5</strong></span>
+   <span>Features working: <strong id="featCount">0 of 23</strong></span>
+  </div>
+  <div class="verdicts">
+   <div class="card bad" id="card-launcher">
+    <span class="stamp" data-stamp="">DON'T RUN</span>
+    <h3>Skidrow release + AmericasLauncher.exe</h3>
+    <ul>
+     <li>GTA VI is officially PS5 and Xbox Series only. There's no real PC build.</li>
+     <li>Its installer is <code>AmericasLauncher.exe</code>, an unsigned launcher that isn't in the open-source repo and can install other software through winget.</li>
+     <li>Fake GTA 6 PC downloads have been delivering infostealers, RATs and ransomware all year.</li>
+    </ul>
+   </div>
+   <div class="bridge">
+    <span>A clean repo doesn't make the Skidrow bundle safe</span>
+   </div>
+   <div class="card ok" id="card-repoSource">
+    <span class="stamp" data-stamp="">SOURCE CLEAN</span>
+    <h3>VIctory-NVIDIA source (David's fork)</h3>
+    <ul>
+     <li>A Rust Xbox Series compatibility layer: open source, many contributors.</li>
+     <li>Audited at commit 41adb551: build scripts, download scripts, workflows and network code. No persistence, credential theft or hidden downloads.</li>
+     <li>Its weak spot: it runs the game exe natively with your rights, so the game files must be your own dump. Details in the safety report.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="minis">
+   <div class="card ok" id="card-releaseExe">
+    <span class="stamp" data-stamp="">CLEAN</span>
+    <h3>Upstream prebuilt victory.exe</h3>
+    <p>The unsigned exe on the project's Releases page. We don't use it.</p>
+   </div>
+   <div class="card ok" id="card-ourBuild">
+    <span class="stamp" data-stamp="">BUILT</span>
+    <h3>Our GitHub Actions build</h3>
+    <p>victory.exe built in the cloud from the audited commit, with its SHA-256 published.</p>
+   </div>
+   <div class="card ok" id="card-dependencies">
+    <span class="stamp" data-stamp="">CLEAN</span>
+    <h3>Extra files (DLSS etc.)</h3>
+    <p>NVIDIA DLSS (signature-checked) and Microsoft's VC++ runtime, from official sources only.</p>
+   </div>
+  </div>
+  <div class="card wait risk" id="card-risk">
+   <span class="stamp">GAME EXE RISK</span>
+   <h3>Is the game file itself dangerous?</h3>
+   <p id="gameExeRisk">HIGH if the exe isn't genuine. Confirmed from source: the game exe runs as native code inside victory.exe with your full user rights, with no sandbox. A tampered game_scarlett_master.exe can do anything a program you double-click can (read your files, start programs). Only use your own dump; victory's default 1440p mode refuses any exe that isn't the known retail build.</p>
+  </div>
+  <div class="docs">
+   <a class="doc" id="doc-safety" href="https://github.com/eldavier888/gta6-port-check/blob/main/SAFETY_REPORT.md">Safety report </a>
+   <a class="doc" id="doc-setup" href="https://github.com/eldavier888/gta6-port-check/blob/main/SETUP.md">Get the files </a>
+   <a class="doc" id="doc-guide" href="https://github.com/eldavier888/gta6-port-check/blob/main/RUN_GUIDE.md">Run guide </a>
+   <a class="doc" id="doc-features" href="https://github.com/eldavier888/gta6-port-check/blob/main/FEATURES.md">Feature checklist </a>
+   <a class="doc" id="doc-tuning" href="https://github.com/eldavier888/gta6-port-check/blob/main/TUNING.md">Tuning notes </a>
+   <a class="doc" id="doc-fixes" href="https://github.com/eldavier888/gta6-port-check/blob/main/FIXES.md">Fixes and builds </a>
+  </div>
+ </div>
+</section>
+<section class="band alt">
+ <div class="wrap">
+  <h2>The plan</h2>
+  <ol class="steps">
+   <li><strong>Skip the Skidrow launcher.</strong> AmericasLauncher.exe never gets run, by anyone.</li>
+   <li><strong>Audit the source</strong> of David's fork at one exact commit: build scripts, download scripts, network code, dependencies.</li>
+   <li><strong>Build it in the cloud.</strong> GitHub Actions compiles victory.exe from that commit and publishes its SHA-256.</li>
+   <li><strong>Check every extra file</strong> (DLSS, Streamline) against official hashes and signatures.</li>
+   <li><strong>Run it isolated,</strong> in a separate Windows account, using only a game dump from an Xbox you own.</li>
+  </ol>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <h2>Live log</h2>
+  <p class="meta" style="margin:-8px 0 18px">Newest first. Refreshes every 30 seconds.</p>
+  <div class="log" id="log"><div class="entry"><div class="av" title="Step setup">setup</div><div><div class="who">Step setup · Nov 30, 8:45 p.m. Toronto · Cursor / Opus 5.5</div><div class="bub"><p><span class="tag g">done</span>Verified victory.exe is now a normal download: github.com/eldavier888/VIctory-NVIDIA/releases/tag/verified-e9151348 (SHA-256 BD5C8673...4B19, confirmed by GitHub). SETUP.md has one PowerShell line that downloads it, checks the hash, and checks Windows, the NVIDIA card, GPU scheduling and the Visual C++ runtime.</p></div></div></div><div class="entry"><div class="av" title="Step B">B</div><div><div class="who">Step B · Nov 29, 11:51 p.m. Toronto · Cursor / Opus 5.5</div><div class="bub"><p><span class="tag n">working</span>Stopped here: Part A and the B1/B2 setup are done, and there's no play session yet. Next: David sets up the game account and does a first launch, then saves logs to playtest\session-01 and says 'next'.</p></div></div></div><div class="entry"><div class="av" title="Step A3">A3</div><div><div class="who">Step A3 · Nov 29, 11:51 p.m. Toronto · Cursor / Opus 5.5</div><div class="bub"><p><span class="tag g">done</span>SAFETY_REPORT.md and RUN_GUIDE.md updated with the verification results: upstream exe Clean, dependencies Clean, per-DLL NVIDIA hashes plus a one-paste PowerShell check. Verification finished.</p></div></div></div><div class="entry"><div class="av" title="Step 6b">6b</div><div><div class="who">Step 6b · Nov 29, 11:50 p.m. Toronto · Cursor / Opus 5.5</div><div class="bub"><p><span class="tag g">done</span>All dependency files checked on GitHub's runners: 8 NVIDIA Streamline/DLSS DLLs (v2.14.16, DLSS 310.9.16) validly signed by NVIDIA; D3D12Core.dll 1.614.1 and VC_redist.x64.exe 14.44.35211 validly signed by Microsoft; every pinned hash matched; Defender and ClamAV found nothing. Results: verification/run-46354771300.</p></div></div></div></div>
+ </div>
+</section>
+<section class="band alt">
+ <div class="wrap src">
+  <h2>Sources</h2>
+  <ul>
+   <li><a href="https://www.pcworld.com/article/3288814/gta-6-isnt-on-pc-no-matter-what-that-sketchy-download-says.html">PCWorld: GTA 6 isn't on PC, no matter what that sketchy download says</a></li>
+   <li><a href="https://techradar.com/pro/security/fake-gta-6-malware-is-on-the-rise-as-release-date-nears-here-are-some-of-the-worst-scams-to-look-out-for">TechRadar: Fake GTA 6 malware is on the rise (Huntress findings)</a></li>
+   <li><a href="https://www.mcafee.com/blogs/mcafee-news/gta-6-meccha-chameleon-gaming-scams-fall-gaming-releases/">McAfee: GTA 6 Is Here. So Are the Scams</a></li>
+   <li><a href="https://www.malwarebytes.com/?p=456116">Malwarebytes: Fake GTA 6 demo sites deliver an infostealer</a></li>
+   <li><a href="https://techradar.com/pro/of-course-this-fake-gta-vi-iso-download-is-malware-testers-reveal-113gb-download-is-99-99-empty-zeroes-with-a-tiny-virus-attached">TechRadar: Fake GTA VI ISO is 99.99% empty zeroes plus a virus</a></li>
+   <li><a href="https://github.com/trustno1-coder/VIctory-NVIDIA">github.com/trustno1-coder/VIctory-NVIDIA</a> (upstream)</li>
+   <li><a href="https://github.com/eldavier888/VIctory-NVIDIA">github.com/eldavier888/VIctory-NVIDIA</a> (David's fork, the one we audit and build)</li>
+  </ul>
+  <footer><p>Static checks only: nothing is run on David's PC. Builds happen on GitHub Actions. The log and verdicts above come from <code>log.json</code> and <code>status.json</code> in this site's repo.</p></footer>
+ </div>
+</section>
+</body></html>

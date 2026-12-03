@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru" data-type="software" data-radius="sharp" data-buttons="tonal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA VI PC Race (RU): живой трекер ПК-портов</title>
+<meta name="description" content="На каком этапе находится каждый открытый проект по запуску Xbox-сборки GTA VI на ПК. Автоматический перевод оригинала vuyp/gta6-pc-race.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#dfdedb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b16" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="GTA VI PC Race (RU): живой трекер ПК-портов">
+<meta property="og:description" content="На каком этапе находится каждый открытый проект по запуску Xbox-сборки GTA VI на ПК. Автоматический перевод оригинала vuyp/gta6-pc-race.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kolrnch.github.io/gta6-pc-race-ru/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2326251e'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='19' font-weight='600' fill='%23dfdedb'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400..800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Перейти к содержимому</a>
+    <a class="nav__logo" href="#top" aria-label="GTA VI PC Race, наверх"><span class="mark mark--initial" aria-hidden="true">G</span><span>GTA VI PC Race · RU</span></a>
+    <nav class="nav__links" id="menu" aria-label="Разделы">
+      <a href="#standings">Таблица</a>
+      <a href="#forecast">Прогноз</a>
+      <a href="#updates">Обновления</a>
+      <a href="#method">Методика</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--secondary nav__star" href="https://github.com/KOLRNCH/gta6-pc-race-ru" rel="noopener" aria-label="Зеркало на GitHub"><span class="btn__word">GitHub</span></a>
+      <a class="btn btn--primary" href="#standings">К таблице</a>
+      <button class="btn btn--secondary nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" data-enter>
+    <div class="wrap grid">
+      <div class="hero__words">
+        <h1 class="enter">Трекер ПК-портов GTA VI</h1>
+        <p class="lead hero__fact enter">Играбельно: да, согласно отчету одного из проектов, но данные не подтверждены.. Дальше всех продвинулся Vice-Tay, форк VIctory, оптимизированный под RTX 4090, — этап&nbsp;7&nbsp;из&nbsp;7.</p>
+        <p class="hero__how enter">Сейчас за запуском Xbox-сборки игры на ПК следят 51 открытый проект и ещё 4 приватные сборки. Страница автоматически синхронизируется с оригиналом каждые 30 минут и переводит отчёты без искажения названий команд. <span class="muted">Проверено <time id="checked" datetime="2026-11-28T00:17:00Z" data-t="clock-day">00:17 UTC, 28 ноя</time><span id="ago"></span>. <button class="textbtn" type="button" data-tz aria-pressed="false" hidden>Местное время</button></span></p>
+        <div class="btn-row enter">
+          <a class="btn btn--primary" href="#standings">Открыть таблицу</a>
+          <a class="btn btn--secondary" href="#updates">Последние новости</a>
+        </div>
+      </div>
+      <div class="hero__visual enter">
+        <div class="frame" role="group" aria-label="Семь этапов прогресса и проекты на каждом из них">
+          <p class="frame__head"><span>Пройденные этапы</span><time class="mono" datetime="2026-11-28T00:17:00Z" data-t="clock">00:17 UTC</time></p>
+          <ol class="lad" reversed><li class="lad__row lad__row--lead" style="--i:0"><span class="lad__n">7</span><span class="lad__stage">Играбельно</span><span class="lad__who">Vice-Tay</span></li><li class="lad__row lad__row--has" style="--i:1"><span class="lad__n">6</span><span class="lad__stage">В игре</span><span class="lad__who">VIctory-RDNA, VI-BR-PORT, vilocity, CBL VIctory, klbf-lab <span class="lad__more">и&nbsp;ещё&nbsp;31</span></span></li><li class="lad__row lad__row--has" style="--i:2"><span class="lad__n">5</span><span class="lad__stage">Узнаваемая картинка</span><span class="lad__who">PercyScarlett, Scarlight, XCL, VIctory-macOS, five-star-recomp <span class="lad__more">и&nbsp;ещё&nbsp;10</span></span></li><li class="lad__row lad__row--has" style="--i:3"><span class="lad__n">4</span><span class="lad__stage">Первые кадры</span><span class="lad__who">Leonida, palmetto</span></li><li class="lad__row lad__row--has" style="--i:4"><span class="lad__n">3</span><span class="lad__stage">Графика (GPU)</span><span class="lad__who">xbox-emulator</span></li><li class="lad__row lad__row--past" style="--i:5"><span class="lad__n">2</span><span class="lad__stage">Запускается</span><span class="lad__who"></span></li><li class="lad__row lad__row--past" style="--i:6"><span class="lad__n">1</span><span class="lad__stage">Загружается</span><span class="lad__who"></span></li></ol>
+          <p class="frame__foot"><span>Ближайший прогноз до «Играбельно»</span><span id="fc-short" data-target="2026-11-27T00:00:00Z">Отчет получен</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="standings">
+    <div class="wrap">
+      <div class="head">
+        <h2>Таблица участников</h2>
+        <details class="more">
+          <summary><span class="link">Как устроены шкалы и сортировка</span></summary>
+          <p class="measure">Каждый проект на этапе «В игре» (этап&nbsp;6) оценивается дополнительно по трём шкалам. Значения берутся из отчётов самого проекта или источника, указанного в строке; пустая шкала означает, что точных цифр не публиковалось. Синим выделена планка «Играбельно»: 20&nbsp;к/с и 30&nbsp;минут игры без вылетов.</p>
+          <p class="measure">Места внутри этапа «В игре» считаются автоматически только по этим трём шкалам: сначала кто ближе к планке по скорости и стабильности, затем лучшее качество картинки, выше FPS и длиннее сессия.</p>
+          <div class="key"><div class="key__lane"><h3 class="t-card">Картинка</h3><p class="small muted">Что проект показывает на экране внутри игрового мира по собственным отчётам.</p><ol class="steps"><li><span class="steps__n">1</span><span>Почти темно или без освещения</span></li><li><span class="steps__n">2</span><span>Свет только на солнце, тени полностью чёрные</span></li><li><span class="steps__n">3</span><span>Освещение и тени есть, но видны артефакты</span></li><li><span class="steps__n">4</span><span>Свет и сцена цельные, лишь мелкие недочёты</span></li><li><span class="steps__n">5</span><span>Картинка уровня консоли, включая рейтрейсинг</span></li></ol></div><div class="key__lane"><h3 class="t-card">Скорость</h3><p class="small muted">Средний FPS за сессию от 10&nbsp;минут (либо середина диапазона кадров в секунду по отчёту).</p><ol class="steps"><li><span class="steps__n">1</span><span>Ниже 2&nbsp;к/с</span></li><li><span class="steps__n">2</span><span>От 2&nbsp;к/с и выше</span></li><li><span class="steps__n">3</span><span>От 5&nbsp;к/с и выше</span></li><li><span class="steps__n">4</span><span>От 10&nbsp;к/с и выше</span></li><li class="is-bar"><span class="steps__n">5</span><span>От 20&nbsp;к/с и выше</span></li><li class="is-bar"><span class="steps__n">6</span><span>От 30&nbsp;к/с — уровень консоли</span></li></ol></div><div class="key__lane"><h3 class="t-card">Стабильность</h3><p class="small muted">Самая долгая игровая сессия без вылета, о которой сообщил проект.</p><ol class="steps"><li><span class="steps__n">1</span><span>Меньше 10&nbsp;минут</span></li><li><span class="steps__n">2</span><span>От 10&nbsp;минут и дольше</span></li><li class="is-bar"><span class="steps__n">3</span><span>От 30&nbsp;минут и дольше</span></li><li class="is-bar"><span class="steps__n">4</span><span>От 1&nbsp;часа и дольше</span></li></ol></div></div>
+        </details>
+        <details class="more filter" id="filter" hidden>
+          <summary><span class="link">Фильтры таблицы</span><span class="label muted" id="filter-count" aria-live="polite"></span></summary>
+          <div class="filter__row"><label class="pick"><span class="pick__name">Система</span><select data-f="os"><option value="">любая</option><option value="windows">Windows</option><option value="linux">Linux</option><option value="mac">Mac</option></select></label><label class="pick"><span class="pick__name">Видеокарта</span><select data-f="gpu"><option value="">любая</option><option value="nvidia">NVIDIA</option><option value="amd">AMD</option><option value="intel">Intel</option></select></label><label class="pick"><span class="pick__name">Картинка</span><select data-f="picture"><option value="">любая</option><option value="2">2 из 5 и выше</option><option value="3">3 из 5 и выше</option><option value="4">4 из 5 и выше</option><option value="5">5 из 5</option></select></label><label class="pick"><span class="pick__name">Скорость</span><select data-f="speed"><option value="">любая</option><option value="2">от 2 к/с и выше</option><option value="3">от 5 к/с и выше</option><option value="4">от 10 к/с и выше</option><option value="5">от 20 к/с и выше</option><option value="6">от 30 к/с — уровень консоли</option></select></label><label class="pick"><span class="pick__name">Стабильность</span><select data-f="stability"><option value="">любая</option><option value="2">от 10 минут и дольше</option><option value="3">от 30 минут и дольше</option><option value="4">от 1 часа и дольше</option></select></label><button class="textbtn textbtn--chip" type="button" id="filter-clear" hidden>Сбросить</button></div>
+          <p class="small muted filter__note">ОС и видеокарты указаны по отчётам самих проектов и их тестеров. Фильтр по показателям оставляет только проекты на этапе «В игре».</p>
+        </details>
+      </div>
+      <ol class="board">
+        <li class="board__row" data-os="windows linux" data-gpu="nvidia">
+          <p class="board__pos" aria-label="Позиция 1">1</p>
+          <div class="board__who">
+            <h3 class="t-card"><a class="name" href="https://github.com/TaynanGT/Vice-Tay" rel="noopener">Vice-Tay</a></h3>
+            <p class="small muted">Форк VIctory, настроенный на RTX 4090, пересобранный 26 ноября на коде, который PortWatch помечает как CGBJ, являющийся форком VIctory-7900XTX с наработками NVIDIA. Публиковался как victory-windows до 25 ноября</p>
+            <p class="small muted">Проверено на Windows, Linux · NVIDIA</p>
+            <div class="meter" role="img" aria-label="Этап 7 из 7: Играбельно"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span></div><p class="label">Этап 7 из 7: Играбельно</p>
+            <div class="lanes"><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span><span class="meter__seg"></span></div><p class="label lane__label"><span class="lane__name">Картинка 3 из 5:</span> цветовой бандинг, плоские поверхности, блочные облака и отражения</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Скорость 5 из 6:</span> медиана 21,1&nbsp;fps за 30&nbsp;минут ручного прохождения, профиль младшей консоли</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-on is-bar"></span></div><p class="label lane__label"><span class="lane__name">Стабильность 4 из 4:</span> 70&nbsp;минут на ранней сборке; 30 на текущей</p></div><p class="label lane__short">Планка по скорости и стабильности выполнена</p></div>
+          </div>
+          <div class="board__where">
+            <p class="measure">Согласно собственному отчету, это первый проект, достигший планки «Играбельно» на этой странице: его README, тестовая страница и страница измерений документируют одну сессию на RTX 4090 с использованием профиля младшей консоли, 30&nbsp;минут в мире игры, название которой не упоминается, пройденную вручную. Тестовая страница описывает это как ввод с геймпада, отправляемый через скрипт после просмотра записи каждого действия, от тюрьмы через лодочную секцию с тремя неудачными попытками, продолженными с контрольных точек, до острова пешком, с медианой 21,1&nbsp;кадра в секунду, измеренной по собственным счетчикам игры. Его README (<time datetime="2026-11-27T22:56:00Z" data-t="clock-day">22:56&nbsp;UTC 27 ноября</time>) теперь гласит, что разработка приостановлена до понедельника, 30 ноября, так как ИИ-ассистент, стоящий за рабочим процессом, достиг лимита использования; никто вне проекта не проверял эту сессию, первые 4 из 30&nbsp;минут — это кат-сцены, документы больше не описывают словами, как завершилась сессия, его README, переписанный 27 ноября, устанавливает цель в 30&nbsp;кадров в секунду и относит время кадра, цветовой бандинг, плоские поверхности, блочные облака и отражения, а также отсутствующее или некорректное затенение к известным проблемам, а раздел Linux, добавленный в README в <time datetime="2026-11-27T07:14:00Z" data-t="clock">07:14&nbsp;UTC</time>, сообщает, что на одном RTX 5080 под Proton стартовая зона работала примерно при 20 кадрах в секунду против 2,7–4&nbsp;кадров в секунду до изменений на стороне Linux, без указания длительности запуска; страница измерений (<time datetime="2026-11-27T12:00:00Z" data-t="clock">12:00&nbsp;UTC</time>) также фиксирует сессию участника длительностью 1&nbsp;час 47&nbsp;минут на RTX 5070, от запуска до ручного закрытия на локально измененной диагностической сборке, без указания частоты кадров и утверждения, что в это играли, что данная страница не учитывает, а на странице измерений также появились в <time datetime="2026-11-27T22:55:00Z" data-t="clock">22:55&nbsp;UTC</time> два коротких теста на RTX 4090 на локальных сборках: 40-секундные заезды на лодке в 4K с апскейлингом и 2x генерацией кадров (16,1 отрисованных кадра в секунду на одной сборке и 26,7 на другой) и стационарный тест в 1080p (22,6–26,4), которые не соответствуют критериям.</p>
+            <p class="small muted">Источник: проект README, тестовая страница и страница с измерениями, были считаны в 20:47 UTC и 21:22 UTC 26 ноября, затем в 04:44 UTC 27 ноября после перезаписи README, снова в 07:17 UTC 27 ноября после добавления раздела Linux, затем в 12:16 UTC после добавления записи сессии участника на страницу измерений, и в 23:17 UTC после добавления уведомления о паузе в разработке и двух коротких тестов в 4K: собственные цифры мейнтейнера с одной машины, показатель Linux от README на RTX 5080 и сессия участника RTX 5070, как они зафиксированы на странице измерений; ни один из них не подтвержден кем-либо еще, и данная страница сама ничего не запускала. Информация о том, что тестовый раннер завершил сессию, взята из более ранней версии его README и из комментария мейнтейнера в трекере этой страницы.. Обновлено <time datetime="2026-11-27T23:19:00Z" data-t="clock">23:19 UTC</time>.</p>
+          </div>
+        </li>
+        <li class="board__row" data-os="windows" data-gpu="nvidia amd" data-picture="2" data-speed="5" data-stability="3">
+          <p class="board__pos" aria-label="Позиция 2">2</p>
+          <div class="board__who">
+            <h3 class="t-card"><a class="name" href="https://github.com/XaviFortes/VIctory-RDNA" rel="noopener">VIctory-RDNA</a></h3>
+            <p class="small muted">Форк VIctory-7900XTX, оптимизированный для видеокарт AMD Radeon RX 7000</p>
+            <p class="small muted">Проверено на Windows · NVIDIA, AMD</p>
+            <div class="meter" role="img" aria-label="Этап 6 из 7: В игре"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span></div><p class="label">Этап 6 из 7: В игре</p>
+            <div class="lanes"><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span><span class="meter__seg"></span><span class="meter__seg"></span></div><p class="label lane__label"><span class="lane__name">Картинка 2 из 5:</span> не оценено в его README; отсутствие конвейеров может приводить к пропускам отрисовки</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Скорость 5 из 6:</span> Медиана fps от 19,1 до 23,1 в записях по 9 мин 38 с и 23 мин 50 с, 4K</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Стабильность 3 из 4:</span> около 40&nbsp;минут ручного геймплея на ранних сборках (по оценке)</p></div><p class="label lane__short">Планка по скорости и стабильности выполнена</p></div>
+          </div>
+          <div class="board__where">
+            <p class="measure">Его README (<time datetime="2026-11-27T08:48:00Z" data-t="clock">08:48&nbsp;UTC</time>) сообщает о непрерывной записи длительностью 23&nbsp;минуты 50&nbsp;секунд на стандартном пресете на Radeon RX 7900 XT в разрешении 4K с использованием профиля старшей консоли. Выход из игры корректный, медиана составила 20,8&nbsp;кадра в секунду по 260 игровым сэмплам и 20,3&nbsp;кадра в секунду по 144 сэмплам тяжелых сцен (только отрендеренные кадры) после записи длительностью 9&nbsp;минут 38&nbsp;секунд с показателями 23,1 и 19,1. Не уточняется, была ли новая запись пройдена вручную; автор указывает около 40&nbsp;минут ручного прохождения на ранних сборках и планирует сессию от 30&nbsp;минут на текущей сборке. Отмечается, что небольшое количество отрисовок все еще теряется, в то время как отчет RTX 5070 от участника в репозитории дает от 1,6 до 2,4&nbsp;кадра в секунду в 4K.</p>
+            <p class="small muted">Источник: проект README: собственные показатели с одной машины в двух записях, время игры на ранних сборках приведено по оценке мейнтейнера. До 12:54 UTC 26 ноя тот же README указывал, что время под управлением игрока для этой сессии не подтверждено. Никем другим не подтверждено.. Обновлено <time datetime="2026-11-27T09:17:00Z" data-t="clock">09:17 UTC</time>.</p>
+          </div>
+        </li>
+        <li class="board__row" data-os="windows" data-gpu="nvidia" data-picture="3" data-speed="5" data-stability="2">
+          <p class="board__pos" aria-label="Позиция 3">3</p>
+          <div class="board__who">
+            <h3 class="t-card"><a class="name" href="https://github.com/edsuuu/VI-BR-PORT" rel="noopener">VI-BR-PORT</a></h3>
+            <p class="small muted">Форк кодовой базы VIctory для карт NVIDIA с 8 ГБ видеопамяти, документация на португальском; 26 ноября перешел на новую базу, которую README не называет</p>
+            <p class="small muted">Проверено на Windows · NVIDIA</p>
+            <div class="meter" role="img" aria-label="Этап 6 из 7: В игре"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span></div><p class="label">Этап 6 из 7: В игре</p>
+            <div class="lanes"><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span><span class="meter__seg"></span></div><p class="label lane__label"><span class="lane__name">Картинка 3 из 5:</span> лица, стекло — в порядке; иногда квадраты на одежде, ночные сцены плоские</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Скорость 5 из 6:</span> 26,6–29,1&nbsp;fps, скриптовая прогулка по тюрьме и лодка, профиль младшей консоли, 1080p</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Стабильность 2 из 4:</span> 12&nbsp;минут; один вылет через 4&nbsp;минуты; час на более ранней базе</p></div><p class="label lane__short">До играбельной планки не хватает 1 шаг</p></div>
+          </div>
+          <div class="board__where">
+          </div>
+        </li>
+        <li class="board__row" data-os="windows" data-gpu="nvidia" data-picture="3" data-speed="5" data-stability="2">
+          <p class="board__pos" aria-label="Позиция 4">4</p>
+          <div class="board__who">
+            <h3 class="t-card"><a class="name" href="https://github.com/voidopcode/vilocity" rel="noopener">vilocity</a></h3>
+            <p class="small muted">Слой совместимости Xbox Series для Windows, опубликован 25 ноября</p>
+            <p class="small muted">Проверено на Windows · NVIDIA</p>
+            <div class="meter" role="img" aria-label="Этап 6 из 7: В игре"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span></div><p class="label">Этап 6 из 7: В игре</p>
+            <div class="lanes"><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span><span class="meter__seg"></span></div><p class="label lane__label"><span class="lane__name">Картинка 3 из 5:</span> тени, лица, вода, небо корректны; пропуски отрисовки, поздняя подгрузка текстур</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Скорость 5 из 6:</span> 25&nbsp;fps при 9000 вызовах отрисовки, 28–29 при 5000, открытый мир, автоматический прогон</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Стабильность 2 из 4:</span> 12&nbsp;минут автоматического прогона, без потерь; холодный старт проверен, без вылетов</p></div><p class="label lane__short">До играбельной планки не хватает 1 шаг</p></div>
+          </div>
+          <div class="board__where">
+          </div>
+        </li>
+        <li class="board__row" data-os="windows" data-gpu="nvidia" data-picture="3" data-speed="4" data-stability="4">
+          <p class="board__pos" aria-label="Позиция 5">5</p>
+          <div class="board__who">
+            <h3 class="t-card"><a class="name" href="https://github.com/cocainebunnylaboratories/cblvictoryvi" rel="noopener">CBL VIctory</a></h3>
+            <p class="small muted">Форк VIctory, который теперь настраивает рендерер Vice-Tay на RTX 5080</p>
+            <p class="small muted">Проверено на Windows · NVIDIA</p>
+            <div class="meter" role="img" aria-label="Этап 6 из 7: В игре"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span></div><p class="label">Этап 6 из 7: В игре</p>
+            <div class="lanes"><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span><span class="meter__seg"></span></div><p class="label lane__label"><span class="lane__name">Картинка 3 из 5:</span> розовый оттенок, очень темные тени при слабом освещении, темные прямоугольники на воде</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Скорость 4 из 6:</span> медиана 14,5 в 73-минутной сессии, пройденной вручную, 1440p</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-on is-bar"></span></div><p class="label lane__label"><span class="lane__name">Стабильность 4 из 4:</span> 72 мин 53 с пройдено вручную, корректный выход</p></div><p class="label lane__short">До играбельной планки не хватает 1 шаг</p></div>
+          </div>
+          <div class="board__where">
+          </div>
+        </li>
+        <li class="board__row" data-os="windows" data-gpu="nvidia amd" data-picture="3" data-speed="4" data-stability="3">
+          <p class="board__pos" aria-label="Позиция 6">6</p>
+          <div class="board__who">
+            <h3 class="t-card"><a class="name" href="https://github.com/PastiiJay/klbf-lab" rel="noopener">klbf-lab</a></h3>
+            <p class="small muted">Сборка VIctory, протестированная на видеокарте AMD Radeon; её новейшая тестовая сборка основана на версии Neptune от VIctory</p>
+            <p class="small muted">Проверено на Windows · NVIDIA, AMD</p>
+            <div class="meter" role="img" aria-label="Этап 6 из 7: В игре"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span></div><p class="label">Этап 6 из 7: В игре</p>
+            <div class="lanes"><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span><span class="meter__seg"></span></div><p class="label lane__label"><span class="lane__name">Картинка 3 из 5:</span> лица и волосы отображаются корректно; водные поверхности и автомобильные стекла не отрисовываются</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Скорость 4 из 6:</span> Среднее значение 14.0&nbsp;fps за 37&nbsp;минут игры</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Стабильность 3 из 4:</span> 37&nbsp;минут, всё ещё работает; 77&nbsp;минут на предыдущей сборке</p></div><p class="label lane__short">До играбельной планки не хватает 1 шаг</p></div>
+          </div>
+          <div class="board__where">
+          </div>
+        </li>
+        <li class="board__row" data-os="windows" data-gpu="amd" data-picture="3" data-speed="4" data-stability="3">
+          <p class="board__pos" aria-label="Позиция 7">7</p>
+          <div class="board__who">
+            <h3 class="t-card">VIctory-7900XTX</h3>
+            <p class="small muted">Форк VIctory, объединяющий наработки victory-fork, DexNom и Belobug, настроенный на Radeon RX 7900 XTX и опубликованный 25 ноября</p>
+            <p class="small muted">Проверено на Windows · AMD</p>
+            <div class="meter" role="img" aria-label="Этап 6 из 7: В игре"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span></div><p class="label">Этап 6 из 7: В игре</p>
+            <div class="lanes"><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span><span class="meter__seg"></span></div><p class="label lane__label"><span class="lane__name">Картинка 3 из 5:</span> модели и текстуры долго остаются в низком качестве при стриминге</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Скорость 4 из 6:</span> 13–17&nbsp;fps на городской улице; 16–23 с отключенными по умолчанию патчами</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Стабильность 3 из 4:</span> 41&nbsp;минута, отчет от 25 ноя, больше не упоминается в его README</p></div><p class="label lane__short">До играбельной планки не хватает 1 шаг</p></div>
+          </div>
+          <div class="board__where">
+          </div>
+        </li>
+        <li class="board__row" data-os="windows" data-gpu="nvidia" data-picture="3" data-speed="4" data-stability="3">
+          <p class="board__pos" aria-label="Позиция 8">8</p>
+          <div class="board__who">
+            <h3 class="t-card"><a class="name" href="https://github.com/stellarr-studio/kelvaroq" rel="noopener">Kelvaroq</a></h3>
+            <p class="small muted">Среда выполнения Xbox для Windows, собранная на VIctory и victory-fork, опубликована 25 ноября</p>
+            <p class="small muted">Проверено на Windows · NVIDIA</p>
+            <div class="meter" role="img" aria-label="Этап 6 из 7: В игре"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span></div><p class="label">Этап 6 из 7: В игре</p>
+            <div class="lanes"><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg"></span><span class="meter__seg"></span></div><p class="label lane__label"><span class="lane__name">Картинка 3 из 5:</span> пропуски в захвате, 7% пропущенных кадров</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Скорость 4 из 6:</span> 10&nbsp;fps в среднем, 36&nbsp;минут от неназванного тестера</p></div><div class="lane"><div class="meter meter--lane" aria-hidden="true"><span class="meter__seg is-on"></span><span class="meter__seg is-on"></span><span class="meter__seg is-on is-bar"></span><span class="meter__seg is-bar"></span></div><p class="label lane__label"><span class="lane__name">Стабильность 3 из 4:</span> 36&nbsp;минут, сессия неназванного тестера</p></div><p class="label lane__short">До играбельной планки не хватает 1 шаг</p></div>
+          </div>
+          <div class="board__where">
+          </div>
+        </li>
+      </ol>
+      <p class="small muted" id="filter-none" hidden>Нет проектов, подходящих под выбранные фильтры.</p>
+      <h3 class="sub">Также под наблюдением</h3>
+      <ul class="pairs"><li><span class="rows__name">Palmwave</span><p>Был форком XCL, затем с <time datetime="2026-11-24T21:12:00Z" data-t="clock-day">21:12&nbsp;UTC 24 ноября</time> стал переименованной копией victory-fork с несколькими собственными коммитами. Репозиторий перестал отвечать примерно в <time datetime="2026-11-28T22:15:00Z" data-t="clock">22:15&nbsp;UTC</time>, при этом опубликованных требований об удалении с упоминанием этого проекта нет, а причина неизвестна. Тот же аккаунт опубликовал Kelvaroq 25 ноября, который есть в таблице.</p></li><li><span class="rows__name"><a class="name" href="https://github.com/JMAN730/project-flamingo" rel="noopener">project-flamingo</a></span><p>Форк VIctory с собственной очередью пул-реквестов, на которую Scarlight README направляет пользователей NVIDIA и Windows. Его README по-прежнему содержит статус VIctory от 23 ноября и не сообщает о собственных результатах.</p></li><li><span class="rows__name"><a class="name" href="https://github.com/Kajcsi/G6Recomp" rel="noopener">G6Recomp</a></span><p>Теперь создает окно игры, графическое устройство, очереди и списки команд, используя код памяти, портированный из Leonida. Кадров пока нет.</p></li></ul>
+      <p class="small muted measure idle">Также проверены (работы по GTA VI не публиковались): <a class="name" href="https://github.com/Freminet/ScarlettX" rel="noopener">ScarlettX</a> и <a class="name" href="https://github.com/jadeowaowa/scarlett-layer" rel="noopener">scarlett-layer</a>.</p>
+    </div>
+  </section>
+  <section id="forecast" class="ground-inverse">
+    <div class="wrap">
+      <h2>Время до «Играбельно»</h2>
+      <div class="grid fc">
+        <div class="fc__main">
+          <p class="stat" id="fc-rel" data-target="2026-11-27T00:00:00Z">Отчет получен</p>
+          <p class="lead">Ориентировочно <time datetime="2026-11-27T00:00:00Z">полночь UTC, переходящая в пт 27 ноя</time>.</p>
+          <p class="measure">Как минимум один проект сообщает, что игра запускается и находится под управлением игрока в течение 30&nbsp;минут и более без вылетов, при 20 кадрах в секунду или выше на некотором ПК, учитывая только отрисованные кадры.</p>
+          <h3 class="t-card">На чём основан прогноз</h3>
+          <ul class="points measure"><li>Что было сообщено: одна сессия на собственном тестовом ПК Vice-Tay, RTX 4090 с процессором Ryzen 9 9950X3D, с использованием профиля младшей консоли: 30&nbsp;минут в открытом мире, прохождение вручную от тюрьмы через лодочную секцию до острова пешком, с медианой 21.1&nbsp;кадра в секунду, при этом средние 80 процентов значений составили от 19.1 до 23.2, а 1% редких событий — 17.0.</li><li>Источник данных: README проекта, тестовая страница и страница измерений, считанные этой страницей в <time datetime="2026-11-26T20:47:00Z" data-t="clock">20:47&nbsp;UTC</time> и <time datetime="2026-11-26T21:22:00Z" data-t="clock-day">21:22&nbsp;UTC 26 ноя</time>. Частота кадров берется из внутренних счетчиков игры, поэтому кадры отрисовываются, а не генерируются. Данные повторно считаны в <time datetime="2026-11-27T04:44:00Z" data-t="clock-day">04:44&nbsp;UTC 27 ноя</time>, после того как README был переписан, при этом тестовая страница и страница измерений по сессии остались без изменений.</li><li>Что никто не проверял: всё вышеперечисленное. Ни один сторонний тестер и ни одна вторая машина не воспроизвели эту сессию, а данная страница лишь считывает документы и ничего не запускает. Заметки участника в репозитории содержат восемь пробных замеров на RTX 4070 с использованием профиля старшей консоли со средним временем кадра 76.6 мс (около 13&nbsp;кадров в секунду) и короткие замеры на RTX 5070 Ti с профилем младшей консоли (от 17.6 до 21.6&nbsp;кадров в секунду в течение 14–56&nbsp;секунд), которые не являются повторным прохождением сессии.</li><li>Оговорки в самом отчете: «вручную» означает ввод с геймпада, отправляемый через скрипт после просмотра записи каждого действия; первые 4 из 30&nbsp;минут — это кат-сцены; три неудачные попытки были возобновлены с контрольных точек; текущая документация указывает длительность и таймлайн сессии, не уточняя словами, как именно она завершилась, в отличие от более ранней README, где прямо говорилось, что тест был завершен скриптом.</li><li>Чем это не является: консольным опытом. README, переписанный 27 ноя, перечисляет цветовой бандинг, плоские поверхности, блочные облака и отражения, а также отсутствие или некорректное затенение, включает время кадра в список известных проблем при целевом показателе 30&nbsp;кадров в секунду и сообщает только о начальном отрезке игры на топовой видеокарте.</li><li>Что может опровергнуть результат: отзыв или исправление отчета самим проектом, сторонний запуск, противоречащий данным, или удаление репозитория. Опубликованное 24 ноября требование об удалении GitHub в адрес Leonida остается единственным, в котором упоминается проект из списка.</li></ul>
+        </div>
+        <div class="fc__side">
+          <h3 class="t-card">Вероятность по срокам</h3>
+          <ul class="rows"></ul>
+          <h3 class="t-card">Ключевые вехи</h3>
+          <ul class="rows"><li><span class="rows__name">Распознаваемое изображение</span><span class="rows__value">достигнуто, пн 23 ноя</span></li><li><span class="rows__name">В игре с управлением</span><span class="rows__value">достигнуто, Вт 24 ноя</span></li><li><span class="rows__name">Играбельно</span><span class="rows__value">сообщено одним проектом, Чт 26 ноя</span></li></ul>
+          <p class="small muted">Прогноз составляется ИИ-системой оригинального трекера и сдвигается по мере выхода новых отчётов. Последний пересмотр <time datetime="2026-11-26T21:22:00Z" data-t="clock-day">21:22 UTC, 26 ноя</time>: На этом оценка завершается. Отметка, опубликованная в <time datetime="2026-11-26T14:08:00Z" data-t="clock">14:08&nbsp;UTC</time>, гласила, что она будет снята, когда в документации проекта появится информация об одной сессии длительностью от 30&nbsp;минут при 20 кадрах в секунду или выше, где указано, что игра проходилась под контролем игрока и без вылетов. Документация Vice-Tay описывает одну 30-минутную сессию в открытом мире, пройденную вручную, с медианой 21,1&nbsp;кадра в секунду; текст соответствовал показаниям страницы на <time datetime="2026-11-26T20:47:00Z" data-t="clock">20:47&nbsp;UTC</time> и <time datetime="2026-11-26T21:22:00Z" data-t="clock">21:22&nbsp;UTC</time>. Отметка применяется с оговорками: первые 4 из 30&nbsp;минут — это кат-сцены, «вручную» означает ввод данных с геймпада через скрипт при просмотре записей, а текущая документация дает длительность сессии и таймлайн без прямого указания того, как она завершилась (в отличие от более раннего README, где было указано, что тест завершил раннер). Предыдущая оценка указывала на полночь UTC перед пятницей 27 ноября, а отчет появился за несколько часов до этого, спустя чуть более трех дней после утечки исполняемого файла игры. Никто за пределами проекта не проверял этот отчет. Если он будет отозван или опровергнут, эта страница сообщит об этом, и оценка вернется.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="updates">
+    <div class="wrap">
+      <h2>Лента обновлений</h2>
+      <ol class="log">
+        <li class="log__row">
+          <p class="log__when"><time datetime="2026-11-28T00:47:00Z" data-t="log" data-pre="">00:47</time> <span>28 ноя</span></p>
+          <div class="log__what">
+            <h3 class="t-card">Этот трекер больше не обновляется.</h3>
+            <ul class="points measure"><li>Трекер прекратил проверку проектов. Последняя проверка была в <time datetime="2026-11-28T00:17:00Z" data-t="clock-day">00:17&nbsp;UTC 28 ноября</time>, и данные о статусе, раздел об играбельности и все обновления ниже актуальны на тот момент.</li><li>Информация на этой странице больше не будет обновляться, поэтому стадия, показатели или отчет могли измениться. Каждая стадия по-прежнему является лишь заявлением самого проекта, и страница не содержит ссылок на сборки, загрузки или инструкции.</li></ul>
+          </div>
+        </li>
+        <li class="log__row">
+          <p class="log__when"><time datetime="2026-11-27T23:19:00Z" data-t="log" data-pre="">23:19</time> <span>27 ноя</span></p>
+          <div class="log__what">
+            <h3 class="t-card">Vice-Tay сообщает, что разработка приостановлена до понедельника.</h3>
+            <ul class="points measure"><li>Vice-Tay — единственный проект, который на этой странице считается играбельным согласно собственному отчету — сообщает в README (<time datetime="2026-11-27T22:56:00Z" data-t="clock-day">22:56&nbsp;UTC 27 ноября</time>), что разработка приостановлена до понедельника, 30 ноября, так как ИИ-ассистент, используемый в рабочем процессе, исчерпал лимит использования.</li><li>На странице замеров RTX 4090 также появились два коротких теста (<time datetime="2026-11-27T22:55:00Z" data-t="clock">22:55&nbsp;UTC</time>): 40-секундные заезды на лодке в 4K с апскейлингом и 2x генерацией кадров на локальных сборках. Результаты составили 16,1 и 26,7 отрисованных кадров в секунду соответственно, а также стационарный тест в 1080p с результатом от 22,6 до 26,4. Это короткие прогоны на измененных сборках, поэтому изменений в статусе или стадии проекта нет.</li><li>30-минутная сессия с медианой 21,1&nbsp;кадра в секунду по-прежнему является единственным показателем, который учитывается для планки «Играбельно», и никто за пределами проекта его не проверял.</li></ul>
+          </div>
+        </li>
+      </ol>
+      <details class="more">
+        <summary><span class="link">Показать ещё 224 предыдущих обновлений</span></summary>
+        <ol class="log">
+        </ol>
+      </details>
+    </div>
+  </section>
+  <section id="method">
+    <div class="wrap">
+      <h2>Методика и ограничения</h2>
+      <ul class="rows rows--spec"><li><span class="rows__name">Играбельные сборки</span><p>По собственным заявлениям, без сторонней верификации: Vice-Tay документирует 30-минутную сессию с медианой 21,1&nbsp;кадра в секунду на собственном тестовом ПК. Эта страница содержит ссылки только на исходный код проектов, а не на сборки или загрузочные файлы. 26 ноября VGTimes сообщил о распространении упакованной сборки, приписываемой CGBJ, что никто не подтвердил. Загрузки, предлагаемые как GTA VI для ПК, содержат вредоносное ПО с августа.</p></li><li><span class="rows__name">Сборка</span><p>Эти проекты работают на основе утекшей сборки Xbox. В прессе 25 и 26 ноября сообщалось, что утекла и сборка для PlayStation 5; ни один из перечисленных проектов не сообщает о ее запуске на ПК. Rockstar не выпускала и не анонсировала версию для ПК. Эта страница не содержит ссылок на утечки и не объясняет, как их получить или запустить.</p></li><li><span class="rows__name">Источники</span><p>Публичные репозитории проектов, открытые пул-реквесты (PR) и, где отмечено, чаты проектов. Названия проектов ведут на соответствующие репозитории для указания авторства.</p></li><li><span class="rows__name">Статус разработки</span><p>Каждый этап — это утверждение самого проекта, если в строке источника не указано иное; большинство из них не подтверждены. Статус CGBJ основан на сообщениях прессы, так как его код закрыт.</p></li></ul>
+    </div>
+  </section>
+</main>
+<footer class="footer closing footer--statement">
+  <div class="wrap slab">
+    <div class="close close--word">
+      <div class="close__head">
+        <h2>Синхронизация и автоперевод каждые 30 минут</h2>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#standings">К таблице</a>
+          <a class="btn btn--secondary" href="https://github.com/vuyp/gta6-pc-race" rel="noopener" aria-label="Оригинал трекера на GitHub (388 звёзд)"><span>Оригинал (vuyp)</span><span class="btn__count">388</span></a>
+        </div>
+      </div>
+      <p class="close__name" aria-hidden="true">GTA VI PC Race</p>
+    </div>
+    <p class="legal small muted">Русское автообновляемое зеркало проекта <a class="link" href="https://github.com/vuyp/gta6-pc-race" rel="noopener">vuyp/gta6-pc-race</a> (2026). Не связано с Rockstar Games или Take-Two Interactive. <span id="tz-note">Время указано в UTC.</span> <button class="textbtn" type="button" data-tz aria-pressed="false" hidden>Местное время</button> <button class="textbtn textbtn--chip" type="button" data-theme-btn hidden>Тема: авто</button></p>
+  </div>
+</footer>
+</body>
+</html>

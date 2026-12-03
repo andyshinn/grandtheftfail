@@ -53,13 +53,20 @@ export function parseRelative(text: string, now: Date): string | null {
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 /**
- * Absolute dates: ISO, "1 Dec 2026", "December 1, 2026", "Dec 2, 2026, 10:30 PM UTC".
+ * Absolute dates: ISO, "01.12.2026, 17:02", "1 Dec 2026", "December 1, 2026", "Dec 2, 2026, 10:30 PM UTC".
  * A date without a year ("Nov 28") gets the year that puts it closest to `now` without
  * being more than ~2 months in the future.
  */
 export function parseDate(text: string, now: Date): string | null {
   const t = text.replace(/ /g, " ").replace(/\s+/g, " ").trim();
   if (!t) return null;
+  // Day-first numeric dates, as toLocaleString writes them in ru/de/fr ("01.12.2026, 17:02:53"). Read as UTC.
+  const dmy = t.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+  if (dmy) {
+    const [, d, mo, y, hh = "0", mm = "0", ss = "0"] = dmy;
+    const ms = Date.UTC(+y, +mo - 1, +d, +hh, +mm, +ss);
+    return +mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31 ? new Date(ms).toISOString() : null;
+  }
   if (/^\d{4}-\d{2}-\d{2}/.test(t)) {
     const ms = Date.parse(t.length === 10 ? t + "T00:00:00Z" : t);
     return Number.isNaN(ms) ? null : new Date(ms).toISOString();

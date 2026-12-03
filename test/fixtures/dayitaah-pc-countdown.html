@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1" >
+    <meta name="theme-color" content="#09070f" >
+    <meta       name="description"
+      content="Una cuenta regresiva hecha por fans para el 30 de noviembre y GTA VI en PC."
+    >
+    <meta property="og:title" content="GTA VI — Cuenta regresiva para PC" >
+    <meta       property="og:description"
+      content="La cuenta regresiva está en marcha. 30 de noviembre, 00:00 CST."
+    >
+    <meta       property="og:image"
+      content="https://cms-assets.xboxservices.com/assets/0d/59/0d59c81b-b4a9-4256-8f54-d7da377cd99a.jpg?n=GTA-VI_GLP-Page-Hero-1084_1920x1080_01.jpg"
+    >
+    <meta property="og:type" content="website" >
+    <title>GTA VI — Cuenta regresiva para PC</title>
+    <link rel="preconnect" href="https://cms-assets.xboxservices.com" >
+    <link rel="preconnect" href="https://fonts.googleapis.com" >
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+    <link       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css" >
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="hero">
+      <header class="topbar">
+        <a class="wordmark" href="#countdown" aria-label="Inicio de la cuenta regresiva de GTA VI" data-i18n-aria="homeLabel">
+          <span>GT</span><span class="wordmark-accent">A</span><b>VI</b>
+        </a>
+        <div class="header-actions">
+          <div class="date-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            30 NOV · 00:00 CST
+          </div>
+          <div class="lang-switch" role="group" aria-label="Seleccionar idioma" data-i18n-aria="languageLabel">
+            <button type="button" data-language="es" aria-pressed="true">ES</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </header>
+      <section class="countdown-wrap" id="countdown" aria-labelledby="page-title">
+        <p class="eyebrow" data-i18n="eyebrow">LA ESPERA TERMINA EN</p>
+        <h1 id="page-title">
+          <span data-i18n="headline">LANZAMIENTO EN PC</span>
+          <em data-i18n="countdown">CUENTA REGRESIVA</em>
+        </h1>
+        <div class="timer" role="timer" aria-live="polite" aria-label="Tiempo restante" data-i18n-aria="timerLabel">
+          <div class="time-unit">
+            <strong id="days">00</strong>
+            <span data-i18n="days">DÍAS</span>
+          </div>
+          <i aria-hidden="true">:</i>
+          <div class="time-unit">
+            <strong id="hours">00</strong>
+            <span data-i18n="hours">HORAS</span>
+          </div>
+          <i aria-hidden="true">:</i>
+          <div class="time-unit">
+            <strong id="minutes">00</strong>
+            <span data-i18n="minutes">MINUTOS</span>
+          </div>
+          <i aria-hidden="true">:</i>
+          <div class="time-unit seconds-unit">
+            <strong id="seconds">00</strong>
+            <span data-i18n="seconds">SEGUNDOS</span>
+          </div>
+        </div>
+        <div class="reveal" id="reveal" hidden>
+          <p class="reveal-kicker" data-i18n="surprise">SORPRESA</p>
+          <h2><span data-i18n="revealLine1">LA FECHA DE PC</span><br><span data-i18n="revealLine2">SIGUE SIN ANUNCIARSE.</span></h2>
+          <p data-i18n="revealBody">Te comiste el bait. Nos vemos en Los Santos algún día 💀</p>
+        </div>
+        <div class="progress-shell" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="location-note" data-i18n="locationNote">30 DE NOVIEMBRE DE 2026 · HORA DE CIUDAD MADERO</p>
+        <div class="waiter-widget">
+          <button class="waiter-button" id="waiterButton" type="button">
+            <span aria-hidden="true">🔥</span>
+            <span id="waiterButtonText">YO TAMBIÉN LO ESTOY ESPERANDO</span>
+          </button>
+          <p class="waiter-count" id="waiterCount" aria-live="polite">
+            <strong id="waiterTotal">—</strong>
+            <span id="waiterCountText">CARGANDO...</span>
+          </p>
+          <p class="waiter-status" id="waiterStatus" role="status"></p>
+        </div>
+      </section>
+      <a         class="donate-button"
+        href="https://ko-fi.com/dayaah"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Apoya a Dayaah en Ko-fi; se abre en una pestaña nueva" data-i18n-aria="donateLabel"
+      >
+        <span aria-hidden="true">☕</span>
+        <span data-i18n="donate">APOYA EL CONTADOR</span>
+      </a>
+      <footer>
+        <span data-i18n="fanMade">CONTADOR HECHO POR FANS</span>
+        <span aria-hidden="true">·</span>
+        <span data-i18n="disclaimer">FECHA DE PC NO ANUNCIADA OFICIALMENTE</span>
+      </footer>
+    </main>
+  </body>
+</html>

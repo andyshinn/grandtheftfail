@@ -17,7 +17,7 @@ Browser Rendering, and Workers AI as an opt-in fallback extractor.
 
 `GET /api/standings.json` serves the KV payload (5 min cache). Everything else is the SPA from Workers Static Assets.
 
-- **Roster:** `config/watchers.ts` is the source of truth. Set `active: false` to remove a site; it drops out at the next build and is never fetched again.
+- **Roster:** `config/watchers.ts` is the source of truth: the five seed sites plus the batches in `config/roster/tier-*.ts` (recon notes for each site live in its `notes`). Set `active: false` to remove a site; it drops out at the next build and is never fetched again. Tier B (content-site tracker pages) and two sites that point visitors at leaked builds are present but inactive, pending review.
 - **Scoring:** `config/scoring.ts`. **Leader aliases:** `config/leaders.ts`. **Parking/ad/affiliate lists:** `config/lists.ts`.
 - **Public contract:** `src/types/standings.ts`, shared with `web/`.
 - **Page:** `web/` is plain TypeScript + DOM built with Vite, from the Claude Design handoff. `web/src/view.ts` is markup, `web/src/copy.ts` every label and tooltip, `web/src/main.ts` loading, sorting, popovers (anchored on desktop, bottom sheets under 760px) and theme. Set `VITE_STANDINGS_URL` at build time to load the payload from elsewhere; `?mock` forces the placeholder file.
@@ -28,7 +28,7 @@ Browser Rendering, and Workers AI as an opt-in fallback extractor.
 
 ```bash
 npm install
-npm test             # vitest in the Workers runtime, against trimmed fixtures of the real seed sites
+npm test             # vitest in the Workers runtime, against trimmed fixtures of every watcher
 npm run typecheck
 npm run build        # builds the SPA into web/dist
 npm run dev:web      # SPA only, falls back to web/public/standings.mock.json
@@ -43,7 +43,7 @@ Append `?mock` to the page URL to force the mock payload.
 ### Adding a watcher
 
 1. Save the page and trim it: `node scripts/trim-fixture.mjs page.html test/fixtures/<id>.html`.
-2. Add an entry to `config/watchers.ts` with an `extract` block (selectors, `attr`, `regex`, `map`, `parse`).
+2. Add an entry to `config/watchers.ts` (or a `config/roster/` batch) with an `extract` block (selectors, `attr`, `regex`, `map`, `parse`).
 3. Add assertions to `test/extract.test.ts`.
 
 ## Deploy

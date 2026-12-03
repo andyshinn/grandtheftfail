@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA 6 PC Release Checker</title>
+<meta name="description" content="Checks daily whether GTA 6 has a PC release date.">
+<meta name="theme-color" content="#0f1a14">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GTA 6 PC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="rumored">
+<button id="menuBtn" class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar">
+  <span></span><span></span><span></span>
+</button>
+<div id="backdrop"></div>
+<aside id="sidebar" aria-label="Menu">
+  <div class="side-title">GTA 6 PC checker</div>
+  <a class="side-item" id="goNotif" href="#/notifications">
+    <span>Notification settings</span>
+  </a>
+  <div class="acc" id="devAcc">
+    <button class="side-item" id="devToggle" type="button" aria-expanded="false" aria-controls="devBody">
+      <span>Dev control panel</span>
+    </button>
+    <div class="acc-body" id="devBody">
+      <div class="acc-inner">
+        <button id="checkNow" class="pill primary" type="button">Start GTA 6 check workflow</button>
+        <a class="meta" id="forget" href="#" hidden="">Forget the saved key on this device</a>
+      </div>
+    </div>
+  </div>
+</aside>
+<main class="square" aria-live="polite">
+  <div class="label">GTA 6 · PC release</div>
+  <h1 class="headline" id="headline">PC release: June 2027 (rumored)</h1>
+  <div class="count" id="count" hidden=""></div>
+  <span class="badge" id="badge">Rumor</span>
+  <p class="detail" id="detail">Rumored only. Not confirmed by Rockstar or several trusted sites.</p>
+</main>
+<div class="meta" id="meta"><span class="">Last checked 21 h ago</span><br>Changed 21 h ago<br>15/15 news feeds reachable</div>
+<details id="sources">
+  <summary>Where this comes from</summary>
+  <ul id="sourceList"><li><a href="https://www.pcgamer.com/software/ai/valve-cancels-steam-next-fest-planned-for-february-because-of-substantial-increase-in-games-on-the-platform-makes-no-mention-of-where-theyre-all-coming-from/" target="_blank" rel="noopener">Valve cancels Steam Next Fest planned for February because of 'substantial increase in games' on the platform, makes no mention of where they're all coming from</a><small>pcgamer.com · 2026-11-30</small></li></ul>
+</details>
+<button id="reload" class="pill" type="button">Check again</button>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
