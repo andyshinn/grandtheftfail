@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "grandtheftfail",
+  "account_id": "0bddc8c62dd00882bc061416e8be2ce4",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-20",
   "compatibility_flags": ["nodejs_compat"],
@@ -19,11 +20,16 @@
   //  23 4 * * *   daily: rollup, scoring, retention, enqueue profiles
   "triggers": { "crons": ["7 * * * *", "37 * * * *", "23 4 * * *"] },
 
-  // IDs are filled in by `wrangler deploy` (automatic provisioning) or by hand after `wrangler d1 create`.
+  // Resource IDs are not secrets; they only resolve with an API token for this account.
   "d1_databases": [
-    { "binding": "DB", "database_name": "grandtheftfail", "migrations_dir": "migrations" }
+    {
+      "binding": "DB",
+      "database_name": "grandtheftfail",
+      "database_id": "25598d98-8b22-4067-9103-e10a7d0f69d7",
+      "migrations_dir": "migrations"
+    }
   ],
-  "kv_namespaces": [{ "binding": "KV" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "264ab758585d4d95b14d1bfc0545dd22" }],
   "queues": {
     "producers": [{ "binding": "CHECKS", "queue": "grandtheftfail-checks" }],
     "consumers": [

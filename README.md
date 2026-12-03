@@ -48,12 +48,15 @@ Append `?mock` to the page URL to force the mock payload.
 
 ## Deploy
 
-Requires Workers Paid (Browser Rendering, Queues) and a Cloudflare API token with Workers, D1, KV, Queues, Browser Rendering and Workers AI permissions.
+Requires Workers Paid (Browser Rendering, Queues). The D1 database, KV namespace and queue already exist; their IDs are in `wrangler.jsonc`.
+
+**Automatic:** every push to `main` that passes CI applies D1 migrations and deploys (`.github/workflows/ci.yml`, job `deploy`). It needs a `CLOUDFLARE_API_TOKEN` repository secret with Workers Scripts, D1, Workers KV Storage and Queues edit permissions on the account, plus Workers Routes edit on the `grandtheft.fail` zone (for the custom domain). Without the secret the job is skipped.
+
+**By hand:**
 
 ```bash
-npx wrangler deploy                 # provisions D1/KV on first deploy, creates the queue binding
-npx wrangler queues create grandtheftfail-checks   # if it doesn't exist yet
-npm run db:migrate:remote
+npx wrangler d1 migrations apply grandtheftfail --remote
+npm run deploy
 ```
 
 `AI_FALLBACK` is `"off"` by default; set it to `"auto"` to let a site switch to Workers AI after its selectors return nothing three checks in a row.
