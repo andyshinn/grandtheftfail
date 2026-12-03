@@ -25,7 +25,7 @@ describe("tier-b roster", () => {
     for (const w of TIER_B) {
       expect(w.active, w.id).toBe(false);
       expect(w.needs_render, w.id).toBe(false);
-      expect(w.type, w.id).toBe("dedicated");
+      expect(w.type, w.id).toBe("editorial");
       expect(w.notes, w.id).toMatch(/^Tier B \(content site tracker page\)/);
       expect(getWatcher(w.id), w.id).toBe(w);
     }
@@ -44,6 +44,10 @@ describe("tier-b extractors", () => {
     expect(fields.leader_completion_pct).toBeCloseTo(71.4, 1);
     expect(fields.claimed_last_updated_at).toBe("2026-11-28T00:45:00.000Z");
     expect(fields.citations_count).toBe(9);
+    expect(fields.completion_scale).toBe("levels");
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["active", "active", "active", "active", "active", "removed"]);
+    expect(fields.leader_status).toBe("active"); // "Active" tag, although the original Belobug repo is offline (mirror kept)
+    expect(fields.claimed_refresh_minutes).toBe(1440); // "Daily freshness check"
   });
 
   it("leonidapc.wiki: 'Playable FPS: Not yet', VIctory pill, footer date", () => {
@@ -56,6 +60,9 @@ describe("tier-b extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-11-27T00:00:00.000Z");
     expect(fields.citations_count).toBe(2);
     expect(fields.top_source).toMatch(/^github\.com\//);
+    expect(fields.completion_scale).toBe("none");
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBe(1440); // "Verified daily against ..."
   });
 
   it("victorygta6.wiki (PortWatch VI explainer): first ladder row, no status", () => {
@@ -66,6 +73,9 @@ describe("tier-b extractors", () => {
     expect(fields.leader_completion_pct).toBeNull();
     expect(fields.claimed_last_updated_at).toBe("2026-11-27T00:00:00.000Z");
     expect(fields.citations_count).toBe(6);
+    expect(fields.completion_scale).toBe("none");
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBeNull(); // "Every 3 hours" is PortWatch's scout, not this page
   });
 
   it("gtaleonida.net: 'playable port today? No.', last verified Dec 2", () => {
@@ -76,6 +86,9 @@ describe("tier-b extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T00:00:00.000Z");
     expect(fields.citations_count).toBe(11);
     expect(fields.top_source).toBe("videocardz.com");
+    expect(fields.completion_scale).toBeNull();
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBeNull();
   });
 
   it("gta6realmap.com: second-hand PortWatch VI percentages", () => {
@@ -91,6 +104,10 @@ describe("tier-b extractors", () => {
     expect(fields.port_leader).toBe("Belobug");
     expect(fields.leader_completion_pct).toBe(77.4);
     expect(fields.claimed_last_updated_at).toBe("2026-11-29T00:00:00.000Z");
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["active", "active", "removed", "dmca"]);
+    expect(fields.leader_status).toBe("active");
+    expect(fields.claimed_refresh_minutes).toBeNull();
   });
 
   it("tech.ufdmedia.com: 10-stage cards, 'Parts playable' -> unknown, furthest-five leader", () => {
@@ -105,6 +122,10 @@ describe("tier-b extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T18:20:24.824Z");
     expect(fields.citations_count).toBe(4);
     expect(fields.top_source).toBe("reddit.com/r/pcmasterrace");
+    expect(fields.completion_scale).toBe("levels");
+    expect(fields.contenders?.slice(0, 7).map((c) => c.status)).toEqual(["dmca", "active", "dmca", "dmca", "active", "dmca", "removed"]);
+    expect(fields.leader_status).toBe("dmca"); // its own furthest-along pick is "Disabled after a legal notice"
+    expect(fields.claimed_refresh_minutes).toBe(180); // "We check every project on this page every 3 hours"
   });
 
   it("togame.io: public-build pill, borrowed ~79%", () => {
@@ -114,5 +135,8 @@ describe("tier-b extractors", () => {
     expect(fields.port_leader).toBe("ScarlettPort");
     expect(fields.leader_completion_pct).toBe(79);
     expect(fields.claimed_last_updated_at).toBe("2026-11-30T00:00:00.000Z");
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBe("active"); // "ScarlettPort public build out"
+    expect(fields.claimed_refresh_minutes).toBeNull();
   });
 });

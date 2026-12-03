@@ -148,7 +148,7 @@ const asString = (v: Value): string | null => (v == null ? null : String(v));
 /** Applied to leader/contender status text when the spec has no `map` of its own. First match wins. */
 export const DEFAULT_STATUS_MAP: Record<string, string> = {
   "dmca|takedown|taken down|cease": "dmca",
-  "removed|deleted|unavailable|not reachable|unreachable|disabled|archived|private|gone|404|dead": "removed",
+  "removed|deleted|unavailable|not reachable|unreachable|offline|disabled|archived|private|gone|404|dead": "removed",
   "active|live|online|available|public|up\\b|alive": "active",
 };
 

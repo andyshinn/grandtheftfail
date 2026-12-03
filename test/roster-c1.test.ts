@@ -30,6 +30,10 @@ describe("roster tier-c1 extractors", () => {
     expect(fields.contenders?.find((c) => c.name === "XCL")?.pct).toBe(62);
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T17:31:46.000Z");
     expect(fields.citations_count).toBe(6);
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBe("dmca"); // its own #1 carries a DMCA badge
+    expect(fields.contenders?.slice(0, 5).map((c) => c.status)).toEqual(["dmca", "dmca", "removed", "active", "removed"]);
+    expect(fields.claimed_refresh_minutes).toBe(60); // "Updated every hour with GitHub Actions."
     expect(errors).toEqual([]);
   });
 
@@ -42,6 +46,9 @@ describe("roster tier-c1 extractors", () => {
     expect(fields.port_leader).toBe("VIctory");
     expect(fields.leader_completion_pct).toBe(46.2);
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T18:08:00.000Z");
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBe("removed"); // "Repository unreachable (HTTP 451): taken down, made private or renamed."
+    expect(fields.claimed_refresh_minutes).toBe(15);
     expect(errors).toEqual([]);
   });
 
@@ -50,6 +57,9 @@ describe("roster tier-c1 extractors", () => {
     expect(fields.port_leader).toBe("Xbox2Windows");
     expect(fields.leader_completion_pct).toBeNull();
     expect(fields.port_status).toBeNull();
+    expect(fields.completion_scale).toBe("none");
+    expect(fields.leader_status).toBe("active");
+    expect(fields.claimed_refresh_minutes).toBe(10); // "this checks every 10 minutes" (without a token)
     expect(errors).toEqual([]);
   });
 
@@ -57,6 +67,9 @@ describe("roster tier-c1 extractors", () => {
     const { fields, errors } = run("dayitaah-pc-countdown", dayitaah);
     expect(fields.port_status).toBe("no");
     expect(fields.predicted_dates).toEqual(["2026-11-30"]);
+    expect(fields.completion_scale).toBeNull();
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
   });
 
@@ -64,6 +77,9 @@ describe("roster tier-c1 extractors", () => {
     const { fields, errors } = run("gta6-pc-jeongharim-dev", jeongharim);
     expect(fields.day_counter).toBe(14);
     expect(fields.claimed_start_date).toBe("2026-11-18T15:00:00.000Z"); // 19 Nov 00:00 KST
+    expect(fields.completion_scale).toBeNull();
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
   });
 
@@ -76,6 +92,10 @@ describe("roster tier-c1 extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T23:10:00.000Z");
     expect(fields.citations_count).toBe(6);
     expect(fields.top_source).toBe("portwatch-vi.xyz");
+    expect(getWatcher("jashd9528-pc-repos")?.type).toBe("mirror");
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull(); // Lab rows carry no takedown status
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
   });
 
@@ -86,6 +106,9 @@ describe("roster tier-c1 extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T03:08:00.000Z");
     expect(fields.citations_count).toBe(1);
     expect(fields.top_source).toBe("pcgamer.com");
+    expect(fields.completion_scale).toBeNull();
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBe(1440); // meta description: "Checks daily ..."
     expect(errors).toEqual([]);
   });
 });
