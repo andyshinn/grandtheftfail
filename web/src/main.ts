@@ -103,7 +103,7 @@ function render() {
   if (!data) return;
   const scrollY = window.scrollY;
   hideTip();
-  app.innerHTML = `${header(data, view)}${ticker(data)}<main class="main">${desk(data)}${standings(data, view)}${leaders(data)}</main>${footer(view)}`;
+  app.innerHTML = `${header(data, view)}${ticker(data)}<main class="main">${desk(data)}${standings(data, view)}${leaders(data)}</main>${footer()}`;
   window.scrollTo(0, scrollY);
 }
 

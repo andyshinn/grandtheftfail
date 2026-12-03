@@ -229,17 +229,13 @@ export function leaders(d: Standings): string {
 
 // ---------- footer ----------
 
-export function footer(v: ViewState): string {
+export function footer(): string {
   return `<footer class="foot"><div class="foot-in">
   <span class="foot-lead">grandtheft.fail tracks the trackers, not the port. For the port, ask any of the sites above. They will say NO.</span>
   <span class="foot-half">Methodology: metrics only (status, timing, sizes, counts). No copies of any page are stored. Sites that disallow us in robots.txt are not fetched.</span>
-  <span class="foot-half">Run one of these sites and want out? Write to [REMOVAL CONTACT] and the club is delisted. No relegation ceremony.</span>
   <button type="button" class="tip-btn foot-rules" data-open="rules">Rules</button>
-  <span class="foot-full">${
-    v.usingMock
-      ? "All figures on this page are placeholder values. "
-      : "Figures come from automated hourly checks. Claims made by the sites are reported as claimed. "
-  }Not affiliated with any game publisher or with the sites listed.</span>
+  <a class="foot-src" href="https://github.com/andyshinn/grandtheftfail" target="_blank" rel="noopener">Source on GitHub</a>
+  <span class="foot-full">Figures come from automated hourly checks. Claims made by the sites are reported as claimed. Not affiliated with any game publisher or with the sites listed.</span>
 </div></footer>`;
 }
 
