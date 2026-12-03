@@ -5,7 +5,7 @@ import { fetchCheck, type FetchResult } from "./fetchCheck.ts";
 import { isParked } from "./parked.ts";
 import { robotsAllowedCached } from "./robots.ts";
 import { browserRenderer, type Renderer } from "./render.ts";
-import { extractFields, requiredMissing, type Extracted } from "./extract.ts";
+import { EMPTY_EXTRACTED, extractFields, requiredMissing, type Extracted } from "./extract.ts";
 import { aiExtract, DEFAULT_AI_MODEL } from "./aiExtract.ts";
 import { normalizedTextOf, parseHtml, sha256Hex } from "../lib/html.ts";
 import { copy, displayDomain, insertEvents, type LeagueEvent } from "../build/events.ts";
@@ -30,6 +30,7 @@ interface PrevExtraction {
   port_status: string | null;
   port_leader: string | null;
   leader_completion_pct: number | null;
+  leader_status: string | null;
   predicted_dates_json: string | null;
 }
 
@@ -124,7 +125,7 @@ export async function runCheck(env: Env, w: WatcherConfig, deps: CheckDeps = {})
       try {
         const run = deps.ai ?? ((t: string) => aiExtract(env.AI!, env.AI_MODEL || DEFAULT_AI_MODEL, t));
         const ai = await run(normalizedForAi(doc));
-        fields = { ...ai, citations_count: fields.citations_count, top_source: fields.top_source };
+        fields = { ...EMPTY_EXTRACTED, ...ai, citations_count: fields.citations_count, top_source: fields.top_source };
         method = "ai";
       } catch (e) {
         errors.push(`ai: ${(e as Error).message}`);
@@ -138,7 +139,7 @@ export async function runCheck(env: Env, w: WatcherConfig, deps: CheckDeps = {})
   let prevExtraction: PrevExtraction | null = null;
   if (ok) {
     const prevOk = await env.DB.prepare(
-      "SELECT c.content_hash, c.rendered, e.port_status, e.port_leader, e.leader_completion_pct, e.predicted_dates_json FROM checks c LEFT JOIN extractions e ON e.check_id = c.id WHERE c.watcher_id = ? AND c.ok = 1 ORDER BY c.checked_at DESC, c.id DESC LIMIT 1",
+      "SELECT c.content_hash, c.rendered, e.port_status, e.port_leader, e.leader_completion_pct, e.leader_status, e.predicted_dates_json FROM checks c LEFT JOIN extractions e ON e.check_id = c.id WHERE c.watcher_id = ? AND c.ok = 1 ORDER BY c.checked_at DESC, c.id DESC LIMIT 1",
     )
       .bind(w.id)
       .first<PrevExtraction & { content_hash: string | null; rendered: number }>();
@@ -165,9 +166,9 @@ export async function runCheck(env: Env, w: WatcherConfig, deps: CheckDeps = {})
   if (fields) {
     await env.DB.prepare(
       `INSERT INTO extractions (check_id, watcher_id, checked_at, port_status, port_leader, port_leader_raw, leader_completion_pct,
-        leader_completion_raw, contenders_json, day_counter, claimed_start_date, claimed_last_updated_at, predicted_dates_json, citations_count, top_source,
-        claimed_visitors, extraction_method, extraction_errors_json)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        leader_completion_raw, completion_scale, leader_status, claimed_refresh_minutes, contenders_json, day_counter, claimed_start_date,
+        claimed_last_updated_at, predicted_dates_json, citations_count, top_source, claimed_visitors, extraction_method, extraction_errors_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
       .bind(
         checkId,
@@ -178,6 +179,9 @@ export async function runCheck(env: Env, w: WatcherConfig, deps: CheckDeps = {})
         fields.port_leader_raw,
         fields.leader_completion_pct,
         fields.leader_completion_raw,
+        fields.completion_scale,
+        fields.leader_status,
+        fields.claimed_refresh_minutes,
         fields.contenders ? JSON.stringify(fields.contenders) : null,
         fields.day_counter,
         fields.claimed_start_date,
@@ -219,6 +223,22 @@ export async function runCheck(env: Env, w: WatcherConfig, deps: CheckDeps = {})
         text: copy.leader_change(site, fields.port_leader, prevExtraction.port_leader),
       });
     }
+    // Same leader, newly marked gone on the watcher's own page (not on first sight: that's not news).
+    const gone = (s: string | null) => s === "dmca" || s === "removed";
+    if (
+      fields.port_leader &&
+      prevExtraction.port_leader === fields.port_leader &&
+      gone(fields.leader_status) &&
+      prevExtraction.leader_status === "active"
+    ) {
+      events.push({
+        watcher_id: w.id,
+        at,
+        kind: "leader_dmca",
+        data: { leader: fields.port_leader, status: fields.leader_status },
+        text: copy.leader_dmca(site, fields.port_leader, fields.leader_status as "dmca" | "removed"),
+      });
+    }
   }
   await insertEvents(env.DB, events);
 
@@ -239,6 +259,8 @@ export function valuesChanged(prev: PrevExtraction, cur: Extracted | null): bool
     return false; // nothing to compare against
   if ((prev.port_status ?? null) !== (cur.port_status ?? null)) return true;
   if ((prev.port_leader ?? null) !== (cur.port_leader ?? null)) return true;
+  // Rows from before leader_status existed are null: only a known status changing counts.
+  if (prev.leader_status != null && prev.leader_status !== (cur.leader_status ?? null)) return true;
   const a = prev.leader_completion_pct;
   const b = cur.leader_completion_pct;
   if ((a == null) !== (b == null) || (a != null && b != null && Math.abs(a - b) >= 0.1)) return true;

@@ -14,6 +14,8 @@ const SCHEMA = {
     port_status: { type: "string", enum: ["no", "yes", "unknown"] },
     port_leader: { type: ["string", "null"] },
     leader_completion_pct: { type: ["number", "null"] },
+    leader_status: { type: ["string", "null"], enum: ["active", "dmca", "removed", null] },
+    claimed_refresh_minutes: { type: ["integer", "null"] },
     contenders: {
       type: "array",
       items: { type: "object", properties: { name: { type: "string" }, pct: { type: ["number", "null"] } }, required: ["name"] },
@@ -32,6 +34,8 @@ Return JSON only. Fields:
 - port_status: "no" if the site says the game does not run on PC yet / no public or official build, "yes" if it says it does, else "unknown".
 - port_leader: the project the site ranks first (highest % or furthest stage), or null.
 - leader_completion_pct: that project's completion percentage as a number 0-100, or null. Convert "stage 6 of 7" to 85.7.
+- leader_status: "dmca" if the page marks that project as DMCA'd or taken down, "removed" if it marks it deleted/unavailable/private, "active" if it shows it as live, else null.
+- claimed_refresh_minutes: how often the page says it refreshes or is checked ("every 3 minutes" = 3, "every 3 hours" = 180), or null.
 - contenders: up to 20 ranked projects with their percentages.
 - day_counter: a "day N" counter the site shows, or null.
 - claimed_start_date / claimed_last_updated_at: ISO 8601 dates the page claims, or null.
@@ -76,6 +80,9 @@ export function coerceAi(r: Record<string, unknown>): Extracted {
     port_leader: normalizeLeader(leaderRaw),
     leader_completion_pct: pct != null && pct >= 0 && pct <= 100 ? pct : null,
     leader_completion_raw: null,
+    completion_scale: pct != null && pct >= 0 && pct <= 100 ? "pct" : null,
+    leader_status: r.leader_status === "active" || r.leader_status === "dmca" || r.leader_status === "removed" ? r.leader_status : null,
+    claimed_refresh_minutes: num(r.claimed_refresh_minutes) != null && num(r.claimed_refresh_minutes)! > 0 ? Math.round(num(r.claimed_refresh_minutes)!) : null,
     contenders: contenders?.length ? contenders : null,
     day_counter: num(r.day_counter),
     claimed_start_date: date(r.claimed_start_date),

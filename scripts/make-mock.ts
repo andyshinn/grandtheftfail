@@ -6,6 +6,7 @@ import { writeFileSync } from "node:fs";
 import type { FormPip, Standings, Watcher, WatcherHistoryDay } from "../src/types/standings.ts";
 import { freshnessGrade, rank, score } from "../src/build/scoring.ts";
 import { consensus, leaders, withBlurbs } from "../src/build/standings.ts";
+import { inferScale } from "../src/check/extract.ts";
 import { rulebook } from "../config/scoring.ts";
 
 const NOW = new Date("2026-12-02T22:37:00Z");
@@ -37,7 +38,8 @@ const specs: Spec[] = [
   {
     w: {
       id: "gta6pcporttracker", name: "GTA 6 PC Port Tracker", url: "https://gta6pcporttracker.net/", type: "dedicated", team_color: "#2f80ed",
-      port_status: "no", claimed_last_updated_at: "2026-12-02T00:00:00.000Z", citations_count: 38, top_source: "web.archive.org",
+      port_status: "no", port_leader: "CGBJ", port_leader_raw: "CGBJ (cool_fox)", completion_scale: "none", leader_status: "active",
+      claimed_last_updated_at: "2026-12-02T00:00:00.000Z", citations_count: 38, top_source: "web.archive.org",
       page_weight_mb: 0.09, request_count: 2, js_kb: 44, frameworks: [], ads_count: 0, donation_links: 0, affiliate_links: 0,
       registrar: "Porkbun LLC", tld: ".net", host: "Cloudflare", cert_issuer: "Google Trust Services", domain_age_days: 19,
     },
@@ -57,6 +59,7 @@ const specs: Spec[] = [
     w: {
       id: "portwatch-vi-xyz", name: "PortWatch VI", url: "https://portwatch-vi.xyz/", type: "dedicated", team_color: "#f2994a",
       port_status: "unknown", port_leader: "VIctory-xmem", port_leader_raw: "VIctory-xmem", claimed_last_updated_at: "2026-12-02T20:09:05.000Z",
+      leader_status: "active", claimed_refresh_minutes: 180,
       citations_count: 24, top_source: "news.google.com", page_weight_mb: 2.72, request_count: 42, js_kb: 179,
       frameworks: [], ads_count: 0, donation_links: 0, affiliate_links: 2, registrar: "Spaceship, Inc.", tld: ".xyz", host: "Cloudflare",
       cert_issuer: "Google Trust Services", domain_age_days: 14, claimed_visitors: 2072,
@@ -67,6 +70,7 @@ const specs: Spec[] = [
     w: {
       id: "portwatchvi-blog", name: "PortWatch VI (.blog)", url: "https://portwatchvi.blog/", type: "dedicated", team_color: "#9b51e0",
       port_status: "no", port_leader: "Kelvaroq", port_leader_raw: "Kelvaroq", claimed_last_updated_at: "2026-12-02T22:30:43.743Z",
+      claimed_refresh_minutes: 3,
       citations_count: 9, top_source: "github.com/stellarr-studio", page_weight_mb: 0.89, request_count: 26, js_kb: 502,
       frameworks: ["Next.js"], ads_count: 1, donation_links: 0, affiliate_links: 0, registrar: "NameSilo, LLC", tld: ".blog", host: "Cloudflare",
       cert_issuer: "Google Trust Services", domain_age_days: 9,
@@ -77,6 +81,7 @@ const specs: Spec[] = [
     w: {
       id: "portwatch-online", name: "PortWatch VI (.online)", url: "https://portwatch.online/", type: "dedicated", team_color: "#27ae60",
       port_status: "no", port_leader: "VIctory-NVIDIA", port_leader_raw: "VIctory-NVIDIA", claimed_last_updated_at: "2026-11-28T00:00:00.000Z",
+      leader_status: "dmca",
       citations_count: 30, top_source: "github.com/Marvisak", page_weight_mb: 0.22, request_count: 2, js_kb: 0, frameworks: ["WordPress"],
       ads_count: 0, donation_links: 1, affiliate_links: 0, registrar: "Hostinger Operations, UAB", tld: ".online", host: "Cloudflare",
       cert_issuer: "Let's Encrypt", domain_age_days: 11,
@@ -107,8 +112,9 @@ const specs: Spec[] = [
   },
   {
     w: {
-      id: "portwatch-vi-pages", name: "PortWatch VI Mirror", url: "https://portwatch-vi-mirror.pages.dev/", type: "dedicated", team_color: "#56ccf2",
+      id: "portwatch-vi-pages", name: "PortWatch VI Mirror", url: "https://portwatch-vi-mirror.pages.dev/", type: "mirror", team_color: "#56ccf2",
       port_status: "no", port_leader: "VIctory-xmem", port_leader_raw: "VIctory xmem", claimed_last_updated_at: "2026-12-02T22:00:00.000Z",
+      leader_status: "dmca", claimed_refresh_minutes: 15,
       citations_count: 24, top_source: "news.google.com", page_weight_mb: 2.68, request_count: 40, js_kb: 177, frameworks: [],
       ads_count: 0, donation_links: 0, affiliate_links: 0, registrar: null, tld: ".dev", host: "Cloudflare", cert_issuer: "Google Trust Services",
       domain_age_days: 6,
@@ -119,6 +125,7 @@ const specs: Spec[] = [
     w: {
       id: "portwatch6-gh", name: "portwatch6", url: "https://portwatch6.github.io/watch/", type: "github", team_color: "#bdbdbd",
       port_status: "no", port_leader: "Leonida", port_leader_raw: "LEONIDA", claimed_last_updated_at: "2026-11-21T12:00:00.000Z",
+      leader_status: "removed",
       citations_count: 3, top_source: "x.com/LeonidaPort", page_weight_mb: 0.04, request_count: 3, js_kb: 6, frameworks: ["Jekyll"],
       ads_count: 0, donation_links: 0, affiliate_links: 0, registrar: "GitHub (Microsoft)", tld: ".io", host: "GitHub Pages",
       cert_issuer: "Let's Encrypt", domain_age_days: 13, github: { stars: 7, forks: 1, pushed_at: "2026-11-21T12:04:00Z", commits_30d: 5 },
@@ -224,6 +231,11 @@ const drafts = specs.map((s) => {
     port_leader_raw: null,
     leader_completion_pct: s.pct ? h[h.length - 1].completion_pct : null,
     leader_completion_raw: s.pct ? RAW_SCALE[s.w.id] ?? `${h[h.length - 1].completion_pct}%` : null,
+    completion_scale: s.pct ? inferScale(RAW_SCALE[s.w.id] ?? "%") : null,
+    leader_status: null,
+    claimed_refresh_minutes: null,
+    // Watched minutes in the 30-day window per real change, as computeLeague does.
+    real_change_interval_minutes: s.changes30 > 0 ? Math.round((Math.min(s.days, 30) * 1440) / s.changes30) : null,
     predicted_dates: [],
     missed_predictions: missed,
     citations_count: null,
@@ -250,6 +262,7 @@ const drafts = specs.map((s) => {
   if (s.w.id === "vuyp-race") {
     w.leader_completion_pct = 100;
     w.leader_completion_raw = "Stage 7 of 7";
+    w.completion_scale = "levels";
   }
   return w;
 });
@@ -265,6 +278,7 @@ const watchers: Watcher[] = withBlurbs(ranked, families, NOW);
 
 const ticker: Standings["ticker"] = [
   { at: "2026-12-02T22:30:00Z", watcher_id: "portwatchvi-blog", kind: "stale_claim", text: "portwatchvi.blog claims 'checked 7 min ago'. Page unchanged since November 23." },
+  { at: "2026-12-02T22:20:00Z", watcher_id: "portwatch-vi-pages", kind: "leader_dmca", text: "portwatch-vi-mirror.pages.dev reports its own leader, VIctory-xmem, has been DMCA'd. VIctory-xmem remains top of portwatch-vi-mirror.pages.dev's table." },
   { at: "2026-12-02T22:12:00Z", watcher_id: "portwatch-vi-xyz", kind: "pct_change", text: "portwatch-vi.xyz moves the PC port from 74% to 77%." },
   { at: "2026-12-02T21:09:00Z", watcher_id: "leonida-port-watch", kind: "went_down", text: "leonida-port.watch leaves the field (DNS). Medical staff are on the way." },
   { at: "2026-12-02T20:07:00Z", watcher_id: "gta6pcporttracker", kind: "real_change", text: "gta6pcporttracker.net actually updated. Analysts are stunned." },

@@ -8,6 +8,7 @@ export type EventKind =
   | "pct_change"
   | "pct_regression"
   | "leader_change"
+  | "leader_dmca"
   | "prediction_missed"
   | "milestone"
   | "stale_claim"
@@ -76,6 +77,10 @@ export const copy = {
   pct_regression: (site: string, from: number, to: number) => `${site} goes backwards: ${fmtPct(from)} → ${fmtPct(to)}.`,
   leader_change: (site: string, leader: string, previous: string | null) =>
     previous ? `${site} names a new leader: ${leader}, replacing ${previous}.` : `${site} names a new leader: ${leader}.`,
+  leader_dmca: (site: string, leader: string, status: "dmca" | "removed") =>
+    status === "dmca"
+      ? `${site} reports its own leader, ${leader}, has been DMCA'd. ${leader} remains top of ${site}'s table.`
+      : `${site} lists its leader, ${leader}, as removed. The ranking stands. Nobody has told the ranking.`,
   // There is no endgame, so every date that passes is a miss: the record is always 0 for N.
   prediction_missed: (site: string, date: string, misses: number) =>
     `Another prediction expires (${date}). ${site} is now 0 for ${misses}.`,

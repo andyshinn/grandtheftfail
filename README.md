@@ -43,7 +43,11 @@ Append `?mock` to the page URL to force the mock payload.
 ### Adding a watcher
 
 1. Save the page and trim it: `node scripts/trim-fixture.mjs page.html test/fixtures/<id>.html`.
-2. Add an entry to `config/watchers.ts` (or a `config/roster/` batch) with an `extract` block (selectors, `attr`, `regex`, `map`, `parse`).
+2. Add an entry to `config/watchers.ts` (or a `config/roster/` batch) with an `extract` block (selectors, `attr`, `regex`, `map`, `parse`, `fallback`).
+   Besides status, leader and %, a site can declare `completion_scale` (`"none"` if it names projects but publishes no figure; otherwise inferred
+   from the wording), `leader_status` or `contenders.status` (whether the site itself marks its leader DMCA'd or removed), and
+   `claimed_refresh_minutes` (the cadence it advertises, parsed with `parse: "minutes"`). Use `type: "mirror"` for copies of another tracker
+   and `"editorial"` for tracker pages on content sites.
 3. Add assertions to `test/extract.test.ts`.
 
 ## Deploy

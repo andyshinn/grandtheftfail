@@ -101,3 +101,29 @@ export function parseDate(text: string, now: Date): string | null {
   if (!Number.isNaN(ms) && hasYear) return new Date(ms).toISOString();
   return null;
 }
+
+const UNIT_MINUTES: [RegExp, number][] = [
+  [/^s(ec(ond)?s?)?$/, 1 / 60],
+  [/^m(in(ute)?s?)?$/, 1],
+  [/^h(ours?|rs?)?$/, 60],
+  [/^d(ays?)?$/, 1440],
+  [/^w(eeks?|ks?)?$/, 10080],
+];
+
+/**
+ * A claimed refresh cadence in minutes: "every 3 minutes" -> 3, "3-hour scout" -> 180, "every 6h" -> 360,
+ * "refreshes hourly" -> 60, "24-hour update" -> 1440, "every 30 seconds" -> 1 (rounded, at least 1).
+ */
+export function parseMinutes(text: string): number | null {
+  const s = text.toLowerCase().replace(/ /g, " ");
+  const m = s.match(/(\d+(?:\.\d+)?)\s*-?\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|wks?|w)\b/);
+  if (m) {
+    const unit = UNIT_MINUTES.find(([re]) => re.test(m[2]));
+    if (unit) return Math.max(1, Math.round(Number(m[1]) * unit[1]));
+  }
+  if (/\bevery (a |one )?minute\b/.test(s)) return 1;
+  if (/\b(hourly|every (an |one )?hour)\b/.test(s)) return 60;
+  if (/\b(daily|every day|once a day|nightly)\b/.test(s)) return 1440;
+  if (/\b(weekly|every week)\b/.test(s)) return 10080;
+  return null;
+}

@@ -1,12 +1,17 @@
 // The public contract: GET /api/standings.json.
 // Built hourly (:37) into KV and shared with web/. This is the only payload the SPA loads.
 
-export type WatcherKind = "dedicated" | "github" | "countdown";
+import type { CompletionScale } from "./config.ts";
+export type { CompletionScale };
+
+export type WatcherKind = "dedicated" | "github" | "countdown" | "mirror" | "editorial";
 export type WatcherStatus = "up" | "down" | "parked" | "opted_out";
 export type ActivityLabel = "active" | "abandoned" | "down" | "parked" | "opted_out";
 export type FormPip = "updated" | "stale" | "down";
 export type FreshnessGrade = "A" | "B" | "C" | "D" | "F";
 export type PortStatus = "no" | "yes" | "unknown";
+/** The leader project's status as the watcher itself shows it. */
+export type LeaderStatus = "active" | "dmca" | "removed";
 
 export type LeaderKey =
   | "longest_no_streak"
@@ -15,7 +20,8 @@ export type LeaderKey =
   | "most_monetized"
   | "most_copied_template"
   | "most_wrong"
-  | "highest_claimed_viewers";
+  | "highest_claimed_viewers"
+  | "refresh_overclaim";
 
 export interface Standings {
   generated_at: string; // ISO
@@ -29,6 +35,9 @@ export interface Standings {
     reporting_count: number; // watchers with a non-null %
     consensus_start_date: string | null; // median of the watchers' claimed "waiting began" dates
     consensus_history: (number | null)[]; // 90 daily means of completion %, oldest first, ending today
+    leader_gone_count: number; // up watchers whose own leader is marked DMCA'd or removed on their own page
+    naming_count: number; // up watchers that name a leader at all
+    declined_count: number; // up watchers whose completion scale is "none"
   };
   census: {
     total: number;
@@ -100,6 +109,10 @@ export interface Watcher {
   port_leader_raw: string | null;
   leader_completion_pct: number | null; // normalized 0-100
   leader_completion_raw: string | null; // the site's own wording: "77.4%", "4.5/6", "Stage 3 of 7"
+  completion_scale: CompletionScale | null; // "none": declines to publish a figure
+  leader_status: LeaderStatus | null; // as the watcher shows it
+  claimed_refresh_minutes: number | null; // the cadence the site advertises
+  real_change_interval_minutes: number | null; // observed: watch time / real changes (null if never seen to change)
   predicted_dates: string[];
   missed_predictions: number;
   citations_count: number | null;

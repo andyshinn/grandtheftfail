@@ -4,14 +4,20 @@
 import type { Watcher } from "../../src/types/standings.ts";
 
 export const STATUS_LABEL: Record<Watcher["status"], string> = { up: "Up", down: "Down", parked: "Parked", opted_out: "Opted out" };
-export const TYPE_LABEL: Record<Watcher["type"], string> = { dedicated: "Dedicated", github: "GitHub", countdown: "Countdown" };
+export const TYPE_LABEL: Record<Watcher["type"], string> = {
+  dedicated: "Dedicated",
+  github: "GitHub",
+  countdown: "Countdown",
+  mirror: "Mirror",
+  editorial: "Editorial",
+};
 
 /** Standings column headers: label and definition. */
 export const COLUMNS = {
   rank: ["#", "Rank: position in the league table. There is no trophy."],
   chg: ["+/−", "Change: places gained or lost since yesterday’s final standings."],
   name: ["Watcher", "Watcher: a site that exists to tell you the port is not out."],
-  type: ["Type", "Type: Dedicated (own domain), GitHub (a Pages project) or Countdown (a clock and little else)."],
+  type: ["Type", "Type: Dedicated (own domain), GitHub (a Pages project), Countdown (a clock and little else), Mirror (a copy of another tracker) or Editorial (a tracker page on a content site)."],
   status: ["Status", "Status: up, down, parked (the domain now sells itself) or opted out (asked us not to look)."],
   points: ["Pts", "Points: composite score out of 100. Formula is in the Rules. Formula is a draft."],
   uptime: ["Uptime", "Uptime: share of hourly checks, last 90 days, where the site answered."],
@@ -26,6 +32,8 @@ export const DESK_TIPS = {
   consensus: "Consensus completion: the mean of every watcher’s claimed completion % for its own port leader. Different leaders, same average.",
   leader: "Most-named leader: the port project the most watchers currently call the front-runner.",
   spread: "The spread: lowest and highest completion % currently claimed by any watcher.",
+  gone: "Leader gone: the watcher's own page marks its leader as DMCA'd or removed, and still ranks it first.",
+  declined: "Declined to comment: names projects, publishes no completion figure. Left out of the average.",
 };
 
 export const FACT_TIPS = {
@@ -44,6 +52,7 @@ export const STAT_TIPS = {
   streak: "NO streak: consecutive days the site has correctly reported that the port is not out.",
   counter: "Day counter: the number on their clock, and the date they count from. Clubs disagree on when waiting began.",
   leader: "Port leader: the project this watcher says is furthest along, and how complete it says that project is.",
+  refresh: "Refresh claim: how often the site says it refreshes, against how often its content has really changed in the last 30 days.",
   preds: "Predictions: port dates the watcher has published. A date that passes is recorded as missed.",
   cites: "Citations: rumors and sources linked on the page. Counted, not read.",
   top: "Top source: the source cited most often.",
@@ -63,6 +72,7 @@ export const LEADER_TIPS: Record<string, string> = {
   most_copied_template: "Lineage: watchers grouped by shared HTML/CSS fingerprint. The oldest domain is treated as the original.",
   most_wrong: "Missed prediction: a port date published by the watcher that then went by.",
   highest_claimed_viewers: "Claimed visitors: the number on the site’s own counter. Taken at its word.",
+  refresh_overclaim: "Refresh overclaim: how many times slower the content really changes than the refresh the site advertises.",
 };
 
 export const WEIGHT_LABEL: Record<string, string> = {
@@ -85,6 +95,7 @@ const TAGS = {
   stale: ["STALE", "#F5C445"],
   parked: ["PARKED", "#B5AEC8"],
   optout: ["OPTED OUT", "#B5AEC8"],
+  dmca: ["DMCA", "#FF7A93"],
 } as const;
 
 const KIND_TAG: Record<string, keyof typeof TAGS> = {
@@ -93,6 +104,7 @@ const KIND_TAG: Record<string, keyof typeof TAGS> = {
   parked: "parked",
   real_change: "changed",
   leader_change: "changed",
+  leader_dmca: "dmca",
   roster_change: "changed",
   pct_change: "moved",
   pct_regression: "moved",

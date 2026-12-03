@@ -20,6 +20,12 @@ const days = (x: number) => (Math.round(x) === 1 ? "1 day" : `${n(x)} days`);
 const NUM_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const word = (x: number) => NUM_WORDS[x] ?? n(x);
 
+function mins(x: number): string {
+  if (x < 90) return `${Math.round(x)} min`;
+  if (x < 48 * 60) return `${Math.round(x / 60)} hours`;
+  return days(x / 1440);
+}
+
 function since(iso: string | null, now: Date): string {
   if (!iso) return "a while";
   const h = (now.getTime() - Date.parse(iso)) / 3_600_000;
@@ -43,8 +49,14 @@ export function blurb(w: BlurbInput, ctx: BlurbContext): string {
     return `Claims an update ${since(w.claimed_last_updated_at, ctx.now)} ago. The page has not really changed in ${days(real)}. The clock on it is, to be fair, still running.`;
   if (w.port_status === "yes")
     return `Currently reports YES${w.port_leader ? `, on behalf of ${w.port_leader}` : ""}. The rest of the league says NO, and the league has asked for the paperwork.`;
+  if ((w.leader_status === "dmca" || w.leader_status === "removed") && w.port_leader)
+    return w.leader_status === "dmca"
+      ? `Still names ${w.port_leader} as the leader, a project its own page marks as DMCA'd. Loyalty is not scored, but it is noted.`
+      : `Still names ${w.port_leader} as the leader, a project its own page lists as removed. The table has not been told.`;
   if (w.rank === 1 && (w.no_streak_days ?? 0) > 0)
     return `Top of the table. Has said NO for ${days(w.no_streak_days!)} running and shows no sign of fatigue.`;
+  if (w.claimed_refresh_minutes && w.real_change_interval_minutes && w.real_change_interval_minutes / w.claimed_refresh_minutes >= 20)
+    return `Advertises a refresh every ${mins(w.claimed_refresh_minutes)}. The content actually changes about every ${mins(w.real_change_interval_minutes)}. The refresh is, technically, happening.`;
   if (w.missed_predictions >= 2) {
     const pending = w.predicted_dates.length - w.missed_predictions;
     return `${word(w.missed_predictions)} predictions, ${word(w.missed_predictions).toLowerCase()} misses${pending > 0 ? `, ${pending === 1 ? "another" : word(pending).toLowerCase() + " more"} pending` : ""}. The league admires the stamina.`;

@@ -24,6 +24,14 @@ const CREST = `<svg width="38" height="44" viewBox="0 0 38 44" role="img" aria-l
 <rect x="9" y="10" width="20" height="4" rx="1" fill="#FF4FA3"/><rect x="9" y="17" width="20" height="4" rx="1" fill="#FF8A2B"/>
 <rect x="11" y="24" width="16" height="4" rx="1" fill="#F5B81C"/><rect x="15" y="31" width="8" height="3" rx="1" fill="#F5B81C"/></svg>`;
 
+/** 3 -> "3 min", 180 -> "3 h", 2880 -> "2 days". */
+function cadence(mins: number): string {
+  if (mins < 90) return `${Math.round(mins)} min`;
+  if (mins < 48 * 60) return `${Math.round(mins / 60)} h`;
+  const d = Math.round(mins / 1440);
+  return `${d} day${d === 1 ? "" : "s"}`;
+}
+
 const tipBtn = (label: string, tip: string, cls = "") => `<button type="button" class="tip-btn ${cls}" data-tip="${esc(tip)}">${esc(label)}</button>`;
 const statusDot = (s: Watcher["status"]) => `<span class="sdot sdot-${s}" aria-hidden="true"></span>`;
 const typeBadge = (t: Watcher["type"]) => `<span class="badge">${esc(TYPE_LABEL[t] ?? t)}</span>`;
@@ -106,6 +114,7 @@ export function desk(d: Standings): string {
       <span>${tipBtn("Most-named leader", DESK_TIPS.leader, "label")}</span>
       <span class="h-num">${esc(L.top_leader ?? "Nobody, yet")}</span>
       <div class="agree-row"><span class="agree-pips" aria-hidden="true">${agree}</span><span><b>${L.leader_agreement_count} of ${L.reporting_count}</b> watchers agree</span></div>
+      ${goneLine(L)}
     </div>
   </div>`;
 
@@ -125,16 +134,42 @@ export function desk(d: Standings): string {
         <div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
       </div>
     </div>
+    ${declinedRow(d)}
     <span class="muted small">One dot per reporting watcher, in club colors. Hover or tap a dot for its claim.</span>
   </div>`;
 
   return section("Consensus Desk", "Many sites track the port. This is what they say, averaged without comment.", `<div class="desk">${left}${right}</div>`);
 }
 
+/** "3 of 21 still name a DMCA'd or removed project as their leader." */
+function goneLine(L: Standings["league"]): string {
+  if (!L.leader_gone_count) return "";
+  return `<div class="gone-row">${tipBtn("Leader gone", DESK_TIPS.gone, "label")}<span><b>${L.leader_gone_count} of ${L.naming_count}</b> still name a project their own page marks DMCA'd or removed.</span></div>`;
+}
+
+/** Watchers that name projects but refuse to publish a figure: off the plot, but on the record. */
+function declinedRow(d: Standings): string {
+  const ws = d.watchers.filter((w) => w.status === "up" && w.completion_scale === "none");
+  if (!ws.length) return "";
+  const chips = ws
+    .map((w) => `<button type="button" class="nc-chip" data-watcher="${esc(w.id)}" aria-label="${esc(`${domain(w.url)} declined to comment. Open club card.`)}">${swatch(w.team_color, "sw-sm")}${esc(domain(w.url))}</button>`)
+    .join("");
+  return `<div class="no-comment">${tipBtn("Declined to comment", DESK_TIPS.declined, "label")}<div class="nc-chips">${chips}</div></div>`;
+}
+
+const STATUS_NOTE: Record<string, string> = { dmca: "DMCA'd, per their own page", removed: "removed, per their own page" };
+
 export function dotCard(w: Watcher): string {
+  const gone = w.leader_status && STATUS_NOTE[w.leader_status];
   return `<div class="dc-name">${swatch(w.team_color, "sw-sm")}${esc(domain(w.url))}</div>
-<div class="dc-leader">Leader: <b>${esc(w.port_leader ?? "not named")}</b></div>
-<div class="dc-pct">${pct(w.leader_completion_pct)} complete</div>`;
+<div class="dc-leader">Leader: <b>${esc(w.port_leader ?? "not named")}</b>${gone ? ` <span class="dc-gone">${esc(gone)}</span>` : ""}</div>
+<div class="dc-pct">${pct(w.leader_completion_pct)} complete</div>${leaderRawLine(w)}`;
+}
+
+function leaderRawLine(w: Watcher): string {
+  const raw = w.leader_completion_raw?.trim();
+  if (!raw || w.completion_scale === "pct" || w.completion_scale == null) return "";
+  return `<div class="dc-leader">Site says “${esc(raw)}”</div>`;
 }
 
 // ---------- standings ----------
@@ -272,6 +307,12 @@ function breakdownLabel(k: string, w: Watcher): string {
 
 /** "77.4% complete", or "68.8% (site says 5.5/8 milestones)" when the site uses its own scale. */
 function leaderSub(w: Watcher): string {
+  const gone = w.leader_status && STATUS_NOTE[w.leader_status] ? ` · ${STATUS_NOTE[w.leader_status]}` : "";
+  return leaderPct(w) + gone;
+}
+
+function leaderPct(w: Watcher): string {
+  if (w.completion_scale === "none") return "declines to give a figure";
   if (w.leader_completion_pct == null) return "no figure";
   const p = pct(w.leader_completion_pct);
   const raw = w.leader_completion_raw?.trim();
@@ -309,6 +350,12 @@ export function watcherPopover(d: Standings, w: Watcher): string {
       STAT_TIPS.counter,
     ],
     ["Port leader", w.port_leader ?? "Not reporting", leaderSub(w), STAT_TIPS.leader],
+    [
+      "Refresh claim",
+      w.claimed_refresh_minutes == null ? "None advertised" : `Every ${cadence(w.claimed_refresh_minutes)}`,
+      w.real_change_interval_minutes == null ? "not seen to change in 30 days" : `really changes every ${cadence(w.real_change_interval_minutes)}`,
+      STAT_TIPS.refresh,
+    ],
     ["Predicted date", latest ? fmtDate(latest) : "None filed", `${w.predicted_dates.length} filed · ${w.missed_predictions} missed`, STAT_TIPS.preds],
     ["Citations", n(w.citations_count), "rumors and sources", STAT_TIPS.cites],
     ["Top source", w.top_source ?? "None", "most cited", STAT_TIPS.top],
@@ -348,7 +395,7 @@ export function watcherPopover(d: Standings, w: Watcher): string {
   const rs = resp.filter((x): x is number => x != null);
   const rLo = rs.length ? Math.min(...rs) : 0;
   const rHi = rs.length ? Math.max(...rs) : 1;
-  const compNow = w.leader_completion_pct == null ? "not reporting" : pct(w.leader_completion_pct);
+  const compNow = w.completion_scale === "none" ? "declined to comment" : w.leader_completion_pct == null ? "not reporting" : pct(w.leader_completion_pct);
   const consNow = d.league.consensus_pct == null ? "none" : `${d.league.consensus_pct.toFixed(1)}%`;
   const color = safeColor(w.team_color);
 

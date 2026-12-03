@@ -24,6 +24,8 @@ export function consensus(ws: LeagueWatcher[], now: Date): Standings["league"] {
       topN = n;
     }
   }
+  const up = ws.filter((w) => w.status === "up");
+  const naming = up.filter((w) => w.port_leader);
   const starts = ws.map((w) => w.claimed_start_date).filter((d): d is string => !!d).map((d) => Date.parse(d));
   const medStart = median(starts);
   return {
@@ -35,6 +37,9 @@ export function consensus(ws: LeagueWatcher[], now: Date): Standings["league"] {
     reporting_count: pcts.length,
     consensus_start_date: medStart == null ? null : new Date(medStart).toISOString().slice(0, 10),
     consensus_history: consensusHistory(ws, now),
+    leader_gone_count: naming.filter((w) => w.leader_status === "dmca" || w.leader_status === "removed").length,
+    naming_count: naming.length,
+    declined_count: up.filter((w) => w.completion_scale === "none").length,
   };
 }
 
@@ -166,7 +171,32 @@ export function leaders(ws: LeagueWatcher[], families: Standings["census"]["fami
       value_text: num(viewers.v), unit: "claimed visitors", note: "Self-reported. The league cannot check and has not tried.",
     });
 
+  // Advertised cadence against the observed one: "every 3 min", really every 2 days = 960x.
+  const over = best(ws, (w) => overclaim(w));
+  if (over) {
+    const w = over.r;
+    out.push({
+      key: "refresh_overclaim", label: "Most Optimistic Refresh Claim", watcher_id: w.id, value: Math.round(over.v),
+      value_text: `${num(Math.round(over.v))}×`, unit: "slower than advertised",
+      note: `Claims a refresh every ${cadence(w.claimed_refresh_minutes!)}. Content really changes about every ${cadence(w.real_change_interval_minutes!)}.`,
+    });
+  }
+
   return out;
+}
+
+/** How many times slower the page really changes than its advertised refresh (only when slower). */
+export function overclaim(w: Pick<Watcher, "status" | "claimed_refresh_minutes" | "real_change_interval_minutes">): number | null {
+  if (w.status !== "up" || !w.claimed_refresh_minutes || !w.real_change_interval_minutes) return null;
+  const r = w.real_change_interval_minutes / w.claimed_refresh_minutes;
+  return r >= 2 ? r : null;
+}
+
+/** 3 -> "3 min", 180 -> "3 hours", 2880 -> "2 days". */
+export function cadence(mins: number): string {
+  if (mins < 90) return `${Math.round(mins)} min`;
+  if (mins < 48 * 60) return plural(Math.round(mins / 60), "hour");
+  return plural(Math.round(mins / 1440), "day");
 }
 
 /** Adds each watcher's commentary line. */

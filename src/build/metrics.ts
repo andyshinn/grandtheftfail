@@ -2,7 +2,7 @@
 // The hourly standings build and the daily rollup both use this, so they always agree.
 
 import type { WatcherConfig } from "../types/config.ts";
-import type { ActivityLabel, FormPip, FreshnessGrade, PortStatus, Watcher, WatcherHistoryDay, WatcherStatus } from "../types/standings.ts";
+import type { ActivityLabel, CompletionScale, FormPip, FreshnessGrade, LeaderStatus, PortStatus, Watcher, WatcherHistoryDay, WatcherStatus } from "../types/standings.ts";
 import { SCORING } from "../../config/scoring.ts";
 import { DAY_MS, addDays, isoDate, median, round } from "../lib/time.ts";
 import { clusterFamilies, type Family, type FamilyRole, type Fingerprint } from "../daily/fingerprint.ts";
@@ -28,6 +28,9 @@ interface ExtractionRow {
   port_leader_raw: string | null;
   leader_completion_pct: number | null;
   leader_completion_raw: string | null;
+  completion_scale: string | null;
+  leader_status: string | null;
+  claimed_refresh_minutes: number | null;
   day_counter: number | null;
   claimed_start_date: string | null;
   claimed_last_updated_at: string | null;
@@ -342,6 +345,10 @@ export async function computeLeague(db: D1Database, roster: WatcherConfig[], asO
     const gh = ghBy.get(w.id);
     const role = fingerprints.get(w.id) ? clusters.role[w.id] : null;
     const changes30 = changes30By.get(w.id)?.n ?? 0;
+    // Observed cadence: minutes watched in the activity window per real change. Null until it changes at all.
+    const windowStart = Math.max(asOf.getTime() - SCORING.activity.window_days * DAY_MS, firstSeenAt ? Date.parse(firstSeenAt) : asOf.getTime());
+    const watchedMin = (asOf.getTime() - windowStart) / 60_000;
+    const changeInterval = changes30 > 0 && watchedMin > 0 ? Math.round(watchedMin / changes30) : null;
 
     const s = score({
       uptime_pct: uptime,
@@ -385,6 +392,10 @@ export async function computeLeague(db: D1Database, roster: WatcherConfig[], asO
       port_leader_raw: e?.port_leader_raw ?? null,
       leader_completion_pct: e?.leader_completion_pct ?? null,
       leader_completion_raw: e?.leader_completion_raw ?? null,
+      completion_scale: (e?.completion_scale as CompletionScale | null) ?? null,
+      leader_status: (e?.leader_status as LeaderStatus | null) ?? null,
+      claimed_refresh_minutes: e?.claimed_refresh_minutes ?? null,
+      real_change_interval_minutes: changeInterval,
       predicted_dates: predictedDates,
       missed_predictions: missed,
       citations_count: e?.citations_count ?? null,

@@ -140,6 +140,15 @@ h3 { font-size: 18px; font-weight: 700; letter-spacing: .05em; padding-bottom: 6
 .dc-leader { margin-top: 3px; font-size: 12px; color: var(--muted); }
 .dc-leader b { color: var(--ink); font-weight: 600; }
 .dc-pct { font: 800 24px/1.15 var(--head); }
+.dc-gone { color: var(--down); font-weight: 600; }
+.gone-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 8px; font-size: 13px; }
+.no-comment { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 10px 0; border-top: 1px dashed var(--line); }
+.nc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nc-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 10px; border: 1px dashed var(--line);
+  border-radius: 15px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.nc-chip:hover, .nc-chip:focus-visible { color: var(--ink); border-color: var(--ink); }
 .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 .small.muted { font-size: 12.5px; }
 

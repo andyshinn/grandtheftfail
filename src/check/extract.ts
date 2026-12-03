@@ -1,7 +1,7 @@
-import type { ExtractSpec, FieldSpec } from "../types/config.ts";
-import type { PortStatus } from "../types/standings.ts";
+import type { CompletionScale, ExtractSpec, FieldSpec } from "../types/config.ts";
+import type { LeaderStatus, PortStatus } from "../types/standings.ts";
 import { linksOf, safeQuery, safeQueryAll, textOf, type Doc } from "../lib/html.ts";
-import { parseDate, parseRelative } from "../lib/time.ts";
+import { parseDate, parseMinutes, parseRelative } from "../lib/time.ts";
 import { normalizeLeader } from "../../config/leaders.ts";
 import type { HTMLElement } from "node-html-parser";
 
@@ -10,6 +10,8 @@ export interface Contender {
   pct: number | null;
   /** The text the % came from, in the site's own scale ("4.5/6", "Stage 3 of 7"). */
   pct_raw?: string | null;
+  /** What the site shows for this project: still up, DMCA'd, or otherwise gone. */
+  status?: LeaderStatus | null;
 }
 
 export interface Extracted {
@@ -19,6 +21,12 @@ export interface Extracted {
   leader_completion_pct: number | null;
   /** The site's own wording for that figure, before normalizing to 0-100. */
   leader_completion_raw: string | null;
+  /** The scale the site uses for that figure; "none" when it declines to publish one. */
+  completion_scale: CompletionScale | null;
+  /** The leader's status as the site shows it. */
+  leader_status: LeaderStatus | null;
+  /** How often the site says it refreshes, in minutes. */
+  claimed_refresh_minutes: number | null;
   contenders: Contender[] | null;
   day_counter: number | null;
   claimed_start_date: string | null;
@@ -47,6 +55,9 @@ export const EMPTY_EXTRACTED: Extracted = {
   port_leader_raw: null,
   leader_completion_pct: null,
   leader_completion_raw: null,
+  completion_scale: null,
+  leader_status: null,
+  claimed_refresh_minutes: null,
   contenders: null,
   day_counter: null,
   claimed_start_date: null,
@@ -66,6 +77,11 @@ function rawOf(el: HTMLElement, spec: FieldSpec): string | null {
 
 /** Turn one raw string into a value according to the spec. */
 export function applySpec(raw: string | null, spec: FieldSpec, now: Date): Value {
+  const v = applySpecInner(raw, spec, now);
+  return v == null && spec.fallback != null ? spec.fallback : v;
+}
+
+function applySpecInner(raw: string | null, spec: FieldSpec, now: Date): Value {
   if (raw == null) return null;
   let s = raw.replace(/ /g, " ").replace(/\s+/g, " ").trim();
   if (!s) return null;
@@ -100,6 +116,8 @@ export function applySpec(raw: string | null, spec: FieldSpec, now: Date): Value
       return parseRelative(s, now);
     case "relative|date":
       return parseRelative(s, now) ?? parseDate(s, now);
+    case "minutes":
+      return parseMinutes(s);
     default:
       return s;
   }
@@ -107,7 +125,7 @@ export function applySpec(raw: string | null, spec: FieldSpec, now: Date): Value
 
 export function readField(root: HTMLElement, spec: FieldSpec, now: Date): Value {
   const el = spec.selector ? safeQuery(root, spec.selector) : root;
-  if (!el) return null;
+  if (!el) return spec.fallback ?? null;
   return applySpec(rawOf(el, spec), spec, now);
 }
 
@@ -126,6 +144,29 @@ export function readAll(root: HTMLElement, spec: FieldSpec, now: Date): Value[] 
 
 const asNumber = (v: Value): number | null => (typeof v === "number" ? v : v == null ? null : Number.isFinite(Number(v)) ? Number(v) : null);
 const asString = (v: Value): string | null => (v == null ? null : String(v));
+
+/** Applied to leader/contender status text when the spec has no `map` of its own. First match wins. */
+export const DEFAULT_STATUS_MAP: Record<string, string> = {
+  "dmca|takedown|taken down|cease": "dmca",
+  "removed|deleted|unavailable|not reachable|unreachable|disabled|archived|private|gone|404|dead": "removed",
+  "active|live|online|available|public|up\\b|alive": "active",
+};
+
+const asStatus = (v: Value): LeaderStatus | null => (v === "active" || v === "dmca" || v === "removed" ? v : null);
+
+function readStatus(root: HTMLElement, spec: FieldSpec, now: Date): LeaderStatus | null {
+  return asStatus(readField(root, spec.map ? spec : { ...spec, map: DEFAULT_STATUS_MAP }, now));
+}
+
+/** Guess the scale from the site's own wording when the config doesn't say. */
+export function inferScale(raw: string | null | undefined): CompletionScale {
+  const s = (raw ?? "").trim();
+  if (!s || s.includes("%")) return "pct";
+  if (/\d\s*\/\s*\d|\bsteps?\b/i.test(s)) return "steps";
+  if (/\d\s*(of|to|out of)\s*\d|\blevel\b|\bstage\s*\d/i.test(s)) return "levels";
+  if (!/\d/.test(s)) return "stages";
+  return "pct";
+}
 
 /** The most frequent outbound domain or handle among citation links. */
 export function topSource(hrefs: string[], ownHost: string): string | null {
@@ -204,6 +245,7 @@ export function extractFields(doc: Doc, spec: ExtractSpec, ctx: ExtractContext):
           name: asString(readField(row, cs.name, now)) ?? "",
           pct: asNumber(readField(row, cs.pct, now)),
           pct_raw: readRaw(row, cs.pct),
+          ...(cs.status ? { status: readStatus(row, cs.status, now) } : {}),
         }))
         .filter((c) => c.name),
     );
@@ -218,17 +260,32 @@ export function extractFields(doc: Doc, spec: ExtractSpec, ctx: ExtractContext):
   }
 
   // Leader derived from contenders: the one with the highest %.
+  let leaderRow: Contender | null = null;
   if (f.contenders?.length) {
     const top = f.contenders.reduce((a, b) => ((b.pct ?? -1) > (a.pct ?? -1) ? b : a));
     if (f.port_leader_raw == null) f.port_leader_raw = top.name;
+    const named = f.contenders.find((c) => normalizeLeader(c.name) === normalizeLeader(f.port_leader_raw));
+    leaderRow = named ?? (f.port_leader_raw === top.name ? top : null);
     if (f.leader_completion_pct == null) {
-      const named = f.contenders.find((c) => normalizeLeader(c.name) === normalizeLeader(f.port_leader_raw));
       const pick = named?.pct != null ? named : top;
       f.leader_completion_pct = pick.pct;
       f.leader_completion_raw = pick.pct != null ? pick.pct_raw ?? null : null;
     }
   }
   f.port_leader = normalizeLeader(f.port_leader_raw);
+
+  if (spec.leader_status) f.leader_status = guard("leader_status", () => readStatus(doc, spec.leader_status!, now));
+  else if (leaderRow?.status !== undefined) f.leader_status = leaderRow.status ?? null;
+  if (f.port_leader == null && !spec.leader_status) f.leader_status = null;
+
+  if (spec.completion_scale === "none") {
+    // The site declines to publish a figure: whatever a selector scraped is not a completion claim.
+    f.completion_scale = "none";
+    f.leader_completion_pct = null;
+    f.leader_completion_raw = null;
+  } else if (f.leader_completion_pct != null) {
+    f.completion_scale = spec.completion_scale ?? inferScale(f.leader_completion_raw);
+  }
 
   if (spec.day_counter) f.day_counter = asNumber(guard("day_counter", () => readField(doc, { parse: "int", ...spec.day_counter! }, now)));
   if (spec.claimed_start_date)
@@ -257,6 +314,12 @@ export function extractFields(doc: Doc, spec: ExtractSpec, ctx: ExtractContext):
   }
   if (spec.claimed_visitors)
     f.claimed_visitors = asNumber(guard("claimed_visitors", () => readField(doc, { parse: "int", ...spec.claimed_visitors! }, now)));
+  if (spec.claimed_refresh_minutes) {
+    f.claimed_refresh_minutes = asNumber(
+      guard("claimed_refresh_minutes", () => readField(doc, { parse: "minutes", ...spec.claimed_refresh_minutes! }, now)),
+    );
+    if (f.claimed_refresh_minutes == null) errors.push("claimed_refresh_minutes: no match");
+  }
 
   return { fields: f, errors };
 }
@@ -269,6 +332,6 @@ function toIso(s: string): string | null {
 /** The fields whose absence triggers the AI fallback: port_status, plus % when configured. */
 export function requiredMissing(spec: ExtractSpec, f: Extracted): boolean {
   if (spec.port_status && f.port_status == null) return true;
-  if ((spec.leader_completion_pct || spec.contenders) && f.leader_completion_pct == null) return true;
+  if ((spec.leader_completion_pct || spec.contenders) && spec.completion_scale !== "none" && f.leader_completion_pct == null) return true;
   return false;
 }
