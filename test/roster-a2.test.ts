@@ -44,6 +44,11 @@ describe("tier-a2 watcher extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T00:00:00.000Z");
     expect(fields.citations_count).toBe(4);
     expect(fields.top_source).toBe("github.com/github");
+    // The board's own #1 is badged "DMCA removed".
+    expect(fields.leader_status).toBe("dmca");
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["active", "dmca", "dmca", "dmca", "removed", "dmca", "removed"]);
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.claimed_refresh_minutes).toBeNull(); // "refresh directly from public storage" names no cadence
     expect(errors).toEqual([]);
   });
 
@@ -64,6 +69,11 @@ describe("tier-a2 watcher extractors", () => {
     ]);
     expect(fields.contenders?.map((c) => c.pct)).toEqual([80, 80, 80, 80, 60, 60, 20, 20]);
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T00:00:00.000Z");
+    expect(fields.completion_scale).toBe("stages");
+    // Repo removed / Repository unavailable / Repository removed / Private branch ... Archived.
+    expect(fields.leader_status).toBe("removed");
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["removed", "removed", "removed", "removed", "active", "active", "active", "removed"]);
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
   });
 
@@ -77,6 +87,21 @@ describe("tier-a2 watcher extractors", () => {
     expect(board(fields)?.[8]).toEqual({ name: "Xbox2Windows", pct: 25 });
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T23:10:00.000Z");
     expect(fields.predicted_dates).toEqual(["2027-01-01"]);
+    expect(fields.completion_scale).toBe("steps");
+    // From each row's summary: "Parent & 9 flagship networks DMCA'd", "Repo offline (HTTP 404) ... no DMCA", "Original DMCA'd; fork ...".
+    expect(fields.leader_status).toBe("dmca");
+    expect(fields.contenders?.map((c) => c.status)).toEqual([
+      "dmca",
+      "dmca",
+      "removed",
+      "removed",
+      "dmca",
+      "active",
+      "active",
+      "active",
+      "active",
+    ]);
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
   });
 
@@ -92,6 +117,9 @@ describe("tier-a2 watcher extractors", () => {
     ]);
     expect(fields.claimed_last_updated_at).toBe("2026-12-01T14:50:00.308Z");
     expect(fields.citations_count).toBe(7);
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull(); // board cards carry no repo status
+    expect(fields.claimed_refresh_minutes).toBeNull(); // "auto-refresh" with no cadence
     expect(errors).toEqual([]);
   });
 
@@ -108,6 +136,9 @@ describe("tier-a2 watcher extractors", () => {
     expect(fields.claimed_last_updated_at).toBeNull(); // only in a script JSON blob; production falls back to headers
     expect(fields.citations_count).toBeGreaterThan(0);
     expect(fields.top_source).toMatch(/^github\.com\//);
+    expect(fields.claimed_refresh_minutes).toBe(3); // "Synced every 3 minutes from GitHub"
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull(); // no pulled cards in the fixture, no status selector
     expect(errors).toEqual([]);
   });
 
@@ -120,6 +151,22 @@ describe("tier-a2 watcher extractors", () => {
     expect(board(fields)?.[1]).toEqual({ name: "Belobug AMD", pct: 62 });
     expect(fields.contenders?.length).toBe(10);
     expect(fields.claimed_last_updated_at).toBe("2026-11-30T19:08:00.000Z");
+    expect(fields.completion_scale).toBe("pct");
+    // The page tags its leader "Open Source" and never mentions a DMCA for it.
+    expect(fields.leader_status).toBe("active");
+    expect(fields.contenders?.map((c) => c.status)).toEqual([
+      "active",
+      "removed",
+      "active",
+      "active",
+      "removed",
+      "removed",
+      "active",
+      "active",
+      "active",
+      "active",
+    ]);
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
   });
 
@@ -133,6 +180,12 @@ describe("tier-a2 watcher extractors", () => {
     expect(board(fields)?.[3]).toEqual({ name: "TuxBox", pct: 66.7 }); // name from span.pname, not a link
     expect(fields.contenders?.filter((c) => c.pct == null).length).toBe(12); // removed or blocked
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T00:00:00.000Z");
+    expect(fields.completion_scale).toBe("stages");
+    expect(fields.leader_status).toBe("active");
+    // Only the Leonida original is marked as DMCA'd; the other removed rows say blocked or 404.
+    expect(fields.contenders?.filter((c) => c.status === "dmca").map((c) => c.name)).toEqual(["Leonida (original)"]);
+    expect(fields.contenders?.filter((c) => c.status === "removed").length).toBe(11);
+    expect(fields.claimed_refresh_minutes).toBe(1440); // "checked against every README daily"
     expect(errors).toEqual([]);
   });
 
@@ -152,6 +205,11 @@ describe("tier-a2 watcher extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-11-29T00:00:00.000Z");
     expect(fields.citations_count).toBe(8);
     expect(fields.top_source).toBe("support.rockstargames.com");
+    expect(getWatcher("gtaviport-com")!.type).toBe("editorial");
+    expect(fields.completion_scale).toBe("stages");
+    expect(fields.leader_status).toBe("active");
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["active", "active", "active", "dmca", "active", "active"]);
+    expect(fields.claimed_refresh_minutes).toBe(1440); // "updated daily", though last verified 29 Nov
     expect(errors).toEqual([]);
   });
 

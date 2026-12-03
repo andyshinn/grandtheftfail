@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applySpec, extractFields, inferScale, requiredMissing } from "../src/check/extract.ts";
+import { DEFAULT_STATUS_MAP, applySpec, extractFields, inferScale, requiredMissing } from "../src/check/extract.ts";
 import { coerceAi } from "../src/check/aiExtract.ts";
 import { parseMinutes } from "../src/lib/time.ts";
 import { parseHtml } from "../src/lib/html.ts";
@@ -19,6 +19,8 @@ describe("parseMinutes", () => {
     ["updated daily", 1440],
     ["every 30 seconds", 1],
     ["every minute", 1],
+    ["checks every three hours", 180],
+    ["every fifteen minutes", 15],
     ["sometime soon", null],
   ])("%s -> %s", (text, mins) => expect(parseMinutes(text)).toBe(mins));
 });
@@ -79,6 +81,27 @@ describe("status, scale and refresh extraction", () => {
     expect(fields.leader_completion_raw).toBeNull();
     expect(fields.completion_scale).toBe("none");
     expect(requiredMissing(spec, fields)).toBe(false);
+  });
+
+  it("derive_leader: false only looks up the named leader's row", () => {
+    const status = { selector: ".s .badge", fallback: "active" };
+    const named = extractFields(
+      parseHtml(html + `<p class="lead">CGBJ</p>`),
+      { port_leader: { selector: ".lead" }, contenders: { ...contenders, status, derive_leader: false } },
+      ctx,
+    ).fields;
+    expect(named).toMatchObject({ port_leader: "CGBJ", leader_status: "active", leader_completion_pct: null });
+    const unnamed = extractFields(parseHtml(html), { port_leader: { selector: ".lead" }, contenders: { ...contenders, status, derive_leader: false } }, ctx).fields;
+    expect(unnamed).toMatchObject({ port_leader: null, leader_status: null, leader_completion_pct: null });
+  });
+
+  it("default status wording", () => {
+    const read = (t: string) => applySpec(t, { map: DEFAULT_STATUS_MAP }, NOW);
+    expect(read("Offline (DMCA)")).toBe("dmca");
+    expect(read("No longer available")).toBe("removed");
+    expect(read("Blocked on GitHub")).toBe("removed");
+    expect(read("Not public")).toBeNull(); // a private build: no verdict either way
+    expect(read("Source: Online")).toBe("active");
   });
 
   it("no leader, no leader status", () => {

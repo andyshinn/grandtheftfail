@@ -148,8 +148,9 @@ const asString = (v: Value): string | null => (v == null ? null : String(v));
 /** Applied to leader/contender status text when the spec has no `map` of its own. First match wins. */
 export const DEFAULT_STATUS_MAP: Record<string, string> = {
   "dmca|takedown|taken down|cease": "dmca",
-  "removed|deleted|unavailable|not reachable|unreachable|offline|disabled|archived|private|gone|404|dead": "removed",
-  "active|live|online|available|public|up\\b|alive": "active",
+  "removed|deleted|unavailable|no longer|not reachable|unreachable|offline|blocked|delisted|disabled|archived|private|gone|404|dead": "removed",
+  // "Public repository" is live; "Not public" is a private build, which gets no verdict.
+  "active|live|online|available|(?<!not )public|up\\b|alive": "active",
 };
 
 const asStatus = (v: Value): LeaderStatus | null => (v === "active" || v === "dmca" || v === "removed" ? v : null);
@@ -261,7 +262,11 @@ export function extractFields(doc: Doc, spec: ExtractSpec, ctx: ExtractContext):
 
   // Leader derived from contenders: the one with the highest %.
   let leaderRow: Contender | null = null;
-  if (f.contenders?.length) {
+  if (f.contenders?.length && spec.contenders?.derive_leader === false) {
+    // Board used only to look up the named leader's row (for its status). Never promotes a row to leader.
+    const want = normalizeLeader(f.port_leader_raw);
+    leaderRow = want == null ? null : f.contenders.find((c) => normalizeLeader(c.name) === want) ?? null;
+  } else if (f.contenders?.length) {
     const top = f.contenders.reduce((a, b) => ((b.pct ?? -1) > (a.pct ?? -1) ? b : a));
     if (f.port_leader_raw == null) f.port_leader_raw = top.name;
     const named = f.contenders.find((c) => normalizeLeader(c.name) === normalizeLeader(f.port_leader_raw));

@@ -29,6 +29,10 @@ describe("tier-a3 watcher extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T00:00:00.000Z");
     expect(fields.citations_count).toBe(29);
     expect(fields.top_source).toBe("rockstargames.com");
+    expect(getWatcher("gta6pcwatch-com")!.type).toBe("editorial");
+    expect(fields.leader_status).toBeNull();
+    expect(fields.completion_scale).toBeNull(); // no board at all
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
   });
 
@@ -40,6 +44,32 @@ describe("tier-a3 watcher extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T00:00:00.000Z");
     expect(fields.citations_count).toBe(6);
     expect(fields.top_source).toMatch(/^github\.com\//);
+    expect(fields.completion_scale).toBe("stages");
+    // The milestone bar's leader is the board row whose repo check "returned 404".
+    expect(fields.leader_status).toBe("removed");
+    expect(fields.contenders?.map((c) => c.name)).toEqual([
+      "Belobug",
+      "CGBJ",
+      "Leonida",
+      "VIctory",
+      "VIctory-NVIDIA",
+      "Foxhound",
+      "XCL",
+      "Project Neptune VI",
+      "ScarlettPort",
+    ]);
+    expect(fields.contenders?.map((c) => c.status)).toEqual([
+      "removed",
+      "removed",
+      "dmca",
+      "active",
+      "active",
+      "active",
+      "active",
+      "removed",
+      "active",
+    ]);
+    expect(fields.claimed_refresh_minutes).toBeNull(); // GitHub checks "run on demand"
     expect(errors).toEqual([]);
   });
 
@@ -52,6 +82,10 @@ describe("tier-a3 watcher extractors", () => {
     expect(fields.contenders?.map((c) => c.pct)).toEqual([66.7, 50, 66.7, 33.3]);
     expect(fields.claimed_last_updated_at).toBe("2026-12-03T00:00:00.000Z");
     expect(fields.citations_count).toBe(5); // news list capped at 5 in the fixture (23 live)
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBe("active"); // "Active Fork"
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["active", "active", "dmca", "removed"]);
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
     const text = normalizedVisibleText(portPulse, getWatcher("gta6pc-radar-vercel-app")!.ignore);
     expect(text).not.toContain("Trusted Source Heartbeat");
@@ -64,6 +98,19 @@ describe("tier-a3 watcher extractors", () => {
     expect(fields.port_leader).toBe("VIctory");
     expect(fields.leader_completion_pct).toBeNull();
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T00:00:00.000Z");
+    expect(getWatcher("victorygtavi-com")!.type).toBe("editorial");
+    expect(fields.completion_scale).toBe("none");
+    expect(requiredMissing(getWatcher("victorygtavi-com")!.extract, fields)).toBe(false);
+    // The lead paragraph's leader is "Disabled via Dec 1 DMCA" in the table on the same page.
+    expect(fields.leader_status).toBe("dmca");
+    expect(fields.contenders?.map((c) => [c.name, c.status])).toEqual([
+      ["VIctory", "dmca"],
+      ["VIctory-NVIDIA", "dmca"],
+      ["Belobug", "removed"],
+      ["XCL", "active"],
+      ["Project Leonida", "removed"],
+    ]);
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
     const text = normalizedVisibleText(victorySite, getWatcher("victorygtavi-com")!.ignore);
     expect(text).not.toContain("Community Build Notes");
@@ -77,6 +124,12 @@ describe("tier-a3 watcher extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-11-28T00:00:00.000Z");
     expect(fields.citations_count).toBe(4);
     expect(fields.top_source).toBeNull(); // evidence links are all internal
+    expect(getWatcher("belobug-com")!.type).toBe("editorial");
+    expect(fields.completion_scale).toBe("none");
+    // The Belobug-named site's FAQ leader is Belobug, which its own matrix badges "Offline (DMCA)".
+    expect(fields.leader_status).toBe("dmca");
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["dmca", "dmca", "active", "removed", "removed"]);
+    expect(fields.claimed_refresh_minutes).toBeNull();
     expect(errors).toEqual([]);
     const text = normalizedVisibleText(belobugSite, getWatcher("belobug-com")!.ignore);
     expect(text).not.toContain("AI Video Generator");
@@ -92,6 +145,9 @@ describe("tier-a3 watcher extractors", () => {
     expect(fields.claimed_start_date).toBe("2026-11-18T16:00:00.000Z");
     expect(fields.citations_count).toBe(13);
     expect(fields.top_source).toMatch(/^github\.com\//);
+    expect(fields.claimed_refresh_minutes).toBe(120); // meta description: "Refreshed every 2 hours."
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull(); // no leader named
     expect(errors).toEqual([]);
   });
 
@@ -107,6 +163,11 @@ describe("tier-a3 watcher extractors", () => {
     expect(fields.contenders?.[6].name).toBe("VIctory-7900XTX");
     expect(fields.claimed_last_updated_at).toBe("2026-11-28T00:17:00.000Z");
     expect(fields.top_source).toMatch(/^github\.com\//);
+    expect(getWatcher("kolrnch-gta6-pc-race-ru")!.type).toBe("mirror");
+    expect(fields.leader_completion_raw).toBe("Этап 7 из 7");
+    expect(fields.completion_scale).toBe("levels");
+    expect(fields.claimed_refresh_minutes).toBe(30); // "синхронизируется с оригиналом каждые 30 минут"
+    expect(fields.leader_status).toBeNull(); // rows carry no status
     expect(errors).toEqual([]);
   });
 

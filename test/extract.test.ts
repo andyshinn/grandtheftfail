@@ -25,6 +25,9 @@ describe("seed watcher extractors", () => {
     expect(fields.citations_count).toBeGreaterThan(10);
     expect(fields.top_source).toBe("web.archive.org");
     expect(fields.leader_completion_pct).toBeNull();
+    expect(fields.completion_scale).toBe("none"); // a status table, no figures by design
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBe(1440); // "a daily editorial schedule"
     expect(errors).toEqual([]);
   });
 
@@ -38,6 +41,9 @@ describe("seed watcher extractors", () => {
     expect(fields.leader_completion_raw).toBe("Stage 7 of 7"); // the site's own scale, kept next to the %
     expect(fields.claimed_last_updated_at).toBe("2026-11-28T00:17:00.000Z");
     expect(fields.top_source).toMatch(/^github\.com\//);
+    expect(fields.completion_scale).toBe("levels");
+    expect(fields.leader_status).toBeNull(); // the board shows no repo status
+    expect(fields.claimed_refresh_minutes).toBe(30); // "read their public repositories every 30 minutes until its last check"
   });
 
   it("portwatch-vi.xyz (rendered): overall score, leader, relative 'Updated 2h ago'", () => {
@@ -48,6 +54,9 @@ describe("seed watcher extractors", () => {
     expect(fields.contenders!.length).toBeGreaterThan(3);
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T20:40:00.000Z");
     expect(fields.citations_count).toBeGreaterThan(0);
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull(); // takedowns are news items, not board badges
+    expect(fields.claimed_refresh_minutes).toBe(180); // "refreshed every 3 hours by the scout"
   });
 
   it("portwatch-vi.xyz (static HTML): required fields missing, which is why it needs rendering", () => {
@@ -70,14 +79,23 @@ describe("seed watcher extractors", () => {
     ]);
     expect(fields.leader_completion_raw).toBe("68.8%");
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T22:30:43.743Z");
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBeNull();
+    expect(getWatcher("portwatchvi-blog")!.type).toBe("mirror");
   });
 
   it("portwatch.online: leader line and snapshot date", () => {
-    const { fields } = run("portwatch-online", pwo);
+    const { fields, errors } = run("portwatch-online", pwo);
     expect(fields.port_status).toBe("no");
     expect(fields.port_leader).toBe("VIctory-NVIDIA");
     expect(fields.leader_completion_pct).toBe(90);
     expect(fields.claimed_last_updated_at).toBe("2026-11-28T00:00:00.000Z");
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBe(180); // "checks for updated data every three hours"
+    expect(getWatcher("portwatch-online")!.type).toBe("mirror");
+    expect(errors).toEqual([]);
   });
 
   it("every active seed watcher has its required fields on its fixture", () => {

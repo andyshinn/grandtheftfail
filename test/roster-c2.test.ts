@@ -3,6 +3,7 @@ import { extractFields, requiredMissing } from "../src/check/extract.ts";
 import { normalizedVisibleText, parseHtml } from "../src/lib/html.ts";
 import { getWatcher } from "../config/watchers.ts";
 import { TIER_C2 } from "../config/roster/tier-c2.ts";
+import type { ExtractSpec } from "../src/types/config.ts";
 import portCheck from "./fixtures/eldavier888-port-check.rendered.html?raw";
 import portpulse from "./fixtures/rczk101-portpusle.rendered.html?raw";
 import pwFork from "./fixtures/recsi22-portwatch-vi.rendered.html?raw";
@@ -27,19 +28,28 @@ describe("tier-c2 roster", () => {
       expect(getWatcher(w.id)).toBe(w);
       expect(w.active, w.id).toBe(true);
       expect(w.needs_render, w.id).toBe(true);
-      expect(w.type, w.id).toBe("github");
+      // The forks, the translation and the re-skin copy PortWatch VI; the build log is its own thing.
+      expect(w.type, w.id).toBe(w.id === "eldavier888-port-check" ? "github" : "mirror");
       expect(w.github, w.id).toBeDefined();
       expect(w.url.toLowerCase(), w.id).toContain(`${w.github!.owner}.github.io/${w.github!.repo}`.toLowerCase());
     }
   });
 
   it("the PortWatch VI forks reuse the seed's extractor (Russian strings and updated field aside)", () => {
-    const seed = getWatcher("portwatch-vi-xyz")!.extract;
-    for (const id of [...ENGLISH_FORKS, "hubby121-portwatch-vi"]) expect(getWatcher(id)!.extract, id).toEqual(seed);
+    // Compare the seed's original fields only: status, cadence and scale are set per site (and the seed's are not ours).
+    const core = ({ leader_status, claimed_refresh_minutes, completion_scale, ...rest }: ExtractSpec) => rest;
+    const seed = core(getWatcher("portwatch-vi-xyz")!.extract);
+    const fork = getWatcher("recsi22-portwatch-vi")!.extract;
+    for (const id of [...ENGLISH_FORKS, "hubby121-portwatch-vi"]) {
+      expect(core(getWatcher(id)!.extract), id).toEqual(seed);
+      expect(getWatcher(id)!.extract, id).toEqual(fork);
+    }
     const ru = getWatcher("konem-portwatch-ru")!.extract;
-    expect(Object.keys(ru).sort()).toEqual(Object.keys(seed).sort());
+    expect(Object.keys(ru).sort()).toEqual(Object.keys(fork).sort());
     expect(ru.claimed_last_updated_at).toEqual({ selector: "#nav-updated", attr: "title", parse: "date" }); // same element, absolute title
-    const same = (e: typeof seed) => ({ ...e, port_status: undefined, claimed_last_updated_at: undefined });
+    expect(ru.leader_status!.selector).toBe(fork.leader_status!.selector);
+    expect(ru.claimed_refresh_minutes!.selector).toBe(fork.claimed_refresh_minutes!.selector);
+    const same = (e: ExtractSpec) => ({ ...core(e), port_status: undefined, claimed_last_updated_at: undefined });
     expect(same(ru)).toEqual(same(seed));
   });
 });
@@ -53,6 +63,9 @@ describe("tier-c2 extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-01T02:10:00.000Z"); // "Live · updated 46 h ago"
     expect(fields.citations_count).toBe(7);
     expect(fields.top_source).toBe("techradar.com");
+    expect(fields.claimed_refresh_minutes).toBe(1); // "Refreshes every 30 seconds", rounded up to a minute
+    expect(fields.leader_status).toBeNull(); // the card says "SOURCE CLEAN", an audit verdict, not up/down
+    expect(fields.completion_scale).toBeNull(); // no completion figure at all
     expect(errors).toEqual([]);
   });
 
@@ -79,6 +92,10 @@ describe("tier-c2 extractors", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-11-25T00:00:00.000Z");
     expect(fields.citations_count).toBe(2);
     expect(fields.top_source).toBe("github.com/DexNom");
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull(); // Doomsday carries no badge; only the (ignored) Lab says "Statut : removed" for DexNom and Belobug
+    expect(fields.contenders!.every((c) => c.status === undefined)).toBe(true);
+    expect(fields.claimed_refresh_minutes).toBeNull(); // "SUIVI EN DIRECT", no cadence
     expect(errors).toEqual([]);
   });
 
@@ -91,6 +108,9 @@ describe("tier-c2 extractors", () => {
     expect(fields.contenders!.map((c) => c.name)).toContain("VIctory-NVIDIA");
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T23:10:00.000Z"); // "Updated 1h ago"
     expect(fields.citations_count).toBe(18);
+    expect(fields.leader_status).toBe("removed"); // "Leader: Belobug private build on VIctory."
+    expect(fields.claimed_refresh_minutes).toBe(180); // "refreshed every 3 hours by the scout"
+    expect(fields.completion_scale).toBe("pct");
     expect(errors).toEqual([]);
   });
 
@@ -108,6 +128,9 @@ describe("tier-c2 extractors", () => {
     expect(fields.contenders!.map((c) => c.name)).toEqual(["PercyScarlett", "TuxBox", "Five Star Recomp", "Xbox2Windows", "XCL", "VIctory"]);
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T15:10:00.000Z"); // "Updated 9h ago"
     expect(fields.citations_count).toBe(18);
+    expect(fields.leader_status).toBe("dmca"); // its own #1 card: "Repo gone (404)", "DMCA notice 2026-12-01"
+    expect(fields.claimed_refresh_minutes).toBe(180);
+    expect(fields.completion_scale).toBe("pct");
     expect(errors).toEqual([]);
   });
 
@@ -119,7 +142,19 @@ describe("tier-c2 extractors", () => {
     expect(fields.contenders!.length).toBe(6);
     expect(fields.claimed_last_updated_at).toBe("2026-12-01T17:02:53.000Z"); // title="01.12.2026, 17:02:53"
     expect(fields.citations_count).toBe(18);
+    expect(fields.leader_status).toBe("removed"); // "приватная сборка на базе VIctory" (private build)
+    expect(fields.claimed_refresh_minutes).toBe(180); // "обновляются скаутом каждые 3 часа"
+    expect(fields.completion_scale).toBe("pct");
     expect(errors).toEqual([]);
+  });
+
+  it("forks: a public leader takes its status from race #1's tags, and an untagged #1 is active", () => {
+    // Drop the private badge so the recsi22 leader line names a public project: the #1 card (VIctory-NVIDIA) is DMCA-tagged.
+    const publicLeader = pwFork.replace(/<span class="ov-private">.*?<\/a>\.<\/span>/, "");
+    expect(publicLeader).not.toContain("ov-private");
+    expect(run("recsi22-portwatch-vi", publicLeader).fields.leader_status).toBe("dmca");
+    const untagged = publicLeader.replace(/<span class="tag tag-stale">Repo gone \(404\)<\/span>/g, "").replace(/<a class="tag tag-stale"[^>]*>DMCA notice [^<]*<\/a>/g, "");
+    expect(run("recsi22-portwatch-vi", untagged).fields.leader_status).toBe("active");
   });
 
   it("konem Russian fork: Russian relative times are kept out of the content hash", () => {

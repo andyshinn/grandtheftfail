@@ -6,7 +6,7 @@ export const TIER_A3: WatcherConfig[] = [
     id: "gta6pcwatch-com",
     name: "GTA 6 PC Watch",
     url: "https://gta6pcwatch.com/",
-    type: "dedicated",
+    type: "editorial",
     active: true,
     needs_render: false,
     team_color: "#00bbf9",
@@ -26,7 +26,7 @@ export const TIER_A3: WatcherConfig[] = [
       "Static HTML (repo laicailcll/gta6pcwatch.com). An official-release tracker only: 'GTA 6 PC Release Date' with a status table " +
       "(platforms, date, preorders, PC status, prices) and a dated log of Rockstar/Take-Two announcements plus daily 'PC status rechecked' " +
       "site checks. Never mentions a community port project, so no leader or %. Also has <meta name=page-lastmod>. The rest of the site " +
-      "is SEO pages (requirements, characters, cheat codes, Steam).",
+      "is SEO pages (requirements, characters, cheat codes, Steam), so reclassified editorial. No board, no status, no cadence claim.",
   },
   {
     id: "gta6pcport-blog",
@@ -54,13 +54,24 @@ export const TIER_A3: WatcherConfig[] = [
       },
       claimed_last_updated_at: { selector: "#projects .section-top time", attr: "datetime", parse: "date" },
       citations: { container: "#projects", count: "a[href^='http']" },
+      // The 9-project board has no per-row figure; it is read only so the leader's row gives its GitHub status
+      // ("Direct repository check returned 404", "GitHub takedown documented", "Public repository"; default map).
+      contenders: {
+        row: "#projects article.project-row",
+        name: { selector: "h3" },
+        pct: { selector: "[data-pct]" }, // matches nothing: the rows carry no figure
+        derive_leader: false, // only for the named leader's status
+        status: { selector: ".tag" },
+      },
+      completion_scale: "stages",
     },
     notes:
       "Astro, static (repo Test3690/gta6-pc-status-tracker). 'Can you play GTA 6 on PC yet?' panel plus a 9-project board " +
       "(GitHub status / reported milestone / public release) with no percentages. The only number is a 5-step 'Community port " +
       "milestones' bar (Launch, Menu, In game, Mission, Verified build), currently at 'In game' and linked to Belobug, so % = step / 5. " +
       "The leader comes from that link's slug. Says GitHub checks 'run on demand'; every row says 'Checked December 2, 2026'. " +
-      "Same pvuv.ai analytics as victorygtavi.com and belobug.com.",
+      "Same pvuv.ai analytics as victorygtavi.com and belobug.com. The milestone bar's own leader (Belobug) is the first board row, " +
+      "whose GitHub status says 'Direct repository check returned 404' (filter group 'Unavailable').",
   },
   {
     id: "gta6pc-radar-vercel-app",
@@ -83,6 +94,8 @@ export const TIER_A3: WatcherConfig[] = [
         row: "table:has(th:contains('6-Stage')) tbody tr:not(:has(td:contains('Rockstar')))",
         name: { selector: "td:first-child > div:first-child", regex: "^(.+?)(?:\\s*\\(|\\s+Translation Layer|$)" },
         pct: { selector: "td:nth-child(2)", regex: "(\\d+)\\s*/\\s*(\\d+)", parse: "ratio" },
+        // "DMCA / Status" column: "Active Fork", "DMCA'd by Take-Two", "Archived" (default map).
+        status: { selector: "td:nth-child(4)" },
       },
       // The site's headline number: "Track A · Unofficial PC Port / Recompilation 44%".
       leader_completion_pct: { selector: "div:has(> span:contains('Track A')) > span + span", parse: "number" },
@@ -100,13 +113,14 @@ export const TIER_A3: WatcherConfig[] = [
       "despite 'DMCA'd', Belobug 2/6), and a third 8-stage ladder further down. 'Live Answer (<today>)' is stamped with the render " +
       "date, so it always claims today; the matrix's 'Verified' column says 2026-11-29 for every row. '8 / 8 feeds live · 1m ago' is " +
       "frozen into the cached page. Sells a $1 'Auto Push Pass' via Gumroad for alerts and ad-free browsing; has a sponsored slot. " +
-      "News list is pulled from press RSS feeds (mostly non-PC GTA 6 news).",
+      "News list is pulled from press RSS feeds (mostly non-PC GTA 6 news). Matrix 'DMCA / Status' column read per row (VIctory: " +
+      "'Active Fork'). No refresh cadence is advertised.",
   },
   {
     id: "victorygtavi-com",
     name: "VIctory GTA VI",
     url: "https://victorygtavi.com/progress",
-    type: "dedicated",
+    type: "editorial",
     active: true,
     needs_render: false,
     team_color: "#9b5de5",
@@ -117,6 +131,16 @@ export const TIER_A3: WatcherConfig[] = [
         map: { "^no\\b": "no", "^yes\\b": "yes", "partly|sort of": "unknown" },
       },
       port_leader: { selector: ".lead-verdict", regex: "led by (?:[\\w.-]+/)?([\\w.-]+)" },
+      // The project table (no percentages) is read so the named leader's row gives its "Current Status". The official
+      // Rockstar row has no <code> name and the "Malware" row is the fake-download warning; both are skipped.
+      contenders: {
+        row: "table tbody tr:has(td:first-child code):not(:has(td:nth-child(2):contains('Malware')))",
+        name: { selector: "td:first-child code", regex: "([^/]+)$" },
+        pct: { selector: "[data-pct]" }, // matches nothing: the rows carry no figure
+        derive_leader: false, // only for the named leader's status
+        status: { selector: "td:nth-child(2)", fallback: "active" },
+      },
+      completion_scale: "none",
       claimed_last_updated_at: { selector: ".status-kicker", regex: "Updated (\\d{4}-\\d{2}-\\d{2})", parse: "date" },
     },
     notes:
@@ -124,13 +148,15 @@ export const TIER_A3: WatcherConfig[] = [
       "Today? No — Experimental 1–7 FPS Only', a fact grid and a project table with no percentages (it has a whole section on why " +
       "'70% complete' trackers mislead, naming PortWatch VI). The lead paragraph says the ecosystem is 'led by Marvisak/VIctory', " +
       "while the table on the same page says that repo was 'Disabled via Dec 1 DMCA'. Top strip claims 'Mesh Shaders: 8,765 / 8,765'. " +
-      "No outbound source links in the content. Same comment/like widget (data-gf-*) and pvuv.ai analytics as belobug.com.",
+      "No outbound source links in the content. Same comment/like widget (data-gf-*) and pvuv.ai analytics as belobug.com. " +
+      "Reclassified editorial (SEO/guide site: Discord scam checker, settings guides, DMCA report pages). completion_scale 'none': " +
+      "the table deliberately has no %. Its named leader's own row reads 'Disabled via Dec 1 DMCA'.",
   },
   {
     id: "belobug-com",
     name: "Belobug.GTA",
     url: "https://belobug.com/gta-6-pc-port",
-    type: "dedicated",
+    type: "editorial",
     active: true,
     needs_render: false,
     team_color: "#ef476f",
@@ -144,6 +170,19 @@ export const TIER_A3: WatcherConfig[] = [
         },
       },
       port_leader: { selector: ".faq-item:has(h3:contains('most stable')) p", regex: "^([\\w.-]+) currently holds" },
+      // The status matrix (no percentages) is read so the FAQ-named leader's row gives its "Repository Status" badge:
+      // "Offline (DMCA)", "Public Community Fork", "Closed / Unreleased", "Private Research Sandbox".
+      contenders: {
+        row: ".table-wrapper tbody tr",
+        name: { selector: "td:first-child strong", regex: "^(.*?)(?:\\s*\\(.*\\))?$" },
+        pct: { selector: "[data-pct]" }, // matches nothing: the rows carry no figure
+        derive_leader: false, // only for the named leader's status
+        status: {
+          selector: "td:nth-child(2) .badge",
+          map: { "dmca|takedown": "dmca", "offline|removed|private|closed|unreleased": "removed", "public|active": "active" },
+        },
+      },
+      completion_scale: "none",
       // "Last Checked" column; the first row is the most recent.
       claimed_last_updated_at: { selector: ".table-wrapper tbody tr:first-child td:last-child", parse: "date" },
       citations: { container: ".table-wrapper", count: "a[href]" },
@@ -154,7 +193,9 @@ export const TIER_A3: WatcherConfig[] = [
       "taken from its own FAQ, which (unsurprisingly) names Belobug. Source Evidence links are internal (/sources, /updates). " +
       "Contradicts victorygtavi.com on dates and causes (says VIctory and Belobug were DMCA'd on 27 Nov; victorygtavi says Belobug " +
       "was a GitHub ToS removal and VIctory went on 1 Dec) and lists 'Leonida / XCL' as one project. Floating 'GTA 6 AI Video " +
-      "Generator' sponsored bar, AdSense, Clarity, and a 'Track All Ports' email signup. Same data-gf-* comment widget as victorygtavi.com.",
+      "Generator' sponsored bar, AdSense, Clarity, and a 'Track All Ports' email signup. Same data-gf-* comment widget as victorygtavi.com. " +
+      "Reclassified editorial (SEO content site). completion_scale 'none': the matrix has no %. The leader its FAQ names, Belobug, is " +
+      "badged 'Offline (DMCA)' in its own matrix.",
   },
   {
     id: "qaq271911-port-watch",
@@ -178,6 +219,8 @@ export const TIER_A3: WatcherConfig[] = [
       day_counter: { selector: "#clock .ck-num", regex: "(\\d+)\\s*d" },
       claimed_start_date: { selector: "#clock time.ck-when", attr: "datetime" },
       citations: { container: ".panel:has(#moves)", count: "a[href^='http']" },
+      // Only stated in the meta description: "... Refreshed every 2 hours."
+      claimed_refresh_minutes: { selector: "meta[name='description']", attr: "content", regex: "Refreshed (every [^.]+)" },
     },
     notes:
       "Static GitHub Pages, bilingual (Chinese/English spans side by side). 'Can GTA6 run on PC yet? Yes — barely', a 70% " +
@@ -190,7 +233,7 @@ export const TIER_A3: WatcherConfig[] = [
     id: "kolrnch-gta6-pc-race-ru",
     name: "GTA VI PC Race (RU)",
     url: "https://kolrnch.github.io/gta6-pc-race-ru/",
-    type: "github",
+    type: "mirror",
     active: true,
     needs_render: false,
     team_color: "#118ab2",
@@ -208,6 +251,10 @@ export const TIER_A3: WatcherConfig[] = [
         pct: { selector: ".meter[aria-label]", attr: "aria-label", regex: "Этап\\s*(\\d+)\\s*из\\s*(\\d+)", parse: "ratio" },
         limit: 60,
       },
+      // "Этап 7 из 7" is a level ladder; inferScale only knows the English "of".
+      completion_scale: "levels",
+      // "...синхронизируется с оригиналом каждые 30 минут" (parseMinutes doesn't read Russian units, hence the regex).
+      claimed_refresh_minutes: { selector: ".hero__how", regex: "каждые\\s+(\\d+)\\s*минут", parse: "number" },
       claimed_last_updated_at: { selector: "#checked", attr: "datetime", parse: "date" },
       citations: { container: "#standings", count: "a[href^='http']" },
     },
@@ -215,6 +262,7 @@ export const TIER_A3: WatcherConfig[] = [
       "Russian machine-translated mirror of the seed vuyp-race (vuyp/gta6-pc-race), same markup, so the seed's extractor with the " +
       "Russian strings ('Играбельно: да', 'Этап N из 7'). Calls itself a 'живой трекер' (live tracker) that 'syncs with the original " +
       "every 30 minutes', but the original stopped on 28 Nov and the mirror did not carry over the 'No longer updated' banner: " +
-      "#checked still says 2026-11-28T00:17Z. Board has 55 rows (51 open projects + 4 private builds); Vice-Tay leads at stage 7/7.",
+      "#checked still says 2026-11-28T00:17Z. Board has 55 rows (51 open projects + 4 private builds); Vice-Tay leads at stage 7/7. " +
+      "Reclassified mirror (was github). Rows carry no status badge.",
   },
 ];

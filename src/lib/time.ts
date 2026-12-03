@@ -114,8 +114,16 @@ const UNIT_MINUTES: [RegExp, number][] = [
  * A claimed refresh cadence in minutes: "every 3 minutes" -> 3, "3-hour scout" -> 180, "every 6h" -> 360,
  * "refreshes hourly" -> 60, "24-hour update" -> 1440, "every 30 seconds" -> 1 (rounded, at least 1).
  */
+const NUMBER_WORDS: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  twelve: 12, fifteen: 15, twenty: 20, thirty: 30, "forty-five": 45, sixty: 60,
+};
+
 export function parseMinutes(text: string): number | null {
-  const s = text.toLowerCase().replace(/ /g, " ");
+  const s = text
+    .toLowerCase()
+    .replace(/\u00a0/g, " ")
+    .replace(/\b(forty-five|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|sixty)\b/g, (w) => String(NUMBER_WORDS[w]));
   const m = s.match(/(\d+(?:\.\d+)?)\s*-?\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|wks?|w)\b/);
   if (m) {
     const unit = UNIT_MINUTES.find(([re]) => re.test(m[2]));

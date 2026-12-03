@@ -12,7 +12,7 @@ export const TIER_A1: WatcherConfig[] = [
     id: "portwatchvi-online",
     name: "PortWatch VI (portwatchvi.online)",
     url: "https://portwatchvi.online/",
-    type: "dedicated",
+    type: "mirror",
     active: true,
     needs_render: true,
     team_color: "#e74c3c",
@@ -37,9 +37,18 @@ export const TIER_A1: WatcherConfig[] = [
         row: "#ranked-projects > li.project-row",
         name: { selector: ".project-identity h3" },
         pct: { selector: ".stage-caption", regex: "(\\d+)\\s*(?:/|of)\\s*(\\d+)", parse: "ratio" },
+        // "Public project · Source: Online". Private tests have no repo-health line and stay null (the default map would
+        // read "Private test" as removed). "offline" is not in the default map, hence the explicit one.
+        status: {
+          selector: ".project-state .repo-health",
+          map: { "dmca|takedown|taken down": "dmca", "offline|removed|unavailable|404|deleted": "removed", "online": "active" },
+        },
       },
       claimed_last_updated_at: { selector: "[data-nav-freshness] time", attr: "datetime", parse: "date" },
       citations: { container: "#ranked-projects", count: "a[href^='http']" },
+      // "Stage 4/5 · Movement": a 5-rung ladder, not fractional steps.
+      completion_scale: "levels",
+      claimed_refresh_minutes: { selector: "p.sync-label[data-community-sync]" }, // "Live Tracker · Checks every 15 minutes"
     },
     notes:
       "PortWatch VI look-alike (title 'GTA 6 PC Port Tracker: Is GTA 6 on PC Yet? — PortWatch VI'), 6 languages, AdSense. " +
@@ -47,13 +56,15 @@ export const TIER_A1: WatcherConfig[] = [
       "4lwayz/portwatch-vi data/tracker.json) plus a repo-stars worker, re-orders the board and flips the label to " +
       "'Live Tracker · Checks every 15 minutes' with 'Updated 1h ago'. Needs rendering so the board and stamp are the live ones. " +
       "Scale: 5 stages (Boot, Menu, World Load, Movement, Playable), % = stage/5; nearly everyone sits at 4/5 (80%), so the " +
-      "leader is whoever the feed lists first. Verdict 'Not reliably on PC yet.' is read as unknown (partly). 46 tracked projects.",
+      "leader is whoever the feed lists first. Verdict 'Not reliably on PC yet.' is read as unknown (partly). 46 tracked projects. " +
+      "Reclassified mirror (copy of PortWatch VI's feed under its name). Rows show 'Source: Online' per public repo, including " +
+      "for its leader VIctory-NVIDIA, and a 'DMCA'd / Offline 7' counter.",
   },
   {
     id: "portwatch-wiki",
     name: "PortWatch.wiki",
     url: "https://portwatch.wiki/",
-    type: "dedicated",
+    type: "editorial",
     active: true,
     needs_render: false,
     team_color: "#1abc9c",
@@ -67,13 +78,18 @@ export const TIER_A1: WatcherConfig[] = [
       port_leader: { selector: "#pw-board tbody tr.pb-row td strong" },
       claimed_last_updated_at: { selector: ".footer-board .stat-note", regex: "Updated (\\d{4}-\\d{2}-\\d{2})", parse: "date" },
       citations: { container: "div.tile:has(#news-h2)", count: "a[href^='http']" },
+      // Ranked by fps; the home page publishes no completion figure.
+      completion_scale: "none",
+      claimed_refresh_minutes: { selector: ".stat-pill:contains('Scout refresh') strong" }, // "Every 3 hours (UTC)"
     },
     notes:
       "SEO 'independent documentation' site about PortWatch VI (4lwayz/portwatch-vi). Claims 'live 3-hour telemetry' and a " +
       "'Scout refresh: Every 3 hours (UTC)' pill, but everything is static and stamped 2026-11-27 (footer 'Updated 2026-11-27', " +
       "board heading '(2026-11-27)'). Board of 12 efforts ranked by measured fps, no percentages (the 50%/100% scale is only " +
       "described on a subpage), so only the first row is taken as leader (VIctory-7900XTX, 19-22 fps). Says '11 primary " +
-      "efforts' next to a filter that shows '12 / 12'. Two ad slots plus a third-party script loader.",
+      "efforts' next to a filter that shows '12 / 12'. Two ad slots plus a third-party script loader. Reclassified editorial " +
+      "(SEO documentation site about another tracker). The 3-hour cadence is PortWatch VI's scout, worn as its own 'Scout " +
+      "refresh' pill. No row status for the leader (only prose like 'codec-d 404', 'upstream DMCA Nov 24' on other rows).",
   },
   {
     id: "portwatch-live",
@@ -96,22 +112,27 @@ export const TIER_A1: WatcherConfig[] = [
           attr: "data-stage",
           map: { "^0$": "0", "^1$": "16", "^2$": "33", "^3$": "50", "^4$": "67", "^5$": "83", "^6$": "100" },
         },
+        // Code column: Open / Not public / Delisted. "Not public" (never had public code) is neither up nor gone: null.
+        // The default map would read it as active ("public").
+        status: { selector: "td[data-label='Code']", map: { "^delisted": "removed", "^open": "active" } },
       },
       leader_completion_pct: { selector: ".visual-number", parse: "number" },
       claimed_last_updated_at: { selector: ".hero-updated time[data-ts]", attr: "data-ts", parse: "date" },
+      claimed_refresh_minutes: { selector: ".hero-refresh strong" }, // "Daily, around 01:00 UTC"
     },
     notes:
       "'Live board' with a pulsing LIVE TRACKER badge, 'Next board update: Daily, around 01:00 UTC' and a live UTC clock " +
       "([data-utc], ignored), but 'Checked' and 'Updated' have both said 25 Nov 2026 14:52 UTC since at least 3 Dec (JS " +
       "rewrites them to '7 days ago'). Own 7-rung ladder (0 No build .. 6 Full run); the page prints rung 5 as 83%, so " +
       "rungs map to the page's own 0/16/33/50/67/83/100 markers. Ties at rung 5: Belobug is listed first. Ten builds, no " +
-      "outbound citation links at all.",
+      "outbound citation links at all. Its leader Belobug is tagged 'Not public' (no repo, footage only), so no status; " +
+      "Leonida is 'Delisted'.",
   },
   {
     id: "portwatchvi-com",
     name: "PortWatch VI (portwatchvi.com)",
     url: "https://portwatchvi.com/",
-    type: "dedicated",
+    type: "editorial",
     active: true,
     needs_render: false,
     team_color: "#8e44ad",
@@ -138,7 +159,9 @@ export const TIER_A1: WatcherConfig[] = [
       "snapshot' copied from the original tracker's Nov 24 scoring (CGBJ 72%, VIctory 67%, XCL 62.5%), explicitly labelled " +
       "historical and not comparable with the original's current scale, so the leader % here is frozen. Newer evidence is " +
       "fps-only (AnyXboxX ~24 FPS median). Its 'no native Windows release' wording matches the seed portwatchvi.blog. " +
-      "Debunks the 'playable by December 10' rumour. Adsterra ads after consent; follow/unread state in localStorage.",
+      "Debunks the 'playable by December 10' rumour. Adsterra ads after consent; follow/unread state in localStorage. " +
+      "Reclassified editorial (self-described editorial companion). No advertised cadence. The snapshot cards carry no repo " +
+      "status (CGBJ is 'Private in-game demo', a milestone label); 'Repository unavailable/offline' appears only on watchlist rows.",
   },
   {
     id: "gta6pcportwatch-com",
@@ -178,11 +201,19 @@ export const TIER_A1: WatcherConfig[] = [
         row: "#cvProj .cvp",
         name: { selector: "b" },
         pct: { selector: ".st", regex: "(\\d+)\\s*/\\s*(\\d+)", parse: "ratio" },
+        // "blocked on GitHub" badges; the banner ties them to the 1 Dec DMCA notices and says blocked projects are marked.
+        status: {
+          selector: ".gone",
+          map: { "blocked|dmca|takedown|taken down": "dmca", "removed|deleted|unavailable|offline|404": "removed" },
+          fallback: "active",
+        },
       },
       port_leader: { selector: "#cvGrid .cv-pin a" },
       leader_completion_pct: { selector: "#cvGrid .cv-stage", regex: "Stage\\s*(\\d+)\\s*of\\s*(\\d+)", parse: "ratio" },
       claimed_last_updated_at: { selector: "#cvNote", regex: "As of (.+?UTC)", parse: "date" },
       citations: { container: "#quellen", count: "a[href^='http']" },
+      completion_scale: "levels",
+      claimed_refresh_minutes: { selector: "#gtaCheck", regex: "checked (every (?:\\d+ )?\\w+)" }, // "40 sources checked every minute"
     },
     notes:
       "Vite SPA fed by /api/state; the static HTML is an empty shell ('Is GTA 6 playable on PC?', all counters 0), so it " +
@@ -191,7 +222,8 @@ export const TIER_A1: WatcherConfig[] = [
       "7-day-old headline. Hand-curated console section uses a 7-stage scale (7 = at least 20 fps for 30 min without a crash); " +
       "the 'Pick: best playable version' for the Series S profile (VIctory-Hydra) is shown at 7/7 while its own project chip " +
       "says 6/7. Curated block stamped 'As of Dec 2, 2026, 13:56 UTC'. Credits vuyp's GTA VI PC Race. English page carries a " +
-      "German 'Emulator-Updates' banner. AdSense.",
+      "German 'Emulator-Updates' banner. AdSense. Marks DMCA'd projects 'blocked on GitHub' (VIctory among the chips; " +
+      "Vice-Tay, VIctory-NVIDIA etc. in the pick notes); the pick VIctory-Hydra is listed as still online.",
   },
   {
     id: "gta6pcporttracker-com",
@@ -208,6 +240,17 @@ export const TIER_A1: WatcherConfig[] = [
         map: { "^no$": "no", "^yes$": "yes", "^partly$|^sort$|^mostly$": "unknown" },
       },
       port_leader: { selector: "table.board tbody tr:first-child th a", regex: "^(.*?)(?:\\s+build)?$" },
+      // The leader row's Code cell: "Private build / AMD repository removed 27 Nov". The default map would read
+      // "Open source (repository no longer available)" as active and "Private; owner reported a takedown" as removed-first.
+      leader_status: {
+        selector: "table.board tbody tr:first-child th + td",
+        map: {
+          "takedown|dmca": "dmca",
+          "removed|no longer available|offline|unavailable|404": "removed",
+          "open source|public repository": "active",
+        },
+      },
+      completion_scale: "none",
       claimed_last_updated_at: { selector: ".upd-meta time", attr: "datetime", parse: "date" },
       citations: { container: "#board", count: "a[href^='http']" },
     },
@@ -216,7 +259,8 @@ export const TIER_A1: WatcherConfig[] = [
       "10 projects with a coloured lamp per row (st-0..st-4 classes, no legend, no %), ordered furthest-first, so only the " +
       "first row is taken as leader (Belobug build); the FAQ names Belobug and ZETTROX as furthest. 'Live status board' " +
       "with a pulsing dot, but 'Last verified 29 Nov 2026' and 'Next check: When a project posts'. Many citations point at " +
-      "portwatch-vi.xyz and 4lwayz/portwatch-vi. AdSense.",
+      "portwatch-vi.xyz and 4lwayz/portwatch-vi. AdSense. Its own #1, Belobug, is marked 'AMD repository removed 27 Nov' " +
+      "in the Code column; header counts '1 killed by a DMCA notice'. No numeric cadence ('When a project posts').",
   },
   {
     id: "gta6porttracker-com",
@@ -236,15 +280,25 @@ export const TIER_A1: WatcherConfig[] = [
         row: ".board .row",
         name: { selector: ".row-name a" },
         pct: { selector: ".seg[aria-label]", attr: "aria-label", regex: "(\\d+)\\s*/\\s*(\\d+)", parse: "ratio" },
+        // Whole row: subtitle ("DMCA · last public state 4/6", "repo now 404", "GitHub account gone") plus the tag
+        // ("Taken down 1 Dec", "Offline", "Removed"; "Game world" for live rows).
+        status: {
+          map: { "dmca|taken down": "dmca", "404|offline|removed|pulled from github|gone": "removed" },
+          fallback: "active",
+        },
       },
+      // "Six stages, filled left to right", shown as n/6: a ladder, not fractional steps.
+      completion_scale: "levels",
       claimed_last_updated_at: { selector: ".hero-meta", regex: "Last review:\\s*(\\d{1,2} [A-Za-z]+ \\d{4})", parse: "date" },
+      claimed_refresh_minutes: { selector: "p:contains('reviewed daily')", regex: "reviewed (daily)" },
     },
     notes:
       "Static, same builder as portwatch-live. Six projects on its own 6-stage scale (Boot, Main menu, Game world, " +
       "Textures & lighting, Playable fps, Stable build), shown as n/6 bars; % = stage/6. Has a whole section titled 'Why " +
       "this tracker refuses to publish a completion percentage' (so the % is ours, not theirs). Keeps ScarlettPort at its " +
       "'last public state' 4/6 after the 1 Dec DMCA but drops Belobug to 0/6 'because nothing is obtainable' (a FAQ entry " +
-      "exists just to explain that). 'Live status · reviewed 2 December 2026', claims daily review. No outbound links.",
+      "exists just to explain that). 'Live status · reviewed 2 December 2026', claims daily review. No outbound links. " +
+      "Its own #1 (ScarlettPort) is the DMCA'd one ('Taken down 1 Dec'); CGBJ shows a live 'Game world' tag next to 'repo now 404'.",
   },
   {
     id: "gta6pctracker-com",

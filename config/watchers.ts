@@ -33,8 +33,15 @@ export const SEED_WATCHERS: WatcherConfig[] = [
       },
       claimed_last_updated_at: { selector: ".mast .review time", attr: "datetime", parse: "date" },
       citations: { container: ".ledger", count: "a[href^='http']" },
+      // "We update the table on a daily editorial schedule". Not the "about every N minutes" news item, which is about PortWatch.
+      claimed_refresh_minutes: { selector: "p:contains('editorial schedule')", regex: "update the table on an? (\\w+) editorial schedule" },
+      // Status table with no figures, by design: "A completion percentage cannot tell you whether a build is playable."
+      completion_scale: "none",
     },
-    notes: "Static HTML on Cloudflare. Status table of projects (no percentages), plus a site-wide 'Can I play on PC?' verdict.",
+    notes:
+      "Static HTML on Cloudflare. Status table of projects (no percentages, deliberately: 'A completion percentage cannot " +
+      "tell you whether a build is playable'), plus a site-wide 'Can I play on PC?' verdict. The table is unranked, so no " +
+      "leader is taken; rows carry In progress / Offline / Released labels. Claims a daily editorial update.",
   },
   {
     id: "vuyp-race",
@@ -60,9 +67,14 @@ export const SEED_WATCHERS: WatcherConfig[] = [
       },
       claimed_last_updated_at: { selector: "#checked", attr: "datetime", parse: "date" },
       citations: { container: "#standings", count: "a[href^='http']" },
+      completion_scale: "levels",
+      // "This page read their public repositories every 30 minutes until its last check" (past tense: frozen since 28 Nov).
+      claimed_refresh_minutes: { selector: ".hero__how", regex: "every (\\d+ minutes?)" },
     },
     notes:
-      "Static GitHub Pages. Announced 'No longer updated' on 28 Nov 2026. Stages 1-7 rather than percentages, so % = stage / 7.",
+      "Static GitHub Pages. Announced 'No longer updated' on 28 Nov 2026. Stages 1-7 rather than percentages, so % = stage / 7. " +
+      "Still says it read repos every 30 minutes until the last check. Board rows carry no repo status; removals are only " +
+      "described in prose under 'Also watched'.",
   },
   {
     id: "portwatch-vi-xyz",
@@ -87,15 +99,19 @@ export const SEED_WATCHERS: WatcherConfig[] = [
       leader_completion_pct: { selector: "#ov-score", parse: "number" },
       claimed_last_updated_at: { selector: "#nav-updated", parse: "relative|date" },
       citations: { container: "#news", count: "a[href]" },
+      // Footer: "Data: tracker.json, refreshed every 3 hours by the scout." (The nav "Updated 2h ago" tracks the scout run.)
+      claimed_refresh_minutes: { selector: "[data-i18n='footer.dataTail']" },
     },
     notes:
-      "The original board (4lwayz/portwatch-vi). Scores are computed client-side from data/*.json, so the static HTML says 'Loading…' and 0%. Needs Browser Rendering hourly.",
+      "The original board (4lwayz/portwatch-vi). Scores are computed client-side from data/*.json, so the static HTML says 'Loading…' and 0%. Needs Browser Rendering hourly. " +
+      "Claims two cadences: tracker.json 'refreshed every 3 hours by the scout' (taken, matches the nav stamp) and the Lab " +
+      "score 'Updated about every 15 minutes'. Board rows carry no takedown badges (takedowns are news items only).",
   },
   {
     id: "portwatchvi-blog",
     name: "PortWatch VI (.blog)",
     url: "https://portwatchvi.blog/",
-    type: "dedicated",
+    type: "mirror",
     active: true,
     needs_render: false,
     team_color: "#9b51e0",
@@ -112,13 +128,17 @@ export const SEED_WATCHERS: WatcherConfig[] = [
       claimed_last_updated_at: { selector: "#standings .board-heading time", attr: "datetime", parse: "date" },
       citations: { container: "#standings", count: "a[href^='http']" },
     },
-    notes: "Next.js (App Router), server-rendered. A 'Last synced' stamp that refreshes on every build. Has a sponsored-offer link.",
+    notes:
+      "Next.js (App Router), server-rendered. A 'Last synced' stamp that refreshes on every build. Has a sponsored-offer link. " +
+      "Reclassified mirror: branded 'ViceStatus' (a device-checker / release-date content site), its rankings are synced from " +
+      "PortWatch VI ('Progress scores use PortWatch VI's milestone scale', links 4lwayz's original board). No row status and " +
+      "no advertised cadence; DMCA'd projects just 'Left the public rankings'.",
   },
   {
     id: "portwatch-online",
     name: "PortWatch VI (.online)",
     url: "https://portwatch.online/",
-    type: "dedicated",
+    type: "mirror",
     active: true,
     needs_render: false,
     team_color: "#27ae60",
@@ -131,8 +151,16 @@ export const SEED_WATCHERS: WatcherConfig[] = [
       leader_completion_pct: { selector: "#race-lead strong", regex: "([\\d.]+)\\s*%", parse: "number" },
       claimed_last_updated_at: { selector: "#race-source", regex: "([A-Z][a-z]{2} \\d{1,2}) snapshot", parse: "date" },
       citations: { container: "#projects", count: "a[href^='http']" },
+      // "The tracker checks for updated data every three hours". parseMinutes needs digits, so the words are mapped.
+      claimed_refresh_minutes: {
+        selector: "article.seo-copy p:contains('checks for updated data')",
+        map: { "every three hours": "180", "every 3 hours": "180" },
+      },
     },
-    notes: "Static HTML. Shows a 'Partial Nov 28 snapshot · sync unavailable' banner.",
+    notes:
+      "Static HTML. Shows a 'Partial Nov 28 snapshot · sync unavailable' banner. Reclassified mirror: a PortWatch VI clone " +
+      "(same name, 'Community data feed', methodology ladder and groundwork weights copied from portwatch-vi.xyz). Claims " +
+      "it checks for data every three hours while stuck on the Nov 28 snapshot. The leader line carries no status.",
   },
 ];
 

@@ -46,6 +46,11 @@ export interface ContendersSpec {
   pct: FieldSpec;
   /** The row's project status as the site shows it: "active" | "dmca" | "removed". See ExtractSpec.leader_status. */
   status?: FieldSpec;
+  /**
+   * false: the board only supplies the row of a leader named elsewhere (`port_leader`), for its `status`.
+   * It never picks a leader or a % itself, so if `port_leader` stops matching the leader is null, not row one.
+   */
+  derive_leader?: boolean;
   /** Only read the first N rows (big boards). Default 50. */
   limit?: number;
 }

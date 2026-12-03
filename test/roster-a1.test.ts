@@ -22,7 +22,7 @@ function run(id: string, html: string) {
 }
 
 describe("tier-a1 roster", () => {
-  it("is in the roster, active, dedicated, with the batch colours in order", () => {
+  it("is in the roster, active, typed, with the batch colours in order", () => {
     expect(TIER_A1.map((w) => w.id)).toEqual([
       "portwatchvi-online",
       "portwatch-wiki",
@@ -37,8 +37,8 @@ describe("tier-a1 roster", () => {
     for (const w of TIER_A1) {
       expect(getWatcher(w.id)).toBe(w);
       expect(w.active).toBe(true);
-      expect(w.type).toBe("dedicated");
     }
+    expect(TIER_A1.map((w) => w.type)).toEqual(["mirror", "editorial", "dedicated", "editorial", "dedicated", "dedicated", "dedicated", "dedicated"]);
   });
 
   it("portwatchvi.online (rendered): hedged verdict, 5-stage board, live feed stamp", () => {
@@ -52,6 +52,10 @@ describe("tier-a1 roster", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T22:59:27.759Z");
     expect(fields.citations_count).toBe(15);
     expect(fields.top_source).toMatch(/^github\.com\//);
+    expect(fields.completion_scale).toBe("levels"); // "Stage 4/5 · Movement"
+    expect(fields.leader_status).toBe("active"); // "Public project · Source: Online"
+    expect(fields.contenders?.slice(0, 7).map((c) => c.status)).toEqual(["active", null, "active", "active", "active", "active", null]); // ScarlettPort shows a release, CGBJ is a private test
+    expect(fields.claimed_refresh_minutes).toBe(15); // "Live Tracker · Checks every 15 minutes"
   });
 
   it("portwatch.wiki: FAQ verdict, fps board leader, footer date", () => {
@@ -62,6 +66,9 @@ describe("tier-a1 roster", () => {
     expect(fields.leader_completion_pct).toBeNull();
     expect(fields.claimed_last_updated_at).toBe("2026-11-27T00:00:00.000Z");
     expect(fields.citations_count).toBe(6);
+    expect(fields.completion_scale).toBe("none"); // ranked by fps
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBe(180); // "Scout refresh: Every 3 hours (UTC)"
   });
 
   it("portwatch.live: rung ladder mapped to the page's own %", () => {
@@ -75,6 +82,11 @@ describe("tier-a1 roster", () => {
     expect(fields.contenders?.find((c) => c.name === "Leonida")?.pct).toBe(0);
     expect(fields.claimed_last_updated_at).toBe("2026-11-25T14:52:00.000Z");
     expect(fields.citations_count).toBeNull();
+    expect(fields.completion_scale).toBe("pct"); // the page prints its own "83%"
+    expect(fields.leader_status).toBeNull(); // Belobug is "Not public": no repo to be up or gone
+    expect(fields.contenders?.find((c) => c.name === "XCL")?.status).toBe("active");
+    expect(fields.contenders?.find((c) => c.name === "Leonida")?.status).toBe("removed"); // "Delisted"
+    expect(fields.claimed_refresh_minutes).toBe(1440); // "Next board update: Daily, around 01:00 UTC"
   });
 
   it("portwatchvi.com: historical snapshot scores and evidence-check date", () => {
@@ -90,6 +102,9 @@ describe("tier-a1 roster", () => {
     expect(fields.leader_completion_pct).toBe(72);
     expect(fields.claimed_last_updated_at).toBe("2026-11-27T00:00:00.000Z");
     expect(fields.citations_count).toBe(4);
+    expect(fields.completion_scale).toBe("pct");
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBeNull();
   });
 
   it("gta6pcportwatch.com (rendered): auto 'playable – reported' headline, pick at 7/7", () => {
@@ -103,6 +118,10 @@ describe("tier-a1 roster", () => {
     expect(fields.contenders?.find((c) => c.name === "XCL")?.pct).toBeCloseTo(71.4, 1);
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T13:56:00.000Z");
     expect(fields.citations_count).toBe(12);
+    expect(fields.completion_scale).toBe("levels"); // "Stage 7 of 7"
+    expect(fields.leader_status).toBe("active"); // listed as still online
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["dmca", "active", "active", "active", "active", "active", "active", "active"]); // VIctory "blocked on GitHub"
+    expect(fields.claimed_refresh_minutes).toBe(1); // "40 sources checked every minute"
   });
 
   it("gta6pcportwatch.com (static HTML): an empty shell, which is why it needs rendering", () => {
@@ -123,6 +142,9 @@ describe("tier-a1 roster", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-11-29T00:00:00.000Z");
     expect(fields.citations_count).toBe(32);
     expect(fields.top_source).toBe("github.com/4lwayz");
+    expect(fields.completion_scale).toBe("none"); // lamps, no figures
+    expect(fields.leader_status).toBe("removed"); // its own #1: "Private build / AMD repository removed 27 Nov"
+    expect(fields.claimed_refresh_minutes).toBeNull(); // "Next check: When a project posts"
   });
 
   it("gta6porttracker.com: n/6 stage bars and review date", () => {
@@ -134,6 +156,10 @@ describe("tier-a1 roster", () => {
     expect(fields.contenders?.map((c) => c.name)).toEqual(["ScarlettPort", "CGBJ", "VIctory", "XCL", "Project Leonida", "Belobug"]);
     expect(fields.contenders?.map((c) => c.pct)).toEqual([66.7, 50, 50, 50, 0, 0]);
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T00:00:00.000Z");
+    expect(fields.completion_scale).toBe("levels"); // "Six stages", shown as n/6
+    expect(fields.leader_status).toBe("dmca"); // its own #1: "DMCA · last public state 4/6", "Taken down 1 Dec"
+    expect(fields.contenders?.map((c) => c.status)).toEqual(["dmca", "removed", "dmca", "active", "removed", "removed"]);
+    expect(fields.claimed_refresh_minutes).toBe(1440); // "the tracker is reviewed daily"
   });
 
   it("gta6pctracker.com: status card and a stamp frozen on 24 Nov", () => {
@@ -144,6 +170,9 @@ describe("tier-a1 roster", () => {
     expect(fields.claimed_last_updated_at).toBe("2026-11-24T06:20:00.000Z");
     expect(fields.citations_count).toBe(22);
     expect(fields.top_source).toBe("rockstargames.com");
+    expect(fields.completion_scale).toBeNull(); // no board
+    expect(fields.leader_status).toBeNull();
+    expect(fields.claimed_refresh_minutes).toBeNull();
   });
 
   it("every tier-a1 watcher has its required fields on its fixture", () => {
