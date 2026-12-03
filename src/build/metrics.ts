@@ -27,6 +27,7 @@ interface ExtractionRow {
   port_leader: string | null;
   port_leader_raw: string | null;
   leader_completion_pct: number | null;
+  leader_completion_raw: string | null;
   day_counter: number | null;
   claimed_start_date: string | null;
   claimed_last_updated_at: string | null;
@@ -383,6 +384,7 @@ export async function computeLeague(db: D1Database, roster: WatcherConfig[], asO
       port_leader: e?.port_leader ?? null,
       port_leader_raw: e?.port_leader_raw ?? null,
       leader_completion_pct: e?.leader_completion_pct ?? null,
+      leader_completion_raw: e?.leader_completion_raw ?? null,
       predicted_dates: predictedDates,
       missed_predictions: missed,
       citations_count: e?.citations_count ?? null,

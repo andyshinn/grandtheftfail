@@ -75,6 +75,7 @@ export function coerceAi(r: Record<string, unknown>): Extracted {
     port_leader_raw: leaderRaw,
     port_leader: normalizeLeader(leaderRaw),
     leader_completion_pct: pct != null && pct >= 0 && pct <= 100 ? pct : null,
+    leader_completion_raw: null,
     contenders: contenders?.length ? contenders : null,
     day_counter: num(r.day_counter),
     claimed_start_date: date(r.claimed_start_date),

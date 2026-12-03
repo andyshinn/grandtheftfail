@@ -35,6 +35,7 @@ describe("seed watcher extractors", () => {
     expect(fields.leader_completion_pct).toBe(100);
     expect(fields.contenders?.length).toBe(6);
     expect(fields.contenders?.[1].pct).toBeCloseTo(85.7, 1);
+    expect(fields.leader_completion_raw).toBe("Stage 7 of 7"); // the site's own scale, kept next to the %
     expect(fields.claimed_last_updated_at).toBe("2026-11-28T00:17:00.000Z");
     expect(fields.top_source).toMatch(/^github\.com\//);
   });
@@ -62,11 +63,12 @@ describe("seed watcher extractors", () => {
     expect(fields.port_status).toBe("no");
     expect(fields.port_leader).toBe("Kelvaroq");
     expect(fields.leader_completion_pct).toBe(68.8);
-    expect(fields.contenders).toEqual([
+    expect(fields.contenders?.map(({ name, pct }) => ({ name, pct }))).toEqual([
       { name: "Kelvaroq", pct: 68.8 },
       { name: "Uilian", pct: 59.6 },
       { name: "XCL", pct: 35 },
     ]);
+    expect(fields.leader_completion_raw).toBe("68.8%");
     expect(fields.claimed_last_updated_at).toBe("2026-12-02T22:30:43.743Z");
   });
 

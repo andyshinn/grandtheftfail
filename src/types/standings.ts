@@ -98,7 +98,8 @@ export interface Watcher {
   port_status: PortStatus | null;
   port_leader: string | null;
   port_leader_raw: string | null;
-  leader_completion_pct: number | null;
+  leader_completion_pct: number | null; // normalized 0-100
+  leader_completion_raw: string | null; // the site's own wording: "77.4%", "4.5/6", "Stage 3 of 7"
   predicted_dates: string[];
   missed_predictions: number;
   citations_count: number | null;

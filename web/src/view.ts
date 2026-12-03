@@ -274,6 +274,15 @@ function breakdownLabel(k: string, w: Watcher): string {
   return base;
 }
 
+/** "77.4% complete", or "68.8% (site says 5.5/8 milestones)" when the site uses its own scale. */
+function leaderSub(w: Watcher): string {
+  if (w.leader_completion_pct == null) return "no figure";
+  const p = pct(w.leader_completion_pct);
+  const raw = w.leader_completion_raw?.trim();
+  const sameAsPct = raw != null && raw.replace(/\s|complete/gi, "") === p.replace(/,/g, "");
+  return raw && !sameAsPct ? `${p} (site says “${raw}”)` : `${p} complete`;
+}
+
 export function watcherPopover(d: Standings, w: Watcher): string {
   const gen = Date.parse(d.generated_at);
   const name = domain(w.url);
@@ -303,7 +312,7 @@ export function watcherPopover(d: Standings, w: Watcher): string {
       w.claimed_start_date ? `from ${fmtDate(w.claimed_start_date)}${offTxt}` : "no start date claimed",
       STAT_TIPS.counter,
     ],
-    ["Port leader", w.port_leader ?? "Not reporting", w.leader_completion_pct == null ? "no figure" : `${pct(w.leader_completion_pct)} complete`, STAT_TIPS.leader],
+    ["Port leader", w.port_leader ?? "Not reporting", leaderSub(w), STAT_TIPS.leader],
     ["Predicted date", latest ? fmtDate(latest) : "None filed", `${w.predicted_dates.length} filed · ${w.missed_predictions} missed`, STAT_TIPS.preds],
     ["Citations", n(w.citations_count), "rumors and sources", STAT_TIPS.cites],
     ["Top source", w.top_source ?? "None", "most cited", STAT_TIPS.top],

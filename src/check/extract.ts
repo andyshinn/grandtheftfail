@@ -8,6 +8,8 @@ import type { HTMLElement } from "node-html-parser";
 export interface Contender {
   name: string;
   pct: number | null;
+  /** The text the % came from, in the site's own scale ("4.5/6", "Stage 3 of 7"). */
+  pct_raw?: string | null;
 }
 
 export interface Extracted {
@@ -15,6 +17,8 @@ export interface Extracted {
   port_leader: string | null;
   port_leader_raw: string | null;
   leader_completion_pct: number | null;
+  /** The site's own wording for that figure, before normalizing to 0-100. */
+  leader_completion_raw: string | null;
   contenders: Contender[] | null;
   day_counter: number | null;
   claimed_start_date: string | null;
@@ -42,6 +46,7 @@ export const EMPTY_EXTRACTED: Extracted = {
   port_leader: null,
   port_leader_raw: null,
   leader_completion_pct: null,
+  leader_completion_raw: null,
   contenders: null,
   day_counter: null,
   claimed_start_date: null,
@@ -104,6 +109,14 @@ export function readField(root: HTMLElement, spec: FieldSpec, now: Date): Value 
   const el = spec.selector ? safeQuery(root, spec.selector) : root;
   if (!el) return null;
   return applySpec(rawOf(el, spec), spec, now);
+}
+
+/** The raw string a field would be parsed from, whitespace-collapsed and capped. */
+export function readRaw(root: HTMLElement, spec: FieldSpec): string | null {
+  const el = spec.selector ? safeQuery(root, spec.selector) : root;
+  let s = el ? rawOf(el, spec)?.replace(/\s+/g, " ").trim() : null;
+  if (s && spec.regex) s = s.match(new RegExp(spec.regex, "i"))?.[0].trim() ?? null;
+  return s ? s.slice(0, 80) : null;
 }
 
 export function readAll(root: HTMLElement, spec: FieldSpec, now: Date): Value[] {
@@ -187,7 +200,11 @@ export function extractFields(doc: Doc, spec: ExtractSpec, ctx: ExtractContext):
     f.contenders = guard("contenders", () =>
       safeQueryAll(doc, cs.row)
         .slice(0, cs.limit ?? 50)
-        .map((row) => ({ name: asString(readField(row, cs.name, now)) ?? "", pct: asNumber(readField(row, cs.pct, now)) }))
+        .map((row) => ({
+          name: asString(readField(row, cs.name, now)) ?? "",
+          pct: asNumber(readField(row, cs.pct, now)),
+          pct_raw: readRaw(row, cs.pct),
+        }))
         .filter((c) => c.name),
     );
     if (f.contenders && !f.contenders.length) f.contenders = null;
@@ -196,6 +213,7 @@ export function extractFields(doc: Doc, spec: ExtractSpec, ctx: ExtractContext):
   if (spec.port_leader) f.port_leader_raw = asString(guard("port_leader", () => readField(doc, spec.port_leader!, now)));
   if (spec.leader_completion_pct) {
     f.leader_completion_pct = asNumber(guard("leader_completion_pct", () => readField(doc, spec.leader_completion_pct!, now)));
+    if (f.leader_completion_pct != null) f.leader_completion_raw = guard("leader_completion_raw", () => readRaw(doc, spec.leader_completion_pct!));
     if (f.leader_completion_pct == null) errors.push("leader_completion_pct: no match");
   }
 
@@ -205,7 +223,9 @@ export function extractFields(doc: Doc, spec: ExtractSpec, ctx: ExtractContext):
     if (f.port_leader_raw == null) f.port_leader_raw = top.name;
     if (f.leader_completion_pct == null) {
       const named = f.contenders.find((c) => normalizeLeader(c.name) === normalizeLeader(f.port_leader_raw));
-      f.leader_completion_pct = named?.pct ?? top.pct;
+      const pick = named?.pct != null ? named : top;
+      f.leader_completion_pct = pick.pct;
+      f.leader_completion_raw = pick.pct != null ? pick.pct_raw ?? null : null;
     }
   }
   f.port_leader = normalizeLeader(f.port_leader_raw);

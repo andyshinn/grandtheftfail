@@ -165,9 +165,9 @@ export async function runCheck(env: Env, w: WatcherConfig, deps: CheckDeps = {})
   if (fields) {
     await env.DB.prepare(
       `INSERT INTO extractions (check_id, watcher_id, checked_at, port_status, port_leader, port_leader_raw, leader_completion_pct,
-        contenders_json, day_counter, claimed_start_date, claimed_last_updated_at, predicted_dates_json, citations_count, top_source,
+        leader_completion_raw, contenders_json, day_counter, claimed_start_date, claimed_last_updated_at, predicted_dates_json, citations_count, top_source,
         claimed_visitors, extraction_method, extraction_errors_json)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
       .bind(
         checkId,
@@ -177,6 +177,7 @@ export async function runCheck(env: Env, w: WatcherConfig, deps: CheckDeps = {})
         fields.port_leader,
         fields.port_leader_raw,
         fields.leader_completion_pct,
+        fields.leader_completion_raw,
         fields.contenders ? JSON.stringify(fields.contenders) : null,
         fields.day_counter,
         fields.claimed_start_date,

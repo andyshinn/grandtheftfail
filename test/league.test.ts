@@ -29,7 +29,7 @@ const base: BlurbInput = {
   rank: 5, rank_change: 0, points: 50, points_breakdown: {}, form: [], uptime_pct: 99, median_response_ms: 100, tls_ok: true,
   last_real_change_at: null, claimed_last_updated_at: null, days_since_real_change: 2, freshness_grade: "B", stale_claim: false,
   no_streak_days: 10, longest_no_streak: 10, day_counter: null, claimed_start_date: null, start_date_delta_days: null,
-  port_status: "no", port_leader: null, port_leader_raw: null, leader_completion_pct: null, predicted_dates: [], missed_predictions: 0,
+  port_status: "no", port_leader: null, port_leader_raw: null, leader_completion_pct: null, leader_completion_raw: null, predicted_dates: [], missed_predictions: 0,
   citations_count: null, top_source: null, claimed_visitors: null, page_weight_mb: 1, request_count: null, js_kb: null, frameworks: [],
   ads_count: null, donation_links: null, affiliate_links: null, domain_age_days: null, registrar: null, tld: null, host: null,
   cert_issuer: null, template_family: "solo", github: null, extraction_method: "selector", history: [],

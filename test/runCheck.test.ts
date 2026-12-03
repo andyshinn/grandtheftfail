@@ -69,8 +69,10 @@ describe("runCheck", () => {
     expect(b.real_change).toBe(true);
     const kinds = (await events()).map((e) => e.kind);
     expect(kinds).toEqual(["real_change", "real_change", "pct_regression"]);
-    const ex = await env.DB.prepare("SELECT port_status, port_leader, leader_completion_pct, extraction_method FROM extractions ORDER BY check_id DESC").first();
-    expect(ex).toEqual({ port_status: "no", port_leader: "XCL", leader_completion_pct: 38, extraction_method: "selector" });
+    const ex = await env.DB.prepare(
+      "SELECT port_status, port_leader, leader_completion_pct, leader_completion_raw, extraction_method FROM extractions ORDER BY check_id DESC",
+    ).first();
+    expect(ex).toEqual({ port_status: "no", port_leader: "XCL", leader_completion_pct: 38, leader_completion_raw: "38%", extraction_method: "selector" });
   });
 
   it("records failures as rows and announces going down and coming back", async () => {
@@ -107,7 +109,7 @@ describe("runCheck", () => {
   it("switches to the AI extractor after 3 checks with missing required fields, and back", async () => {
     const aiEnv = { ...env, AI_FALLBACK: "auto" } as Env;
     const ai = vi.fn(async () => ({
-      port_status: "no" as const, port_leader: "XCL", port_leader_raw: "XCL", leader_completion_pct: 44, contenders: null,
+      port_status: "no" as const, port_leader: "XCL", port_leader_raw: "XCL", leader_completion_pct: 44, leader_completion_raw: null, contenders: null,
       day_counter: null, claimed_start_date: null, claimed_last_updated_at: null, predicted_dates: null,
       citations_count: null, top_source: null, claimed_visitors: null,
     }));

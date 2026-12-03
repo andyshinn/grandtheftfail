@@ -174,6 +174,9 @@ const families = [
 ];
 const familyOf = (id: string) => (families[0].member_ids.includes(id) ? families[0].name : "solo");
 
+/** Sites that publish completion on their own scale, as the scraper would record it. */
+const RAW_SCALE: Record<string, string> = { "portwatchvi-blog": "5.5/8 milestones", "portwatch-vi-pages": "3.7/5 port steps" };
+
 const drafts = specs.map((s) => {
   const h = history(s);
   const st = status[s.w.id] ?? "up";
@@ -220,6 +223,7 @@ const drafts = specs.map((s) => {
     port_leader: null,
     port_leader_raw: null,
     leader_completion_pct: s.pct ? h[h.length - 1].completion_pct : null,
+    leader_completion_raw: s.pct ? RAW_SCALE[s.w.id] ?? `${h[h.length - 1].completion_pct}%` : null,
     predicted_dates: [],
     missed_predictions: missed,
     citations_count: null,
@@ -243,7 +247,10 @@ const drafts = specs.map((s) => {
     history: h,
     ...s.w,
   };
-  if (s.w.id === "vuyp-race") w.leader_completion_pct = 100;
+  if (s.w.id === "vuyp-race") {
+    w.leader_completion_pct = 100;
+    w.leader_completion_raw = "Stage 7 of 7";
+  }
   return w;
 });
 
